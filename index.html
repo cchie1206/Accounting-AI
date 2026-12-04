@@ -41,6 +41,14 @@
     50% { background-position: 100% 50%; }
     100% { background-position: 0% 50%; }
   }
+  @keyframes floatOrbA {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(90px, -18px) scale(1.12); }
+  }
+  @keyframes floatOrbB {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(-80px, 16px) scale(1.15); }
+  }
   @keyframes fadeSlideUp {
     from { opacity: 0; transform: translateY(12px); }
     to { opacity: 1; transform: translateY(0); }
@@ -58,13 +66,44 @@
   }
 
   header {
-    background: linear-gradient(125deg, #c5e3f6 0%, #e6f4fd 45%, #d6eff8 75%, #e3f2fc 100%);
-    background-size: 220% 220%;
-    animation: ambientHeader 10s ease infinite;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(120deg, #b5def7 0%, #e5f5fd 30%, #d4f2ea 60%, #d7e4fb 85%, #b5def7 100%);
+    background-size: 300% 300%;
+    animation: ambientHeader 6s ease-in-out infinite;
     color: #2c5f7f;
     padding: 36px 20px;
     text-align: center;
     border-bottom: 1px solid #d4e9f7;
+  }
+  header::before,
+  header::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    filter: blur(28px);
+    opacity: 0.65;
+  }
+  header::before {
+    width: 260px;
+    height: 160px;
+    top: -45px;
+    left: 12%;
+    background: radial-gradient(circle, rgba(255,255,255,0.95) 0%, rgba(137,207,240,0.45) 70%, transparent 100%);
+    animation: floatOrbA 7s ease-in-out infinite;
+  }
+  header::after {
+    width: 280px;
+    height: 170px;
+    bottom: -55px;
+    right: 12%;
+    background: radial-gradient(circle, rgba(168,216,185,0.65) 0%, rgba(137,207,240,0.4) 65%, transparent 100%);
+    animation: floatOrbB 8s ease-in-out infinite;
+  }
+  header > * {
+    position: relative;
+    z-index: 1;
   }
   header h1 {
     font-size: 28px;
