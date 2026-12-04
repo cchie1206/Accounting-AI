@@ -99,7 +99,7 @@
     position: absolute;
     top: 0; left: 0; right: 0;
     height: 6px;
-    background: linear-gradient(90deg, #4a90b8 0%, #89cff0 60%, #a8d8b9 100%);
+    background: linear-gradient(90deg, #4a90b8 0%, #89cff0 60%, #b9d2fb 100%);
   }
 
   .slide-header {
@@ -138,7 +138,7 @@
 
   /* Cover slide */
   .slide.cover {
-    background: linear-gradient(135deg, #d7ecfa 0%, #f4fafe 55%, #e8f5ee 100%);
+    background: linear-gradient(135deg, #d7ecfa 0%, #f4fafe 55%, #edf2ff 100%);
     justify-content: center;
     padding: 50px 64px;
   }
@@ -446,7 +446,7 @@
             <li><strong>นำเสนอผลงานพร้อมระบบที่ใช้งานได้จริง</strong> รองรับทั้งคอมพิวเตอร์ iPad และ iPhone 12 พร้อมส่งออก Excel และ PDF</li>
           </ol>
           <div class="callout" style="margin-top:14px;">
-            <strong>กิจการที่เลือก — ร้านเซนไม่ทรัล:</strong> ร้านค้าปลีก-ค้าส่งสินค้าอุปโภคบริโภค มีทั้งการซื้อ-ขายเงินเชื่อและเงินสด การส่งคืน/รับคืนสินค้า การรับชำระหนี้ จ่ายชำระหนี้ และปรับปรุงค่าเสื่อมราคา
+            <strong>กิจการที่เลือก — ร้านเซนไม่ทรัล:</strong> ร้านค้าปลีก-ค้าส่งสินค้าอุปโภคบริโภค มีทั้งการลงทุนเริ่มกิจการ ซื้อ-ขายเงินเชื่อและเงินสด/รับเช็ค รับคืนสินค้า รับ-จ่ายชำระหนี้พร้อมส่วนลดเงินสด (2% และ 1%) จ่ายค่าใช้จ่าย และขายวัสดุสำนักงานเป็นเงินเชื่อ
           </div>
         </div>
         <div class="card">
@@ -477,7 +477,7 @@
         <div class="pill-card"><strong>2. สมุดรายวันขาย</strong><span>ขายสินค้าเงินเชื่อ<br>Dr.1200 / Cr.4100</span></div>
         <div class="pill-card"><strong>3. สมุดรายวันรับเงิน</strong><span>รับเงินสดทุกประเภท<br>Dr.1100 / Cr.บัญชีอื่น</span></div>
         <div class="pill-card"><strong>4. สมุดรายวันจ่ายเงิน</strong><span>จ่ายเงินสดทุกประเภท<br>Dr.บัญชีอื่น / Cr.1100</span></div>
-        <div class="pill-card"><strong>5. สมุดรายวันทั่วไป</strong><span>ลงทุนสินทรัพย์ ส่งคืน รับคืน ปรับปรุง</span></div>
+        <div class="pill-card"><strong>5. สมุดรายวันทั่วไป</strong><span>ลงทุนสินทรัพย์ รับคืน ขายสินทรัพย์เชื่อ ปรับปรุง</span></div>
       </div>
       <div class="grid-2">
         <div class="card">
@@ -499,7 +499,8 @@
             <li><strong>3.1 บันทึกแยก 5 สมุดรายวัน:</strong> มีฟอร์มเฉพาะแต่ละเล่ม เพิ่มชื่อลูกหนี้/เจ้าหนี้รายใหม่ได้ทันที และตรวจยอดเดบิต = เครดิตในสมุดทั่วไป</li>
             <li><strong>3.2 ผ่านรายการอัตโนมัติ 2 ระดับ:</strong> ทุกครั้งที่บันทึกหรือลบ ระบบคำนวณ <em>บัญชีแยกประเภททั่วไป</em> และ <em>บัญชีย่อยลูกหนี้ (1200) / เจ้าหนี้ (2100)</em> ใหม่ทันที พร้อมตรวจความตรงกันกับบัญชีคุม</li>
             <li><strong>3.3 งบทดลอง &amp; แจ้งเตือน:</strong> สรุปจากยอดคงเหลือของแยกประเภท แจ้งเตือนทันทีเมื่อเดบิต ≠ เครดิต พร้อมโหมดจำลองเพื่อทดสอบการแจ้งเตือน</li>
-            <li><strong>การส่งออกข้อมูล:</strong> รองรับส่งออก <strong>Excel (.xlsx)</strong> ครบทุกชีต, <strong>PDF</strong> พร้อมพิมพ์ และ <strong>CSV (UTF-8)</strong> รวมถึงสำรอง/นำเข้า <strong>JSON</strong></li>
+            <li><strong>การส่งออกและค้นหา:</strong> ค้นหารายการค้าแบบเรียลไทม์ (<strong>Live Search + ไฮไลต์คำ</strong>) และส่งออก <strong>Excel (.xlsx)</strong> ครบ 6 ชีต, <strong>PDF</strong> พร้อมพิมพ์, <strong>CSV (UTF-8)</strong> รวมถึงสำรอง/นำเข้า <strong>JSON</strong></li>
+            <li><strong>UX &amp; Motion UI:</strong> แถบเมนูเลื่อนอัตโนมัติ (Sliding Nav Pill), ตัวเลขสรุปนับขึ้น, แจ้งเตือนแบบลอย (Toast) และเอฟเฟกต์ยืนยันเมื่องบทดลองสมดุล</li>
           </ul>
         </div>
       </div>
@@ -520,7 +521,7 @@
           <ol>
             <li><strong>สร้างพรอมต์ใน Claude AI:</strong> ออกแบบและเขียนพรอมต์กำหนดโครงสร้างระบบบัญชีสมุดรายวันเฉพาะ 5 เล่ม ผังบัญชี และเงื่อนไขกิจการ "ร้านเซนไม่ทรัล" (ซื้อมาขายไป ไม่มี VAT, Periodic)</li>
             <li><strong>นำพรอมต์มาสร้างโค้ด HTML ใน Qwen:</strong> นำพรอมต์ที่ได้จาก Claude AI ไปให้ Qwen สร้างโค้ดต้นแบบหน้าเว็บ HTML/CSS/JS ของระบบบัญชีโทนฟ้าพาสเทล</li>
-            <li><strong>นำโค้ดจาก Qwen มาสร้างต่อใน Antigravity:</strong> ต่อโค้ดส่วนที่ขาดหาย แก้บั๊กการเพิ่มคู่ค้าและคำนวณบัญชีย่อยสด บันทึกรายการค้า 15 รายการ เพิ่มส่งออก Excel (.xlsx) / PDF และปรับรองรับ Desktop, iPad, iPhone 12</li>
+            <li><strong>นำโค้ดจาก Qwen มาสร้างต่อใน Antigravity:</strong> ต่อโค้ดส่วนที่ขาดหาย แก้บั๊กการเพิ่มคู่ค้าและคำนวณบัญชีย่อยสด บันทึกรายการค้า 15 รายการ เพิ่มส่งออก Excel (.xlsx) / PDF, Live Search, Toast, Motion UI และปรับรองรับ Desktop, iPad, iPhone 12</li>
             <li><strong>เผยแพร่บน GitHub (GitHub Pages):</strong> จัดเก็บซอร์สโค้ดบน GitHub และเปิดใช้งานเว็บออนไลน์ให้ผู้ตรวจเข้าถึงได้ทันทีผ่าน <code>cchie1206.github.io/Accounting-AI</code></li>
           </ol>
         </div>
@@ -561,7 +562,7 @@
         <tbody>
           <tr>
             <td><strong>สร้างระบบ/เมนูสมุดรายวัน</strong></td>
-            <td>Claude AI ช่วยเขียนพรอมต์, Qwen สร้างโค้ดต้นแบบ HTML/CSS/JS, และ Antigravity ต่อโค้ดสมุดรายวัน 5 เล่ม ผังบัญชี localStorage และ Responsive</td>
+            <td>Claude AI ช่วยเขียนพรอมต์, Qwen สร้างโค้ดต้นแบบ HTML/CSS/JS, และ Antigravity ต่อโค้ดสมุดรายวัน 5 เล่ม ผังบัญชี localStorage, Live Search, Toast, Motion UI และ Responsive</td>
             <td>ตรวจความครบถ้วนของเมนูทั้ง 5 เล่ม ทดลองบันทึกรายการจริงและทดสอบบันทึกยอดผิด (เดบิต ≠ เครดิต)</td>
             <td>โค้ดเดิมขาดฟังก์ชันช่วงท้าย และเพิ่มลูกหนี้/เจ้าหนี้ใหม่ไม่ได้ -> สั่งต่อโค้ดและเพิ่มช่องกรอกคู่ค้ารายใหม่ + ล้างแจ้งเตือนเมื่อกดล้างฟอร์ม</td>
           </tr>
@@ -804,7 +805,7 @@
           <ul>
             <li>สร้างระบบสมุดรายวันเฉพาะครบทั้ง 5 เล่ม พร้อมผ่านรายการอัตโนมัติไปแยกประเภททั่วไปและบัญชีย่อย</li>
             <li>งบทดลองสมดุล (1,647,700.00) คำนวณส่วนลดรับ 2% และส่วนลดจ่าย 1% ถูกต้อง และบัญชีย่อยตรงกับบัญชีคุม</li>
-            <li>ใช้งานได้จริงบน Desktop, iPad และ iPhone 12 พร้อมส่งออก Excel (.xlsx), PDF และ CSV ได้ตรงตามหน้าจอ</li>
+            <li>ใช้งานได้จริงบน Desktop, iPad และ iPhone 12 พร้อมค้นหาแบบเรียลไทม์ (Live Search), แจ้งเตือน Toast และส่งออก Excel (.xlsx), PDF และ CSV ได้ตรงตามหน้าจอ</li>
           </ul>
         </div>
         <div class="card">
