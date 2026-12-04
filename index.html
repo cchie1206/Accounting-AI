@@ -1,0 +1,3649 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ระบบบัญชีร้านเซนไม่ทรัล - เรียนการบัญชีเบื้องต้น</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Sans+Thai:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Inter', 'Noto Sans Thai', sans-serif;
+    background: #f5f9fc;
+    color: #3a4a5c;
+    line-height: 1.65;
+    font-weight: 300;
+    letter-spacing: 0.01em;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* Minimal SVG Icons */
+  .icon {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    vertical-align: middle;
+    margin-right: 6px;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+  }
+  .icon-lg { width: 20px; height: 20px; }
+
+  header {
+    background: linear-gradient(135deg, #c5e3f6 0%, #e3f2fc 100%);
+    color: #2c5f7f;
+    padding: 36px 20px;
+    text-align: center;
+    border-bottom: 1px solid #d4e9f7;
+  }
+  header h1 {
+    font-size: 28px;
+    margin-bottom: 8px;
+    color: #1e3a5f;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+  header p {
+    opacity: 0.85;
+    font-size: 14px;
+    color: #4a6d85;
+    font-weight: 300;
+  }
+  header .sub {
+    font-size: 12px;
+    opacity: 0.75;
+    margin-top: 6px;
+    color: #5b819b;
+    font-weight: 400;
+  }
+
+  nav {
+    background: white;
+    padding: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: center;
+    border-bottom: 1px solid #e3f1fa;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 1px 3px rgba(124, 179, 213, 0.08);
+  }
+  nav button {
+    padding: 9px 14px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: #6b8fa8;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 400;
+    transition: all 0.2s ease;
+    font-family: inherit;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  nav button:hover {
+    background: #f0f8ff;
+    color: #2c5f7f;
+    border-color: #d4e9f7;
+  }
+  nav button.active {
+    background: #89cff0;
+    color: white;
+    font-weight: 500;
+    border-color: #89cff0;
+  }
+  nav button .icon { margin-right: 0; }
+
+  main {
+    max-width: 1400px;
+    margin: 24px auto;
+    padding: 0 20px;
+  }
+
+  .sample-banner {
+    background: linear-gradient(135deg, #ffffff 0%, #eef7fd 100%);
+    border: 1px solid #cde4f5;
+    border-left: 4px solid #4a90b8;
+    border-radius: 12px;
+    padding: 16px 22px;
+    margin-bottom: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+    box-shadow: 0 1px 4px rgba(124, 179, 213, 0.08);
+  }
+  .sample-banner-text {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #1e3a5f;
+  }
+  .sample-banner-text > div > strong {
+    font-weight: 500;
+    font-size: 14px;
+    display: block;
+  }
+  .sample-banner-text > div > span {
+    font-size: 12px;
+    color: #5b819b;
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .sample-banner-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .panel {
+    background: white;
+    border-radius: 12px;
+    padding: 28px;
+    margin-bottom: 24px;
+    box-shadow: 0 1px 3px rgba(124, 179, 213, 0.06);
+    border: 1px solid #e8f2f9;
+  }
+
+  .panel h2 {
+    color: #4a90b8;
+    border-bottom: 1px solid #e8f2f9;
+    padding-bottom: 14px;
+    margin-bottom: 20px;
+    font-size: 18px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .panel .desc {
+    color: #8ba5b8;
+    font-size: 13px;
+    margin-bottom: 20px;
+    font-weight: 300;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  .form-group label {
+    display: block;
+    font-size: 12px;
+    color: #6b8fa8;
+    margin-bottom: 6px;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid #d4e9f7;
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: inherit;
+    background: #fafdff;
+    font-weight: 300;
+    color: #3a4a5c;
+    transition: all 0.2s ease;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus {
+    outline: none;
+    border-color: #89cff0;
+    box-shadow: 0 0 0 3px rgba(137, 207, 240, 0.15);
+    background: white;
+  }
+
+  .btn {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    font-family: inherit;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    letter-spacing: 0.01em;
+  }
+  .btn .icon { margin-right: 0; }
+  .btn-primary { background: #89cff0; color: white; }
+  .btn-primary:hover { background: #6fb8de; transform: translateY(-1px); }
+  .btn-danger { background: #f4a8a8; color: white; }
+  .btn-danger:hover { background: #e88888; transform: translateY(-1px); }
+  .btn-success { background: #7ec49b; color: white; }
+  .btn-success:hover { background: #68b287; transform: translateY(-1px); }
+  .btn-secondary { background: #e8f2f9; color: #4a6d85; }
+  .btn-secondary:hover { background: #d4e9f7; transform: translateY(-1px); }
+  .btn-warning { background: #f5d89a; color: #6b4e1f; }
+  .btn-warning:hover { background: #efc978; transform: translateY(-1px); }
+
+  .btn-group {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 16px;
+    align-items: center;
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    max-width: 100%;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 16px;
+    font-size: 13px;
+    font-weight: 300;
+  }
+  th, td {
+    border: 1px solid #e8f2f9;
+    padding: 10px 14px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: #f5f9fc;
+    color: #4a6d85;
+    font-weight: 500;
+    font-size: 12px;
+    letter-spacing: 0.02em;
+  }
+  tbody tr:hover { background: #fafdff; }
+  td.num {
+    text-align: right;
+    font-family: 'Inter', monospace;
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  td.center { text-align: center; white-space: nowrap; }
+  tr.total-row td {
+    background: #fef6d4;
+    font-weight: 500;
+    color: #6b4e1f;
+  }
+  tr.subtotal-row td {
+    background: #d4e9f7;
+    font-weight: 500;
+    color: #1e3a5f;
+  }
+
+  .alert {
+    padding: 14px 18px;
+    border-radius: 8px;
+    margin-top: 14px;
+    margin-bottom: 14px;
+    font-size: 13px;
+    font-weight: 400;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .alert-warning { background: #fef6d4; color: #6b4e1f; border-left: 3px solid #f5d89a; }
+  .alert-error { background: #fde4e4; color: #8b2e2e; border-left: 3px solid #f4a8a8; }
+  .alert-success { background: #dff2e6; color: #2f5e3e; border-left: 3px solid #7ec49b; }
+  .alert-info { background: #e8f4fc; color: #1e3a5f; border-left: 3px solid #89cff0; }
+
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  .ledger-account {
+    margin-bottom: 20px;
+    border: 1px solid #e8f2f9;
+    border-radius: 10px;
+    overflow: hidden;
+    background: white;
+  }
+  .ledger-account-header {
+    background: linear-gradient(135deg, #a8d8ea 0%, #c5e3f6 100%);
+    color: #1e3a5f;
+    padding: 14px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-weight: 500;
+    font-size: 14px;
+  }
+  .ledger-account-header h3 {
+    font-size: 15px;
+    color: #1e3a5f;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+  .ledger-account table { margin-top: 0; }
+  .ledger-balance {
+    background: #fef6d4;
+    padding: 12px 20px;
+    text-align: right;
+    font-weight: 500;
+    border-top: 1px solid #e8f2f9;
+    color: #6b4e1f;
+    font-size: 13px;
+  }
+  .ledger-balance.debit { background: #fde4e4; color: #8b2e2e; }
+  .ledger-balance.credit { background: #e8f4fc; color: #1e3a5f; }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+  .stat-card {
+    background: linear-gradient(135deg, #89cff0 0%, #a8d8ea 100%);
+    color: #1e3a5f;
+    padding: 18px 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(137, 207, 240, 0.2);
+    transition: transform 0.2s ease;
+  }
+  .stat-card:hover { transform: translateY(-2px); }
+  .stat-card h3 {
+    font-size: 12px;
+    opacity: 0.85;
+    margin-bottom: 6px;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+  }
+  .stat-card .value {
+    font-size: 22px;
+    font-weight: 500;
+    color: #1e3a5f;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+  }
+  .stat-card.green { background: linear-gradient(135deg, #a8d8b9 0%, #c5e8d1 100%); }
+  .stat-card.red { background: linear-gradient(135deg, #f4a8a8 0%, #f8c5c5 100%); }
+  .stat-card.orange { background: linear-gradient(135deg, #f5d89a 0%, #fae6b8 100%); }
+
+  .chart-table td.code {
+    font-family: 'Inter', monospace;
+    font-weight: 500;
+    color: #1e3a5f;
+    font-variant-numeric: tabular-nums;
+  }
+  .chart-table .asset td:first-child, .chart-table tr.asset { background: #f2f9fe; color: #1e3a5f; }
+  .chart-table tr.liability { background: #fdf4fa; color: #6b2e4f; }
+  .chart-table tr.equity { background: #fefbef; color: #6b4e1f; }
+  .chart-table tr.revenue { background: #f1faf4; color: #2f5e3e; }
+  .chart-table tr.expense { background: #fef4f4; color: #8b2e2e; }
+
+  .journal-lines {
+    border: 1px solid #e8f2f9;
+    border-radius: 8px;
+    padding: 16px;
+    margin-top: 8px;
+    background: #fafdff;
+  }
+  .journal-line {
+    display: grid;
+    grid-template-columns: 2fr 1.4fr 1fr 1fr auto;
+    gap: 10px;
+    margin-bottom: 10px;
+    align-items: end;
+  }
+  .journal-line input, .journal-line select {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #d4e9f7;
+    border-radius: 6px;
+    font-size: 13px;
+    font-family: inherit;
+    background: white;
+    font-weight: 300;
+    color: #3a4a5c;
+  }
+  .journal-line label {
+    display: block;
+    font-size: 11px;
+    color: #6b8fa8;
+    margin-bottom: 4px;
+  }
+
+  footer {
+    text-align: center;
+    padding: 30px 20px;
+    color: #8ba5b8;
+    font-size: 12px;
+    font-weight: 300;
+    letter-spacing: 0.02em;
+  }
+
+  .check-result {
+    padding: 14px 18px;
+    border-radius: 8px;
+    margin-top: 14px;
+    font-size: 13px;
+    font-weight: 400;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .check-pass { background: #e8f5ec; color: #2f5e3e; border-left: 3px solid #7ec49b; }
+  .check-fail { background: #fde4e4; color: #8b2e2e; border-left: 3px solid #f4a8a8; }
+
+  .sub-ledger-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #e8f2f9;
+  }
+  .sub-ledger-tabs button {
+    padding: 10px 20px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 400;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    color: #8ba5b8;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .sub-ledger-tabs button:hover { color: #4a6d85; }
+  .sub-ledger-tabs button.active {
+    border-bottom-color: #89cff0;
+    color: #1e3a5f;
+    font-weight: 500;
+  }
+
+  .badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+  .badge-debit { background: #fde4e4; color: #8b2e2e; }
+  .badge-credit { background: #e8f4fc; color: #1e3a5f; }
+  .badge-journal { background: #eef6fc; color: #2c5f7f; border: 1px solid #d4e9f7; }
+  .badge-pass { background: #dff2e6; color: #2f5e3e; }
+  .badge-warn { background: #fef6d4; color: #6b4e1f; }
+  .badge-fail { background: #fde4e4; color: #8b2e2e; }
+
+  .entry-lines-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: 12.5px;
+  }
+  .entry-lines-list li.cr-line {
+    padding-left: 20px;
+    color: #4a6d85;
+  }
+  .filter-bar {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+  .filter-bar select, .filter-bar input {
+    padding: 8px 12px;
+    border: 1px solid #d4e9f7;
+    border-radius: 8px;
+    font-size: 13px;
+    font-family: inherit;
+    background: #fafdff;
+    color: #3a4a5c;
+  }
+  .inline-checkbox {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: #4a6d85;
+    cursor: pointer;
+  }
+  .hidden { display: none !important; }
+
+  @media (max-width: 768px) {
+    header { padding: 24px 16px; }
+    header h1 { font-size: 22px; }
+    main { padding: 0 12px; margin: 16px auto; }
+    nav { padding: 10px 12px; }
+    nav button { padding: 8px 11px; font-size: 12px; }
+    table { font-size: 11.5px; }
+    th, td { padding: 8px; }
+    .journal-line { grid-template-columns: 1fr; }
+    .panel { padding: 16px; }
+    .sample-banner { padding: 14px; }
+  }
+
+  @media (max-width: 640px) {
+    nav {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      justify-content: flex-start;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    nav::-webkit-scrollbar { display: none; }
+    nav button { flex: 0 0 auto; white-space: nowrap; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .stat-card { padding: 14px; }
+    .stat-card .value { font-size: 18px; }
+    .btn-group .btn { flex: 1 1 auto; justify-content: center; }
+  }
+
+  /* Print / PDF Report Modal & Styles */
+  .report-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(30, 58, 95, 0.45);
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .report-modal {
+    background: white;
+    border-radius: 12px;
+    width: 100%;
+    max-width: 1040px;
+    max-height: 92vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 16px 48px rgba(30, 58, 95, 0.25);
+  }
+  .report-modal-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 20px;
+    background: #eef7fd;
+    border-bottom: 1px solid #d4e9f7;
+    flex-wrap: wrap;
+  }
+  .report-modal-bar h3 { font-size: 15px; color: #1e3a5f; font-weight: 500; }
+  .report-modal-body {
+    padding: 24px 28px;
+    overflow-y: auto;
+    background: white;
+  }
+  #print-area { display: none; }
+  .print-doc-header {
+    text-align: center;
+    border-bottom: 2px solid #2c5f7f;
+    padding-bottom: 12px;
+    margin-bottom: 18px;
+  }
+  .print-doc-header h2 { color: #1e3a5f; font-size: 20px; font-weight: 600; margin-bottom: 4px; }
+  .print-doc-header p { color: #4a6d85; font-size: 13px; }
+  .print-section-title {
+    color: #1e3a5f;
+    font-size: 15px;
+    font-weight: 600;
+    margin: 20px 0 8px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid #cfe3f2;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  .print-report-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8px 0 14px;
+    font-size: 12px;
+  }
+  .print-report-table th, .print-report-table td {
+    border: 1px solid #cbd9e6;
+    padding: 6px 8px;
+  }
+  .print-report-table th {
+    background: #eef6fc;
+    color: #1e3a5f;
+    font-weight: 500;
+  }
+  .avoid-break { break-inside: avoid; page-break-inside: avoid; }
+
+  @media print {
+    @page { size: A4; margin: 12mm; }
+    body { background: white !important; }
+    body > header,
+    body > nav,
+    body > main,
+    body > footer,
+    #reportModalBackdrop { display: none !important; }
+    #print-area { display: block !important; }
+    .print-report-table { font-size: 10.5px; }
+    .print-report-table th, .print-report-table td { padding: 5px 6px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>ร้านเซนไม่ทรัล</h1>
+  <p>ระบบบัญชีสมุดรายวันเฉพาะ - สำหรับเรียนวิชาการบัญชีเบื้องต้น (AC101)</p>
+  <p class="sub">กิจการซื้อมาขายไป (สินค้าอุปโภคบริโภค) | ไม่มี VAT | สินค้าคงเหลือแบบสิ้นงวด</p>
+</header>
+
+<nav id="mainNav">
+  <button data-tab="purchases" class="active">
+    <svg class="icon" viewBox="0 0 24 24"><path d="M3 3h18v18H3z"/><path d="M7 7h10M7 12h10M7 17h6"/></svg>
+    ซื้อ
+  </button>
+  <button data-tab="sales">
+    <svg class="icon" viewBox="0 0 24 24"><path d="M3 3h18v18H3z"/><path d="M7 7h10M7 12h10M7 17h6"/></svg>
+    ขาย
+  </button>
+  <button data-tab="cashReceipts">
+    <svg class="icon" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/></svg>
+    รับเงิน
+  </button>
+  <button data-tab="cashPayments">
+    <svg class="icon" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/></svg>
+    จ่ายเงิน
+  </button>
+  <button data-tab="general">
+    <svg class="icon" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
+    ทั่วไป
+  </button>
+  <button data-tab="transactions">
+    <svg class="icon" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+    รายการค้าทั้งหมด
+  </button>
+  <button data-tab="ledger">
+    <svg class="icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+    แยกประเภท
+  </button>
+  <button data-tab="subLedger">
+    <svg class="icon" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+    บัญชีย่อย
+  </button>
+  <button data-tab="chart">
+    <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+    ผังบัญชี
+  </button>
+  <button data-tab="trialBalance">
+    <svg class="icon" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+    งบทดลอง
+  </button>
+  <button data-tab="settings">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+    ตั้งค่า
+  </button>
+</nav>
+
+<main>
+  <!-- แถบแนะนำสำหรับผู้ตรวจ/ผู้เรียน -->
+  <div class="sample-banner" id="sampleBanner">
+    <div class="sample-banner-text">
+      <svg class="icon icon-lg" viewBox="0 0 24 24" style="color:#4a90b8;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+      <div>
+        <strong>กดปุ่มโหลดตัวอย่างเพื่อดูรายการค้า</strong>
+        <span id="bannerStatus">ยังไม่มีรายการค้าในระบบ — กดโหลดข้อมูลตัวอย่าง (21 รายการ ครบทั้ง 5 เล่ม) หรือเริ่มบันทึกทีละรายการ</span>
+      </div>
+    </div>
+    <div class="sample-banner-actions">
+      <button class="btn btn-warning" onclick="loadSampleData()">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+        โหลดตัวอย่างรายการค้า
+      </button>
+      <button class="btn btn-secondary" onclick="switchTab('transactions')">
+        <svg class="icon" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+        ดูรายการค้า &amp; เหตุผล
+      </button>
+    </div>
+  </div>
+
+  <!-- datalist สำหรับรายชื่อลูกหนี้/เจ้าหนี้ -->
+  <datalist id="debtor-datalist"></datalist>
+  <datalist id="creditor-datalist"></datalist>
+
+  <!-- ผังบัญชี -->
+  <div class="tab-content" id="tab-chart">
+    <div class="panel">
+      <h2>
+        <svg class="icon icon-lg" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        ผังบัญชี (Chart of Accounts)
+      </h2>
+      <p class="desc">รายการบัญชีทั้งหมดของร้านเซนไม่ทรัล แบ่งตามหมวดบัญชี 5 หมวด (รองรับบัญชีปรับปรุงมูลค่า เช่น ค่าเสื่อมราคาสะสม ส่งคืน และรับคืน)</p>
+      <div class="table-wrap">
+        <table class="chart-table" id="chartTable">
+          <thead>
+            <tr>
+              <th style="width:100px;">รหัส</th>
+              <th>ชื่อบัญชี</th>
+              <th style="width:150px;">หมวด</th>
+              <th style="width:180px;">เดบิต/เครดิต ปกติ</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <div style="margin-top:24px; padding-top:20px; border-top:1px solid #e8f2f9;">
+        <h3 style="font-size:15px; color:#2c5f7f; margin-bottom:12px; font-weight:500;">เพิ่มบัญชีใหม่ในผังบัญชี</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label>รหัสบัญชี (4 หลัก)</label>
+            <input type="text" id="new-acc-code" placeholder="เช่น 1600">
+          </div>
+          <div class="form-group">
+            <label>ชื่อบัญชี</label>
+            <input type="text" id="new-acc-name" placeholder="เช่น ค่าน้ำประปา">
+          </div>
+          <div class="form-group">
+            <label>หมวดบัญชี</label>
+            <select id="new-acc-type">
+              <option value="asset">สินทรัพย์ (1xxx)</option>
+              <option value="liability">หนี้สิน (2xxx)</option>
+              <option value="equity">ทุน (3xxx)</option>
+              <option value="revenue">รายได้ (4xxx)</option>
+              <option value="expense">ค่าใช้จ่าย (5xxx)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>ยอดคงเหลือปกติ</label>
+            <select id="new-acc-normal">
+              <option value="debit">เดบิต</option>
+              <option value="credit">เครดิต</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn btn-primary" onclick="addCustomAccount()">เพิ่มบัญชี</button>
+        <div id="chart-feedback"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- สมุดรายวันซื้อ -->
+  <div class="tab-content active" id="tab-purchases">
+    <div class="panel">
+      <h2>
+        <svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M3 3h18v18H3z"/><path d="M7 7h10M7 12h10M7 17h6"/></svg>
+        สมุดรายวันซื้อ (Purchases Journal)
+      </h2>
+      <p class="desc">สำหรับบันทึกการซื้อสินค้าเพื่อขายเป็นเงินเชื่อ (เดบิต: 5100 ซื้อสินค้า / เครดิต: 2100 เจ้าหนี้การค้า) และผ่านรายการไปยังบัญชีแยกประเภทและบัญชีย่อยเจ้าหนี้อัตโนมัติ</p>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>วันที่</label>
+          <input type="date" id="purchases-date">
+        </div>
+        <div class="form-group">
+          <label>เลขที่เอกสาร</label>
+          <input type="text" id="purchases-docNo" placeholder="เช่น PV-001">
+        </div>
+        <div class="form-group">
+          <label>เจ้าหนี้ (บัญชีเครดิต)</label>
+          <select id="purchases-creditor" onchange="toggleNewPartyField('purchases-creditor', 'purchases-creditor-new-group')"></select>
+        </div>
+        <div class="form-group hidden" id="purchases-creditor-new-group">
+          <label>ระบุชื่อเจ้าหนี้รายใหม่</label>
+          <input type="text" id="purchases-creditor-new" placeholder="เช่น บจก.สยามค้าส่ง">
+        </div>
+        <div class="form-group">
+          <label>จำนวนเงิน (บาท)</label>
+          <input type="number" id="purchases-amount" step="0.01" min="0" placeholder="0.00">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>คำอธิบายรายการ</label>
+          <input type="text" id="purchases-desc" placeholder="เช่น ซื้อสินค้าอุปโภคบริโภคเงินเชื่อ">
+        </div>
+        <div class="form-group">
+          <label>เหตุผลที่เลือกบันทึกสมุดเล่มนี้</label>
+          <input type="text" id="purchases-reason" placeholder="ค่าเริ่มต้น: เป็นการซื้อสินค้าเพื่อขายเป็นเงินเชื่อ">
+        </div>
+      </div>
+      <div class="btn-group">
+        <button class="btn btn-primary" onclick="saveJournal('purchases')">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+          บันทึกรายการ
+        </button>
+        <button class="btn btn-secondary" onclick="clearForm('purchases')">
+          <svg class="icon" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+          ล้างฟอร์ม
+        </button>
+      </div>
+      <div id="purchases-feedback"></div>
+      <div id="purchases-list"></div>
+    </div>
+  </div>
+
+  <!-- สมุดรายวันขาย -->
+  <div class="tab-content" id="tab-sales">
+    <div class="panel">
+      <h2>
+        <svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M3 3h18v18H3z"/><path d="M7 7h10M7 12h10M7 17h6"/></svg>
+        สมุดรายวันขาย (Sales Journal)
+      </h2>
+      <p class="desc">สำหรับบันทึกการขายสินค้าเป็นเงินเชื่อ (เดบิต: 1200 ลูกหนี้การค้า / เครดิต: 4100 ขายสินค้า) และผ่านรายการไปยังบัญชีแยกประเภทและบัญชีย่อยลูกหนี้อัตโนมัติ</p>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>วันที่</label>
+          <input type="date" id="sales-date">
+        </div>
+        <div class="form-group">
+          <label>เลขที่เอกสาร</label>
+          <input type="text" id="sales-docNo" placeholder="เช่น SJ-001">
+        </div>
+        <div class="form-group">
+          <label>ลูกหนี้ (บัญชีเดบิต)</label>
+          <select id="sales-debtor" onchange="toggleNewPartyField('sales-debtor', 'sales-debtor-new-group')"></select>
+        </div>
+        <div class="form-group hidden" id="sales-debtor-new-group">
+          <label>ระบุชื่อลูกหนี้รายใหม่</label>
+          <input type="text" id="sales-debtor-new" placeholder="เช่น ร้านมินิมาร์ทสุขใจ">
+        </div>
+        <div class="form-group">
+          <label>จำนวนเงิน (บาท)</label>
+          <input type="number" id="sales-amount" step="0.01" min="0" placeholder="0.00">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>คำอธิบายรายการ</label>
+          <input type="text" id="sales-desc" placeholder="เช่น ขายสินค้าเงินเชื่อ">
+        </div>
+        <div class="form-group">
+          <label>เหตุผลที่เลือกบันทึกสมุดเล่มนี้</label>
+          <input type="text" id="sales-reason" placeholder="ค่าเริ่มต้น: เป็นการขายสินค้าเป็นเงินเชื่อ">
+        </div>
+      </div>
+      <div class="btn-group">
+        <button class="btn btn-primary" onclick="saveJournal('sales')">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+          บันทึกรายการ
+        </button>
+        <button class="btn btn-secondary" onclick="clearForm('sales')">
+          <svg class="icon" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+          ล้างฟอร์ม
+        </button>
+      </div>
+      <div id="sales-feedback"></div>
+      <div id="sales-list"></div>
+    </div>
+  </div>
+
+  <!-- สมุดรายวันรับเงิน -->
+  <div class="tab-content" id="tab-cashReceipts">
+    <div class="panel">
+      <h2>
+        <svg class="icon icon-lg" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/></svg>
+        สมุดรายวันรับเงิน (Cash Receipts Journal)
+      </h2>
+      <p class="desc">สำหรับบันทึกรายการรับเงินสดทุกประเภท (เดบิต: 1100 เงินสด / เครดิต: ลูกหนี้, ขายสินค้า, รายได้อื่น, ทุน ฯลฯ)</p>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>วันที่</label>
+          <input type="date" id="cashReceipts-date">
+        </div>
+        <div class="form-group">
+          <label>เลขที่เอกสาร</label>
+          <input type="text" id="cashReceipts-docNo" placeholder="เช่น RC-001">
+        </div>
+        <div class="form-group">
+          <label>ประเภทรายการ (บัญชีเครดิต)</label>
+          <select id="cashReceipts-type" onchange="updateCashReceiptsAccount()">
+            <option value="debtor">รับชำระจากลูกหนี้ (Cr. 1200)</option>
+            <option value="sales">ขายสินค้าเงินสด (Cr. 4100)</option>
+            <option value="other_rev">รายได้อื่น / ดอกเบี้ยรับ (Cr. 42xx-43xx)</option>
+            <option value="other_acc">รับเงินสดอื่น เช่น เจ้าของลงทุน (Cr. ระบุบัญชี)</option>
+          </select>
+        </div>
+        <div class="form-group" id="cashReceipts-account-group">
+          <label>บัญชีเครดิต</label>
+          <select id="cashReceipts-account" onchange="updateCashReceiptsPartyVisibility()"></select>
+        </div>
+        <div class="form-group hidden" id="cashReceipts-party-group">
+          <label id="cashReceipts-party-label">ชื่อลูกหนี้</label>
+          <select id="cashReceipts-party-select" onchange="toggleNewPartyField('cashReceipts-party-select', 'cashReceipts-party-new-group')"></select>
+        </div>
+        <div class="form-group hidden" id="cashReceipts-party-new-group">
+          <label>ระบุชื่อรายใหม่</label>
+          <input type="text" id="cashReceipts-party-new" placeholder="ระบุชื่อลูกหนี้/คู่ค้า">
+        </div>
+        <div class="form-group">
+          <label>จำนวนเงิน (บาท)</label>
+          <input type="number" id="cashReceipts-amount" step="0.01" min="0" placeholder="0.00">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>คำอธิบายรายการ</label>
+          <input type="text" id="cashReceipts-desc" placeholder="เช่น รับชำระหนี้ค่าสินค้า / ขายเงินสด / เจ้าของนำเงินมาลงทุน">
+        </div>
+        <div class="form-group">
+          <label>เหตุผลที่เลือกบันทึกสมุดเล่มนี้</label>
+          <input type="text" id="cashReceipts-reason" placeholder="ค่าเริ่มต้น: เป็นรายการรับเงินสดเข้ากิจการ">
+        </div>
+      </div>
+      <div class="btn-group">
+        <button class="btn btn-primary" onclick="saveJournal('cashReceipts')">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+          บันทึกรายการ
+        </button>
+        <button class="btn btn-secondary" onclick="clearForm('cashReceipts')">
+          <svg class="icon" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+          ล้างฟอร์ม
+        </button>
+      </div>
+      <div id="cashReceipts-feedback"></div>
+      <div id="cashReceipts-list"></div>
+    </div>
+  </div>
+
+  <!-- สมุดรายวันจ่ายเงิน -->
+  <div class="tab-content" id="tab-cashPayments">
+    <div class="panel">
+      <h2>
+        <svg class="icon icon-lg" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/></svg>
+        สมุดรายวันจ่ายเงิน (Cash Payments Journal)
+      </h2>
+      <p class="desc">สำหรับบันทึกรายการจ่ายเงินสดทุกประเภท (เดบิต: เจ้าหนี้, ซื้อสินค้า, ค่าใช้จ่าย, สินทรัพย์ ฯลฯ / เครดิต: 1100 เงินสด)</p>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>วันที่</label>
+          <input type="date" id="cashPayments-date">
+        </div>
+        <div class="form-group">
+          <label>เลขที่เอกสาร</label>
+          <input type="text" id="cashPayments-docNo" placeholder="เช่น CP-001">
+        </div>
+        <div class="form-group">
+          <label>ประเภทรายการ (บัญชีเดบิต)</label>
+          <select id="cashPayments-type" onchange="updateCashPaymentsAccount()">
+            <option value="creditor">จ่ายชำระเจ้าหนี้ (Dr. 2100)</option>
+            <option value="purchase">ซื้อสินค้าเงินสด (Dr. 5100)</option>
+            <option value="expense">จ่ายค่าใช้จ่าย (Dr. 5xxx)</option>
+            <option value="other_acc">จ่ายเงินอื่น เช่น ซื้ออุปกรณ์/ถอนใช้ (Dr. ระบุบัญชี)</option>
+          </select>
+        </div>
+        <div class="form-group" id="cashPayments-account-group">
+          <label>บัญชีเดบิต</label>
+          <select id="cashPayments-account" onchange="updateCashPaymentsPartyVisibility()"></select>
+        </div>
+        <div class="form-group hidden" id="cashPayments-party-group">
+          <label id="cashPayments-party-label">ชื่อเจ้าหนี้</label>
+          <select id="cashPayments-party-select" onchange="toggleNewPartyField('cashPayments-party-select', 'cashPayments-party-new-group')"></select>
+        </div>
+        <div class="form-group hidden" id="cashPayments-party-new-group">
+          <label>ระบุชื่อรายใหม่</label>
+          <input type="text" id="cashPayments-party-new" placeholder="ระบุชื่อเจ้าหนี้/คู่ค้า">
+        </div>
+        <div class="form-group">
+          <label>จำนวนเงิน (บาท)</label>
+          <input type="number" id="cashPayments-amount" step="0.01" min="0" placeholder="0.00">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>คำอธิบายรายการ</label>
+          <input type="text" id="cashPayments-desc" placeholder="เช่น จ่ายค่าเช่า / จ่ายชำระหนี้เจ้าหนี้">
+        </div>
+        <div class="form-group">
+          <label>เหตุผลที่เลือกบันทึกสมุดเล่มนี้</label>
+          <input type="text" id="cashPayments-reason" placeholder="ค่าเริ่มต้น: เป็นรายการจ่ายเงินสดออกจากกิจการ">
+        </div>
+      </div>
+      <div class="btn-group">
+        <button class="btn btn-primary" onclick="saveJournal('cashPayments')">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+          บันทึกรายการ
+        </button>
+        <button class="btn btn-secondary" onclick="clearForm('cashPayments')">
+          <svg class="icon" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+          ล้างฟอร์ม
+        </button>
+      </div>
+      <div id="cashPayments-feedback"></div>
+      <div id="cashPayments-list"></div>
+    </div>
+  </div>
+
+  <!-- สมุดรายวันทั่วไป -->
+  <div class="tab-content" id="tab-general">
+    <div class="panel">
+      <h2>
+        <svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
+        สมุดรายวันทั่วไป (General Journal)
+      </h2>
+      <p class="desc">สำหรับบันทึกรายการที่ไม่อยู่ในสมุดรายวันเฉพาะ 4 เล่ม เช่น ลงทุนด้วยสินทรัพย์ที่ไม่ใช่เงินสด ส่งคืนสินค้า รับคืนสินค้า รายการปรับปรุงค่าเสื่อมราคา หรือปิดบัญชี (ระบบตรวจสอบยอดเดบิต = เครดิตก่อนบันทึก และเชื่อมโยงบัญชีย่อยอัตโนมัติเมื่อเลือก 1200/2100)</p>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>วันที่</label>
+          <input type="date" id="general-date">
+        </div>
+        <div class="form-group">
+          <label>เลขที่เอกสาร</label>
+          <input type="text" id="general-docNo" placeholder="เช่น GJ-001">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>คำอธิบายรายการ</label>
+          <input type="text" id="general-desc" placeholder="เช่น บันทึกค่าเสื่อมราคา / ส่งคืนสินค้า">
+        </div>
+        <div class="form-group">
+          <label>เหตุผลที่เลือกบันทึกสมุดเล่มนี้</label>
+          <input type="text" id="general-reason" placeholder="ค่าเริ่มต้น: เป็นรายการที่ไม่สามารถบันทึกในสมุดรายวันเฉพาะได้">
+        </div>
+      </div>
+
+      <label style="font-size:12px; color:#6b8fa8; font-weight:400; letter-spacing:0.02em; margin-bottom:6px; display:block;">รายการเดบิต / เครดิต (ระบบตรวจสอบยอดสมดุลอัตโนมัติ)</label>
+      <div class="journal-lines" id="general-lines"></div>
+      <div class="btn-group">
+        <button class="btn btn-secondary" onclick="addGeneralLine()">
+          <svg class="icon" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          เพิ่มแถวบัญชี
+        </button>
+      </div>
+
+      <div id="general-balance" style="margin-top:12px;"></div>
+
+      <div class="btn-group">
+        <button class="btn btn-primary" onclick="saveJournal('general')">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+          บันทึกรายการ
+        </button>
+        <button class="btn btn-secondary" onclick="clearForm('general')">
+          <svg class="icon" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+          ล้างฟอร์ม
+        </button>
+      </div>
+      <div id="general-feedback"></div>
+      <div id="general-list"></div>
+    </div>
+  </div>
+
+  <!-- สรุปรายการค้าทั้งหมด -->
+  <div class="tab-content" id="tab-transactions">
+    <div class="panel">
+      <h2>
+        <svg class="icon icon-lg" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+        สรุปรายการค้าทั้งหมดและเหตุผลการเลือกสมุด
+      </h2>
+      <p class="desc">รวบรวมรายการค้าทั้งหมดจากสมุดรายวันทั้ง 5 เล่ม พร้อมคู่บัญชีเดบิต-เครดิต และเหตุผลการเลือกสมุดรายวัน</p>
+
+      <div class="stats-grid" id="transactions-stats"></div>
+
+      <div class="filter-bar">
+        <label style="font-size:13px; color:#4a6d85;">กรองตามสมุดรายวัน:</label>
+        <select id="transactions-filter-journal" onchange="renderTransactionsSummary()">
+          <option value="all">ทุกสมุดรายวัน (5 เล่ม)</option>
+          <option value="purchases">สมุดรายวันซื้อ</option>
+          <option value="sales">สมุดรายวันขาย</option>
+          <option value="cashReceipts">สมุดรายวันรับเงิน</option>
+          <option value="cashPayments">สมุดรายวันจ่ายเงิน</option>
+          <option value="general">สมุดรายวันทั่วไป</option>
+        </select>
+        <button class="btn btn-success" onclick="exportTransactionsXLSX()">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg>
+          ส่งออก Excel (.xlsx)
+        </button>
+        <button class="btn btn-primary" onclick="openReportPreview('transactions')">
+          <svg class="icon" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          ส่งออก PDF
+        </button>
+        <button class="btn btn-secondary" onclick="exportTransactionsCSV()">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          ส่งออก CSV
+        </button>
+      </div>
+
+      <div id="transactions-table-container"></div>
+    </div>
+  </div>
+
+  <!-- บัญชีแยกประเภท -->
+  <div class="tab-content" id="tab-ledger">
+    <div class="panel">
+      <h2>
+        <svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        บัญชีแยกประเภททั่วไป (General Ledger)
+      </h2>
+      <p class="desc">ผ่านรายการอัตโนมัติจากสมุดรายวันทั้ง 5 เล่ม พร้อมคำนวณยอดคงเหลือเรียงตามวันที่</p>
+      <div class="filter-bar">
+        <select id="ledger-filter-account" onchange="refreshLedger()">
+          <option value="all">แสดงทุกบัญชีที่มีรายการ</option>
+        </select>
+        <button class="btn btn-primary" onclick="refreshLedger()">
+          <svg class="icon" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+          โหลดข้อมูลใหม่
+        </button>
+        <button class="btn btn-success" onclick="exportLedgerXLSX()">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg>
+          ส่งออก Excel (.xlsx)
+        </button>
+        <button class="btn btn-primary" onclick="openReportPreview('ledger')">
+          <svg class="icon" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          ส่งออก PDF
+        </button>
+        <button class="btn btn-secondary" onclick="exportLedger()">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          ส่งออก CSV
+        </button>
+      </div>
+      <div id="ledger-container"></div>
+    </div>
+  </div>
+
+  <!-- บัญชีย่อย -->
+  <div class="tab-content" id="tab-subLedger">
+    <div class="panel">
+      <h2>
+        <svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        บัญชีแยกประเภทย่อย (Subsidiary Ledger)
+      </h2>
+      <p class="desc">รายละเอียดลูกหนี้การค้า (บัญชีคุม 1200) และเจ้าหนี้การค้า (บัญชีคุม 2100) แยกตามรายบุคคล พร้อมตรวจสอบความตรงกันกับบัญชีคุมอัตโนมัติ</p>
+
+      <div class="sub-ledger-tabs">
+        <button class="active" id="subtab-debtor" onclick="switchSubLedger('debtor', this)">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          ลูกหนี้การค้า (คุม 1200)
+        </button>
+        <button id="subtab-creditor" onclick="switchSubLedger('creditor', this)">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          เจ้าหนี้การค้า (คุม 2100)
+        </button>
+      </div>
+
+      <div class="filter-bar">
+        <input type="text" id="new-party-name" placeholder="เพิ่มรายชื่อลูกหนี้/เจ้าหนี้ล่วงหน้า (ไม่บังคับ)" style="flex:1 1 200px; min-width:0; max-width:340px;">
+        <button class="btn btn-secondary" onclick="addPartyManual()">เพิ่มรายชื่อ</button>
+        <button class="btn btn-success" onclick="exportSubLedgerXLSX()">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg>
+          ส่งออก Excel (.xlsx)
+        </button>
+        <button class="btn btn-primary" onclick="openReportPreview('subLedger')">
+          <svg class="icon" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          ส่งออก PDF
+        </button>
+        <button class="btn btn-secondary" onclick="exportSubLedgerCSV()">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          ส่งออก CSV
+        </button>
+      </div>
+
+      <div id="subLedger-reconcile"></div>
+      <div id="subLedger-content"></div>
+    </div>
+  </div>
+
+  <!-- งบทดลอง -->
+  <div class="tab-content" id="tab-trialBalance">
+    <div class="panel">
+      <h2>
+        <svg class="icon icon-lg" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        งบทดลอง (Trial Balance)
+      </h2>
+      <p class="desc">สรุปยอดคงเหลือเดบิตและเครดิตจากบัญชีแยกประเภททั่วไปทุกบัญชี และแจ้งเตือนทันทีเมื่อยอดเดบิตไม่เท่ากับยอดเครดิต</p>
+
+      <div class="stats-grid" id="trialStats"></div>
+
+      <div class="btn-group" style="margin-bottom:16px;">
+        <button class="btn btn-primary" onclick="refreshTrialBalance()">
+          <svg class="icon" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+          คำนวณใหม่
+        </button>
+        <button class="btn btn-success" onclick="exportTrialBalanceXLSX()">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg>
+          ส่งออก Excel (.xlsx)
+        </button>
+        <button class="btn btn-primary" onclick="openReportPreview('trialBalance')">
+          <svg class="icon" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          ส่งออก PDF
+        </button>
+        <button class="btn btn-secondary" onclick="exportTrialBalance()">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          ส่งออก CSV
+        </button>
+        <button class="btn btn-success" onclick="exportFullReportXLSX()">
+          ส่งออก Excel ครบทุกชีต
+        </button>
+        <button class="btn btn-secondary" onclick="openReportPreview('full')">
+          ส่งออก PDF ครบชุด
+        </button>
+        <button class="btn btn-warning" id="toggleUnbalancedTestBtn" onclick="toggleUnbalancedSimulation()">
+          ทดสอบจำลองงบทดลองไม่สมดุล
+        </button>
+        <label class="inline-checkbox">
+          <input type="checkbox" id="trialShowZero" onchange="refreshTrialBalance()">
+          แสดงบัญชีที่มียอด 0.00
+        </label>
+      </div>
+
+      <div id="trialCheck"></div>
+
+      <div class="table-wrap">
+        <table id="trialBalanceTable">
+          <thead>
+            <tr>
+              <th style="width:100px;">รหัส</th>
+              <th>ชื่อบัญชี</th>
+              <th style="width:130px;">หมวด</th>
+              <th style="width:160px; text-align:right;">เดบิต</th>
+              <th style="width:160px; text-align:right;">เครดิต</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <div id="trialSubCheck" style="margin-top:16px;"></div>
+    </div>
+  </div>
+
+  <!-- ตั้งค่า -->
+  <div class="tab-content" id="tab-settings">
+    <div class="panel">
+      <h2>
+        <svg class="icon icon-lg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        ตั้งค่าระบบ &amp; ทดสอบข้อมูล
+      </h2>
+      <p class="desc">จัดการข้อมูลตัวอย่าง (21 รายการค้าสมมติ ครบทุกสมุด) สำรองข้อมูล นำเข้า หรือล้างข้อมูลทั้งหมด</p>
+
+      <div class="alert alert-info">
+        <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+        ระบบบันทึกข้อมูลอัตโนมัติในเบราว์เซอร์ (localStorage) — กดปุ่มโหลดตัวอย่างเพื่อดูรายการค้า หรือทดลองเพิ่ม/ลบรายการได้ทันที
+      </div>
+
+      <div class="btn-group">
+        <button class="btn btn-warning" onclick="loadSampleData()">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+          โหลดข้อมูลตัวอย่าง (21 รายการ)
+        </button>
+        <button class="btn btn-danger" onclick="clearAllData()">
+          <svg class="icon" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+          ล้างข้อมูลทั้งหมด
+        </button>
+        <button class="btn btn-success" onclick="exportAllData()">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+          สำรองข้อมูล (JSON)
+        </button>
+        <label class="btn btn-primary" style="cursor:pointer;">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          นำเข้าข้อมูล
+          <input type="file" accept=".json" onchange="importAllData(event)" style="display:none;">
+        </label>
+      </div>
+
+      <div id="settings-log" style="margin-top:20px;"></div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <p>© 2026 ระบบบัญชีร้านเซนไม่ทรัล - สร้างเพื่อการศึกษาวิชาการบัญชีเบื้องต้น (AC101)</p>
+  <p>สมุดรายวันเฉพาะ 5 เล่ม | ผังบัญชี | แยกประเภททั่วไป | บัญชีย่อยลูกหนี้-เจ้าหนี้ | งบทดลอง</p>
+</footer>
+
+<!-- Modal ตัวอย่างรายงานก่อนพิมพ์ / ส่งออก PDF -->
+<div class="report-modal-backdrop hidden" id="reportModalBackdrop" onclick="if(event.target===this) closeReportPreview()">
+  <div class="report-modal">
+    <div class="report-modal-bar">
+      <h3 id="reportModalTitle">ตัวอย่างรายงานสำหรับส่งออก PDF</h3>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-primary" onclick="triggerPrintPDF()">พิมพ์ / บันทึกเป็น PDF</button>
+        <button class="btn btn-secondary" onclick="closeReportPreview()">ปิดหน้าต่าง</button>
+      </div>
+    </div>
+    <div class="report-modal-body" id="reportModalBody"></div>
+  </div>
+</div>
+
+<!-- พื้นที่สำหรับพิมพ์ / Save as PDF -->
+<div id="print-area"></div>
+
+<script>
+const baseChartOfAccounts = [
+  { code: '1100', name: 'เงินสด', type: 'asset', normal: 'debit' },
+  { code: '1200', name: 'ลูกหนี้การค้า', type: 'asset', normal: 'debit', subledger: 'debtor' },
+  { code: '1300', name: 'สินค้าคงเหลือ (ต้นงวด)', type: 'asset', normal: 'debit' },
+  { code: '1400', name: 'วัสดุสำนักงาน', type: 'asset', normal: 'debit' },
+  { code: '1500', name: 'อุปกรณ์ร้าน', type: 'asset', normal: 'debit' },
+  { code: '1510', name: 'ค่าเสื่อมราคาสะสม - อุปกรณ์ร้าน', type: 'asset', normal: 'credit' },
+  { code: '2100', name: 'เจ้าหนี้การค้า', type: 'liability', normal: 'credit', subledger: 'creditor' },
+  { code: '2200', name: 'ค่าใช้จ่ายค้างจ่าย', type: 'liability', normal: 'credit' },
+  { code: '3100', name: 'ทุน', type: 'equity', normal: 'credit' },
+  { code: '3200', name: 'ถอนใช้ส่วนตัว', type: 'equity', normal: 'debit' },
+  { code: '4100', name: 'ขายสินค้า', type: 'revenue', normal: 'credit' },
+  { code: '4110', name: 'รับคืนสินค้าและส่วนลด', type: 'revenue', normal: 'debit' },
+  { code: '4200', name: 'รายได้ดอกเบี้ย', type: 'revenue', normal: 'credit' },
+  { code: '4300', name: 'รายได้อื่น', type: 'revenue', normal: 'credit' },
+  { code: '5100', name: 'ซื้อสินค้า', type: 'expense', normal: 'debit' },
+  { code: '5110', name: 'ส่งคืนสินค้าและส่วนลด', type: 'expense', normal: 'credit' },
+  { code: '5130', name: 'ค่าขนส่งเข้า', type: 'expense', normal: 'debit' },
+  { code: '5200', name: 'ค่าเช่า', type: 'expense', normal: 'debit' },
+  { code: '5300', name: 'ค่าไฟฟ้า', type: 'expense', normal: 'debit' },
+  { code: '5400', name: 'ค่าโทรศัพท์', type: 'expense', normal: 'debit' },
+  { code: '5500', name: 'ค่าเงินเดือน', type: 'expense', normal: 'debit' },
+  { code: '5600', name: 'ค่าขนส่ง', type: 'expense', normal: 'debit' },
+  { code: '5700', name: 'ค่าโฆษณา', type: 'expense', normal: 'debit' },
+  { code: '5800', name: 'ค่าใช้จ่ายเบ็ดเตล็ด', type: 'expense', normal: 'debit' },
+  { code: '5900', name: 'ค่าเสื่อมราคา', type: 'expense', normal: 'debit' }
+];
+
+const typeLabels = {
+  asset: 'สินทรัพย์',
+  liability: 'หนี้สิน',
+  equity: 'ทุน',
+  revenue: 'รายได้',
+  expense: 'ค่าใช้จ่าย'
+};
+
+const journalMeta = {
+  purchases: { label: 'สมุดรายวันซื้อ', prefix: 'PV' },
+  sales: { label: 'สมุดรายวันขาย', prefix: 'SJ' },
+  cashReceipts: { label: 'สมุดรายวันรับเงิน', prefix: 'RC' },
+  cashPayments: { label: 'สมุดรายวันจ่ายเงิน', prefix: 'CP' },
+  general: { label: 'สมุดรายวันทั่วไป', prefix: 'GJ' }
+};
+
+const STORAGE_KEY = 'sentrual_accounting_v2';
+const LEGACY_KEY = 'sentrual_accounting_v1';
+
+let state = createEmptyState();
+let currentSubLedger = 'debtor';
+
+function createEmptyState() {
+  return {
+    journals: { purchases: [], sales: [], cashReceipts: [], cashPayments: [], general: [] },
+    parties: { debtor: [], creditor: [] },
+    customAccounts: [],
+    simulateUnbalanced: false
+  };
+}
+
+function getAllAccounts() {
+  return [...baseChartOfAccounts, ...(state.customAccounts || [])].sort((a, b) => a.code.localeCompare(b.code));
+}
+
+function getAccount(code) {
+  return getAllAccounts().find(a => a.code === code);
+}
+
+function fmt(n) {
+  return Number(n || 0).toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+function todayStr() {
+  return new Date().toISOString().slice(0, 10);
+}
+
+function escapeHtml(s) {
+  if (s == null) return '';
+  return String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+}
+
+function makeId() {
+  return 'tx_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+}
+
+function normalizeState(raw) {
+  const s = createEmptyState();
+  if (raw && typeof raw === 'object') {
+    if (raw.journals) {
+      for (const k of Object.keys(s.journals)) {
+        if (Array.isArray(raw.journals[k])) {
+          s.journals[k] = raw.journals[k].map(e => ({ ...e, id: String(e.id || makeId()) }));
+        }
+      }
+    }
+    if (raw.parties) {
+      if (Array.isArray(raw.parties.debtor)) s.parties.debtor = [...raw.parties.debtor];
+      if (Array.isArray(raw.parties.creditor)) s.parties.creditor = [...raw.parties.creditor];
+    }
+    if (raw.subLedger) {
+      for (const n of Object.keys(raw.subLedger.debtor || {})) {
+        if (!s.parties.debtor.includes(n)) s.parties.debtor.push(n);
+      }
+      for (const n of Object.keys(raw.subLedger.creditor || {})) {
+        if (!s.parties.creditor.includes(n)) s.parties.creditor.push(n);
+      }
+    }
+    if (Array.isArray(raw.customAccounts)) s.customAccounts = raw.customAccounts;
+    s.simulateUnbalanced = Boolean(raw.simulateUnbalanced);
+  }
+  return s;
+}
+
+function loadState() {
+  const saved = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_KEY);
+  if (saved) {
+    try {
+      state = normalizeState(JSON.parse(saved));
+    } catch (e) {
+      console.error(e);
+      state = createEmptyState();
+    }
+  }
+}
+
+function saveState() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+}
+
+function showFeedback(id, type, html) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.innerHTML = `<div class="alert alert-${type}">${html}</div>`;
+}
+
+function clearFeedback(id) {
+  const el = document.getElementById(id);
+  if (el) el.innerHTML = '';
+}
+
+function switchTab(tab) {
+  document.querySelectorAll('#mainNav button').forEach(b => {
+    b.classList.toggle('active', b.dataset.tab === tab);
+  });
+  document.querySelectorAll('.tab-content').forEach(t => {
+    t.classList.toggle('active', t.id === 'tab-' + tab);
+  });
+  if (tab === 'ledger') refreshLedger();
+  if (tab === 'subLedger') refreshSubLedger();
+  if (tab === 'trialBalance') refreshTrialBalance();
+  if (tab === 'chart') renderChart();
+  if (tab === 'transactions') renderTransactionsSummary();
+}
+
+document.querySelectorAll('#mainNav button').forEach(btn => {
+  btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+});
+
+function getPartyList(kind) {
+  const set = new Set(state.parties[kind] || []);
+  const targetCode = kind === 'debtor' ? '1200' : '2100';
+  for (const jType of Object.keys(state.journals)) {
+    for (const entry of state.journals[jType]) {
+      for (const line of (entry.lines || [])) {
+        if (line.account === targetCode && line.subName) {
+          set.add(line.subName.trim());
+        }
+      }
+    }
+  }
+  return Array.from(set).filter(Boolean).sort((a, b) => a.localeCompare(b, 'th'));
+}
+
+function registerParty(kind, name) {
+  const clean = (name || '').trim();
+  if (!clean) return '';
+  if (!state.parties[kind]) state.parties[kind] = [];
+  if (!state.parties[kind].includes(clean)) {
+    state.parties[kind].push(clean);
+  }
+  return clean;
+}
+
+function refreshPartyDatalists() {
+  const debtors = getPartyList('debtor');
+  const creditors = getPartyList('creditor');
+  document.getElementById('debtor-datalist').innerHTML = debtors.map(n => `<option value="${escapeHtml(n)}">`).join('');
+  document.getElementById('creditor-datalist').innerHTML = creditors.map(n => `<option value="${escapeHtml(n)}">`).join('');
+}
+
+function populatePartySelect(selectId, newGroupId, kind, emptyLabel) {
+  const sel = document.getElementById(selectId);
+  const newGroup = document.getElementById(newGroupId);
+  if (!sel) return;
+  const list = getPartyList(kind);
+  let html = '';
+  if (list.length) {
+    html += list.map(n => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join('');
+    html += `<option value="__NEW__">+ เพิ่ม${kind === 'debtor' ? 'ลูกหนี้' : 'เจ้าหนี้'}รายใหม่...</option>`;
+    sel.innerHTML = html;
+    if (newGroup) newGroup.classList.add('hidden');
+  } else {
+    html = `<option value="__NEW__">+ เพิ่ม${emptyLabel}รายใหม่</option>`;
+    sel.innerHTML = html;
+    if (newGroup) newGroup.classList.remove('hidden');
+  }
+}
+
+function toggleNewPartyField(selectId, newGroupId) {
+  const sel = document.getElementById(selectId);
+  const newGroup = document.getElementById(newGroupId);
+  if (!sel || !newGroup) return;
+  if (sel.value === '__NEW__') {
+    newGroup.classList.remove('hidden');
+  } else {
+    newGroup.classList.add('hidden');
+  }
+}
+
+function resolvePartyValue(selectId, newInputId, kind) {
+  const sel = document.getElementById(selectId);
+  if (!sel) return '';
+  if (sel.value === '__NEW__') {
+    const val = (document.getElementById(newInputId).value || '').trim();
+    return val ? registerParty(kind, val) : '';
+  }
+  return sel.value;
+}
+
+function populateCreditorDropdown() {
+  populatePartySelect('purchases-creditor', 'purchases-creditor-new-group', 'creditor', 'เจ้าหนี้');
+}
+
+function populateDebtorDropdown() {
+  populatePartySelect('sales-debtor', 'sales-debtor-new-group', 'debtor', 'ลูกหนี้');
+}
+
+function updateCashReceiptsAccount() {
+  const type = document.getElementById('cashReceipts-type').value;
+  const accGroup = document.getElementById('cashReceipts-account-group');
+  const accSel = document.getElementById('cashReceipts-account');
+  const accounts = getAllAccounts();
+
+  if (type === 'debtor') {
+    accGroup.classList.add('hidden');
+  } else if (type === 'sales') {
+    accGroup.classList.add('hidden');
+  } else if (type === 'other_rev') {
+    accGroup.classList.remove('hidden');
+    accSel.innerHTML = accounts
+      .filter(a => a.type === 'revenue' && a.code !== '4100' && a.normal === 'credit')
+      .map(a => `<option value="${a.code}">${a.code} - ${escapeHtml(a.name)}</option>`)
+      .join('');
+  } else {
+    accGroup.classList.remove('hidden');
+    accSel.innerHTML = accounts
+      .filter(a => a.code !== '1100')
+      .map(a => `<option value="${a.code}">${a.code} - ${escapeHtml(a.name)}</option>`)
+      .join('');
+  }
+  updateCashReceiptsPartyVisibility();
+}
+
+function updateCashReceiptsPartyVisibility() {
+  const type = document.getElementById('cashReceipts-type').value;
+  const accCode = type === 'debtor' ? '1200' : (type === 'other_acc' ? document.getElementById('cashReceipts-account').value : '');
+  const partyGroup = document.getElementById('cashReceipts-party-group');
+  const newGroup = document.getElementById('cashReceipts-party-new-group');
+  const label = document.getElementById('cashReceipts-party-label');
+
+  if (accCode === '1200' || accCode === '2100') {
+    const kind = accCode === '1200' ? 'debtor' : 'creditor';
+    label.textContent = kind === 'debtor' ? 'ชื่อลูกหนี้' : 'ชื่อเจ้าหนี้';
+    partyGroup.classList.remove('hidden');
+    populatePartySelect('cashReceipts-party-select', 'cashReceipts-party-new-group', kind, kind === 'debtor' ? 'ลูกหนี้' : 'เจ้าหนี้');
+  } else {
+    partyGroup.classList.add('hidden');
+    newGroup.classList.add('hidden');
+  }
+}
+
+function updateCashPaymentsAccount() {
+  const type = document.getElementById('cashPayments-type').value;
+  const accGroup = document.getElementById('cashPayments-account-group');
+  const accSel = document.getElementById('cashPayments-account');
+  const accounts = getAllAccounts();
+
+  if (type === 'creditor' || type === 'purchase') {
+    accGroup.classList.add('hidden');
+  } else if (type === 'expense') {
+    accGroup.classList.remove('hidden');
+    accSel.innerHTML = accounts
+      .filter(a => a.type === 'expense' && a.normal === 'debit' && a.code !== '5100')
+      .map(a => `<option value="${a.code}">${a.code} - ${escapeHtml(a.name)}</option>`)
+      .join('');
+  } else {
+    accGroup.classList.remove('hidden');
+    accSel.innerHTML = accounts
+      .filter(a => a.code !== '1100')
+      .map(a => `<option value="${a.code}">${a.code} - ${escapeHtml(a.name)}</option>`)
+      .join('');
+  }
+  updateCashPaymentsPartyVisibility();
+}
+
+function updateCashPaymentsPartyVisibility() {
+  const type = document.getElementById('cashPayments-type').value;
+  const accCode = type === 'creditor' ? '2100' : (type === 'other_acc' ? document.getElementById('cashPayments-account').value : '');
+  const partyGroup = document.getElementById('cashPayments-party-group');
+  const newGroup = document.getElementById('cashPayments-party-new-group');
+  const label = document.getElementById('cashPayments-party-label');
+
+  if (accCode === '1200' || accCode === '2100') {
+    const kind = accCode === '1200' ? 'debtor' : 'creditor';
+    label.textContent = kind === 'debtor' ? 'ชื่อลูกหนี้' : 'ชื่อเจ้าหนี้';
+    partyGroup.classList.remove('hidden');
+    populatePartySelect('cashPayments-party-select', 'cashPayments-party-new-group', kind, kind === 'debtor' ? 'ลูกหนี้' : 'เจ้าหนี้');
+  } else {
+    partyGroup.classList.add('hidden');
+    newGroup.classList.add('hidden');
+  }
+}
+
+function nextDocNo(type) {
+  const prefix = journalMeta[type].prefix;
+  const count = (state.journals[type] || []).length + 1;
+  return `${prefix}-${String(count).padStart(3, '0')}`;
+}
+
+function addGeneralLine(accountCode = '', subName = '', debit = '', credit = '') {
+  const container = document.getElementById('general-lines');
+  const accounts = getAllAccounts();
+  const row = document.createElement('div');
+  row.className = 'journal-line';
+  row.innerHTML = `
+    <div>
+      <label>บัญชี</label>
+      <select class="gl-account" onchange="onGeneralAccountChange(this)">
+        <option value="">-- เลือกบัญชี --</option>
+        ${accounts.map(a => `<option value="${a.code}" ${a.code === accountCode ? 'selected' : ''}>${a.code} - ${escapeHtml(a.name)}</option>`).join('')}
+      </select>
+    </div>
+    <div>
+      <label>ชื่อลูกหนี้/เจ้าหนี้ (ถ้ามี)</label>
+      <input type="text" class="gl-subname" value="${escapeHtml(subName)}" placeholder="ระบุเมื่อเลือก 1200/2100" oninput="updateGeneralBalance()">
+    </div>
+    <div>
+      <label>เดบิต</label>
+      <input type="number" class="gl-debit" step="0.01" min="0" value="${debit}" placeholder="0.00" oninput="updateGeneralBalance()">
+    </div>
+    <div>
+      <label>เครดิต</label>
+      <input type="number" class="gl-credit" step="0.01" min="0" value="${credit}" placeholder="0.00" oninput="updateGeneralBalance()">
+    </div>
+    <div>
+      <button type="button" class="btn btn-danger" style="padding:8px 12px;" onclick="removeGeneralLine(this)" title="ลบแถว">ลบ</button>
+    </div>
+  `;
+  container.appendChild(row);
+  onGeneralAccountChange(row.querySelector('.gl-account'));
+  updateGeneralBalance();
+}
+
+function onGeneralAccountChange(selectEl) {
+  const row = selectEl.closest('.journal-line');
+  const subInput = row.querySelector('.gl-subname');
+  const code = selectEl.value;
+  if (code === '1200') {
+    subInput.disabled = false;
+    subInput.setAttribute('list', 'debtor-datalist');
+    subInput.placeholder = 'ระบุชื่อลูกหนี้';
+  } else if (code === '2100') {
+    subInput.disabled = false;
+    subInput.setAttribute('list', 'creditor-datalist');
+    subInput.placeholder = 'ระบุชื่อเจ้าหนี้';
+  } else {
+    subInput.value = '';
+    subInput.disabled = true;
+    subInput.removeAttribute('list');
+    subInput.placeholder = 'ไม่ต้องระบุ';
+  }
+  updateGeneralBalance();
+}
+
+function removeGeneralLine(btn) {
+  const container = document.getElementById('general-lines');
+  if (container.querySelectorAll('.journal-line').length <= 2) {
+    showFeedback('general-feedback', 'warning', 'สมุดรายวันทั่วไปต้องมีอย่างน้อย 2 แถว (เดบิตและเครดิต)');
+    return;
+  }
+  btn.closest('.journal-line').remove();
+  updateGeneralBalance();
+}
+
+function updateGeneralBalance() {
+  const rows = document.querySelectorAll('#general-lines .journal-line');
+  let totalDr = 0, totalCr = 0;
+  rows.forEach(r => {
+    totalDr += parseFloat(r.querySelector('.gl-debit').value) || 0;
+    totalCr += parseFloat(r.querySelector('.gl-credit').value) || 0;
+  });
+  const el = document.getElementById('general-balance');
+  const diff = Math.abs(totalDr - totalCr);
+  if (totalDr === 0 && totalCr === 0) {
+    el.innerHTML = `<div class="alert alert-info">กรอกจำนวนเงินเดบิตและเครดิต (รวมเดบิต: 0.00 | รวมเครดิต: 0.00)</div>`;
+  } else if (diff < 0.01) {
+    el.innerHTML = `<div class="alert alert-success">✅ ยอดสมดุลพร้อมบันทึก — รวมเดบิต: <strong>${fmt(totalDr)}</strong> บาท | รวมเครดิต: <strong>${fmt(totalCr)}</strong> บาท</div>`;
+  } else {
+    el.innerHTML = `<div class="alert alert-error">❌ ยอดเดบิตไม่เท่ากับเครดิต — เดบิต: <strong>${fmt(totalDr)}</strong> | เครดิต: <strong>${fmt(totalCr)}</strong> (ผลต่าง ${fmt(diff)} บาท)</div>`;
+  }
+}
+
+function saveJournal(type) {
+  clearFeedback(`${type}-feedback`);
+  const date = document.getElementById(`${type}-date`).value;
+  const docNo = (document.getElementById(`${type}-docNo`).value || '').trim();
+  const reasonInput = (document.getElementById(`${type}-reason`)?.value || '').trim();
+
+  if (!date) { showFeedback(`${type}-feedback`, 'error', '❌ กรุณาเลือกวันที่'); return; }
+  if (!docNo) { showFeedback(`${type}-feedback`, 'error', '❌ กรุณาระบุเลขที่เอกสาร'); return; }
+
+  const entry = { id: makeId(), date, docNo, lines: [] };
+
+  if (type === 'purchases') {
+    const creditor = resolvePartyValue('purchases-creditor', 'purchases-creditor-new', 'creditor');
+    const amount = parseFloat(document.getElementById('purchases-amount').value);
+    const desc = (document.getElementById('purchases-desc').value || '').trim() || `ซื้อสินค้าเงินเชื่อจาก ${creditor}`;
+    if (!creditor) { showFeedback('purchases-feedback', 'error', '❌ กรุณาเลือกหรือระบุชื่อเจ้าหนี้'); return; }
+    if (!amount || amount <= 0) { showFeedback('purchases-feedback', 'error', '❌ กรุณาระบุจำนวนเงินที่มากกว่า 0'); return; }
+    entry.desc = desc;
+    entry.reason = reasonInput || 'เป็นการซื้อสินค้าเพื่อขายเป็นเงินเชื่อ จึงบันทึกในสมุดรายวันซื้อ และผ่านยอดไปยังบัญชีแยกประเภทและบัญชีย่อยเจ้าหนี้';
+    entry.lines = [
+      { account: '5100', debit: amount, credit: 0, desc },
+      { account: '2100', debit: 0, credit: amount, desc, subName: creditor }
+    ];
+  } else if (type === 'sales') {
+    const debtor = resolvePartyValue('sales-debtor', 'sales-debtor-new', 'debtor');
+    const amount = parseFloat(document.getElementById('sales-amount').value);
+    const desc = (document.getElementById('sales-desc').value || '').trim() || `ขายสินค้าเงินเชื่อให้ ${debtor}`;
+    if (!debtor) { showFeedback('sales-feedback', 'error', '❌ กรุณาเลือกหรือระบุชื่อลูกหนี้'); return; }
+    if (!amount || amount <= 0) { showFeedback('sales-feedback', 'error', '❌ กรุณาระบุจำนวนเงินที่มากกว่า 0'); return; }
+    entry.desc = desc;
+    entry.reason = reasonInput || 'เป็นการขายสินค้าเป็นเงินเชื่อ จึงบันทึกในสมุดรายวันขาย และผ่านยอดไปยังบัญชีแยกประเภทและบัญชีย่อยลูกหนี้';
+    entry.lines = [
+      { account: '1200', debit: amount, credit: 0, desc, subName: debtor },
+      { account: '4100', debit: 0, credit: amount, desc }
+    ];
+  } else if (type === 'cashReceipts') {
+    const rtype = document.getElementById('cashReceipts-type').value;
+    const amount = parseFloat(document.getElementById('cashReceipts-amount').value);
+    if (!amount || amount <= 0) { showFeedback('cashReceipts-feedback', 'error', '❌ กรุณาระบุจำนวนเงินที่มากกว่า 0'); return; }
+    let crAcc = '4100';
+    let subName = '';
+    if (rtype === 'debtor') {
+      crAcc = '1200';
+      subName = resolvePartyValue('cashReceipts-party-select', 'cashReceipts-party-new', 'debtor');
+      if (!subName) { showFeedback('cashReceipts-feedback', 'error', '❌ กรุณาเลือกหรือระบุชื่อลูกหนี้'); return; }
+    } else if (rtype === 'sales') {
+      crAcc = '4100';
+    } else {
+      crAcc = document.getElementById('cashReceipts-account').value;
+      if (crAcc === '1200' || crAcc === '2100') {
+        const kind = crAcc === '1200' ? 'debtor' : 'creditor';
+        subName = resolvePartyValue('cashReceipts-party-select', 'cashReceipts-party-new', kind);
+        if (!subName) { showFeedback('cashReceipts-feedback', 'error', `❌ กรุณาเลือกหรือระบุชื่อ${kind === 'debtor' ? 'ลูกหนี้' : 'เจ้าหนี้'}`); return; }
+      }
+    }
+    const crObj = getAccount(crAcc);
+    const desc = (document.getElementById('cashReceipts-desc').value || '').trim() || `รับเงินสด (${crObj ? crObj.name : crAcc}${subName ? ' - ' + subName : ''})`;
+    entry.desc = desc;
+    entry.reason = reasonInput || 'เป็นรายการรับเงินสดเข้ากิจการ จึงบันทึกในสมุดรายวันรับเงิน';
+    entry.lines = [
+      { account: '1100', debit: amount, credit: 0, desc },
+      { account: crAcc, debit: 0, credit: amount, desc, ...(subName ? { subName } : {}) }
+    ];
+  } else if (type === 'cashPayments') {
+    const ptype = document.getElementById('cashPayments-type').value;
+    const amount = parseFloat(document.getElementById('cashPayments-amount').value);
+    if (!amount || amount <= 0) { showFeedback('cashPayments-feedback', 'error', '❌ กรุณาระบุจำนวนเงินที่มากกว่า 0'); return; }
+    let drAcc = '5100';
+    let subName = '';
+    if (ptype === 'creditor') {
+      drAcc = '2100';
+      subName = resolvePartyValue('cashPayments-party-select', 'cashPayments-party-new', 'creditor');
+      if (!subName) { showFeedback('cashPayments-feedback', 'error', '❌ กรุณาเลือกหรือระบุชื่อเจ้าหนี้'); return; }
+    } else if (ptype === 'purchase') {
+      drAcc = '5100';
+    } else {
+      drAcc = document.getElementById('cashPayments-account').value;
+      if (drAcc === '1200' || drAcc === '2100') {
+        const kind = drAcc === '1200' ? 'debtor' : 'creditor';
+        subName = resolvePartyValue('cashPayments-party-select', 'cashPayments-party-new', kind);
+        if (!subName) { showFeedback('cashPayments-feedback', 'error', `❌ กรุณาเลือกหรือระบุชื่อ${kind === 'debtor' ? 'ลูกหนี้' : 'เจ้าหนี้'}`); return; }
+      }
+    }
+    const drObj = getAccount(drAcc);
+    const desc = (document.getElementById('cashPayments-desc').value || '').trim() || `จ่ายเงินสด (${drObj ? drObj.name : drAcc}${subName ? ' - ' + subName : ''})`;
+    entry.desc = desc;
+    entry.reason = reasonInput || 'เป็นรายการจ่ายเงินสดออกจากกิจการ จึงบันทึกในสมุดรายวันจ่ายเงิน';
+    entry.lines = [
+      { account: drAcc, debit: amount, credit: 0, desc, ...(subName ? { subName } : {}) },
+      { account: '1100', debit: 0, credit: amount, desc }
+    ];
+  } else if (type === 'general') {
+    const desc = (document.getElementById('general-desc').value || '').trim() || 'รายการสมุดรายวันทั่วไป';
+    entry.desc = desc;
+    entry.reason = reasonInput || 'เป็นรายการที่ไม่สามารถบันทึกในสมุดรายวันเฉพาะ 4 เล่มได้ จึงบันทึกในสมุดรายวันทั่วไป';
+    const lineEls = document.querySelectorAll('#general-lines .journal-line');
+    let totalDr = 0, totalCr = 0;
+    let lineError = '';
+
+    lineEls.forEach(el => {
+      if (lineError) return;
+      const acc = el.querySelector('.gl-account').value;
+      const subName = (el.querySelector('.gl-subname').value || '').trim();
+      const dr = parseFloat(el.querySelector('.gl-debit').value) || 0;
+      const cr = parseFloat(el.querySelector('.gl-credit').value) || 0;
+      if (!acc && dr === 0 && cr === 0) return;
+      if (!acc) { lineError = '❌ กรุณาเลือกบัญชีให้ครบทุกแถวที่มีจำนวนเงิน'; return; }
+      if (dr < 0 || cr < 0) { lineError = '❌ จำนวนเงินต้องไม่ติดลบ'; return; }
+      if (dr > 0 && cr > 0) { lineError = '❌ ในหนึ่งแถวไม่ควรใส่ทั้งเดบิตและเครดิตพร้อมกัน'; return; }
+      if (dr === 0 && cr === 0) return;
+      if (acc === '1200' && !subName) { lineError = '❌ บัญชี 1200 ลูกหนี้การค้า ต้องระบุชื่อลูกหนี้ด้วยเพื่ออัปเดตบัญชีย่อยให้ตรงกับบัญชีคุม'; return; }
+      if (acc === '2100' && !subName) { lineError = '❌ บัญชี 2100 เจ้าหนี้การค้า ต้องระบุชื่อเจ้าหนี้ด้วยเพื่ออัปเดตบัญชีย่อยให้ตรงกับบัญชีคุม'; return; }
+      if (acc === '1200') registerParty('debtor', subName);
+      if (acc === '2100') registerParty('creditor', subName);
+      entry.lines.push({ account: acc, debit: dr, credit: cr, desc, ...(subName ? { subName } : {}) });
+      totalDr += dr;
+      totalCr += cr;
+    });
+
+    if (lineError) { showFeedback('general-feedback', 'error', lineError); return; }
+    if (entry.lines.length < 2) { showFeedback('general-feedback', 'error', '❌ ต้องมีอย่างน้อย 2 รายการ (เดบิตและเครดิต)'); return; }
+    if (Math.abs(totalDr - totalCr) > 0.01) {
+      showFeedback('general-feedback', 'error', `❌ ไม่สามารถบันทึกได้: ยอดเดบิต (${fmt(totalDr)}) ไม่เท่ากับยอดเครดิต (${fmt(totalCr)}) ผลต่าง ${fmt(Math.abs(totalDr - totalCr))} บาท`);
+      return;
+    }
+  }
+
+  state.journals[type].push(entry);
+  saveState();
+  clearForm(type);
+  refreshAllDropdownsAndViews();
+  showFeedback(`${type}-feedback`, 'success', `✅ บันทึกรายการ ${escapeHtml(entry.docNo)} สำเร็จ และผ่านรายการไปบัญชีแยกประเภท/บัญชีย่อยอัตโนมัติแล้ว`);
+}
+
+function deleteJournal(type, id) {
+  state.journals[type] = (state.journals[type] || []).filter(e => String(e.id) !== String(id));
+  saveState();
+  refreshAllDropdownsAndViews();
+  showFeedback(`${type}-feedback`, 'info', 'ลบรายการแล้ว ระบบคำนวณบัญชีแยกประเภท บัญชีย่อย และงบทดลองใหม่ให้อัตโนมัติ');
+}
+
+function clearForm(type) {
+  clearFeedback(`${type}-feedback`);
+  document.getElementById(`${type}-date`).value = todayStr();
+  document.getElementById(`${type}-docNo`).value = nextDocNo(type);
+  const descEl = document.getElementById(`${type}-desc`);
+  if (descEl) descEl.value = '';
+  const reasonEl = document.getElementById(`${type}-reason`);
+  if (reasonEl) reasonEl.value = '';
+  const amountEl = document.getElementById(`${type}-amount`);
+  if (amountEl) amountEl.value = '';
+  const newInputIds = ['purchases-creditor-new', 'sales-debtor-new', 'cashReceipts-party-new', 'cashPayments-party-new'];
+  newInputIds.forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+
+  if (type === 'general') {
+    const lines = document.getElementById('general-lines');
+    lines.innerHTML = '';
+    addGeneralLine();
+    addGeneralLine();
+    updateGeneralBalance();
+  }
+}
+
+function getCounterpartyLabel(entry, type) {
+  if (type === 'purchases') {
+    const cr = entry.lines.find(l => l.account === '2100');
+    return cr?.subName || '-';
+  }
+  if (type === 'sales') {
+    const dr = entry.lines.find(l => l.account === '1200');
+    return dr?.subName || '-';
+  }
+  if (type === 'cashReceipts') {
+    const cr = entry.lines.find(l => l.credit > 0);
+    if (!cr) return '-';
+    const acc = getAccount(cr.account);
+    return `${cr.account} ${acc ? acc.name : ''}${cr.subName ? ' (' + cr.subName + ')' : ''}`;
+  }
+  if (type === 'cashPayments') {
+    const dr = entry.lines.find(l => l.debit > 0);
+    if (!dr) return '-';
+    const acc = getAccount(dr.account);
+    return `${dr.account} ${acc ? acc.name : ''}${dr.subName ? ' (' + dr.subName + ')' : ''}`;
+  }
+  return entry.lines.map(l => {
+    const acc = getAccount(l.account);
+    const side = l.debit > 0 ? `Dr.${fmt(l.debit)}` : `Cr.${fmt(l.credit)}`;
+    return `${l.account} ${acc ? acc.name : ''}${l.subName ? ' (' + l.subName + ')' : ''} [${side}]`;
+  }).join('<br>');
+}
+
+function renderJournalList(type) {
+  const container = document.getElementById(`${type}-list`);
+  const items = state.journals[type] || [];
+  if (!items.length) {
+    container.innerHTML = '<div class="alert alert-info">ยังไม่มีรายการในสมุดเล่มนี้</div>';
+    return;
+  }
+  const sorted = [...items].sort((a, b) => a.date.localeCompare(b.date) || a.docNo.localeCompare(b.docNo));
+  let totalAmount = 0;
+
+  const colTitle = type === 'purchases' ? 'เจ้าหนี้การค้า'
+    : type === 'sales' ? 'ลูกหนี้การค้า'
+    : type === 'cashReceipts' ? 'บัญชีเครดิต'
+    : type === 'cashPayments' ? 'บัญชีเดบิต'
+    : 'รายการเดบิต / เครดิต';
+
+  const rows = sorted.map((e, idx) => {
+    const amount = e.lines.reduce((s, l) => s + (l.debit || 0), 0);
+    totalAmount += amount;
+    const counterparty = getCounterpartyLabel(e, type);
+    return `
+      <tr>
+        <td class="center">${idx + 1}</td>
+        <td class="center">${escapeHtml(e.date)}</td>
+        <td>${escapeHtml(e.docNo)}</td>
+        <td>${type === 'general' ? counterparty : escapeHtml(counterparty)}</td>
+        <td>${escapeHtml(e.desc || '')}${e.reason ? `<div style="font-size:11.5px; color:#6b8fa8; margin-top:2px;">เหตุผล: ${escapeHtml(e.reason)}</div>` : ''}</td>
+        <td class="num">${fmt(amount)}</td>
+        <td class="center">
+          <button class="btn btn-danger" style="padding:5px 10px; font-size:11px;" onclick="deleteJournal('${type}', '${escapeHtml(e.id)}')" title="ลบรายการ">ลบ</button>
+        </td>
+      </tr>
+    `;
+  }).join('');
+
+  container.innerHTML = `
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:55px;">ลำดับ</th>
+            <th style="width:110px;">วันที่</th>
+            <th style="width:105px;">เลขที่</th>
+            <th>${colTitle}</th>
+            <th>คำอธิบาย / เหตุผล</th>
+            <th style="width:130px; text-align:right;">จำนวนเงิน</th>
+            <th style="width:70px; text-align:center;">ลบ</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${rows}
+          <tr class="total-row">
+            <td colspan="5" style="text-align:right;">รวมทั้งสิ้น (${sorted.length} รายการ)</td>
+            <td class="num">${fmt(totalAmount)}</td>
+            <td></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+function getAllEntriesSorted(includeSimulated = true) {
+  const all = [];
+  for (const jType of ['purchases', 'sales', 'cashReceipts', 'cashPayments', 'general']) {
+    for (const e of (state.journals[jType] || [])) {
+      all.push({
+        ...e,
+        journalType: jType,
+        journalLabel: journalMeta[jType].label
+      });
+    }
+  }
+  if (includeSimulated && state.simulateUnbalanced) {
+    all.push({
+      id: 'sim_unbalanced',
+      date: '2026-11-30',
+      docNo: 'TEST-ERR',
+      desc: '[รายการทดสอบ] จำลองเดบิตไม่เท่ากับเครดิต',
+      reason: 'จำลองความผิดพลาดเพื่อทดสอบการแจ้งเตือนงบทดลอง',
+      journalType: 'general',
+      journalLabel: 'สมุดรายวันทั่วไป (ทดสอบ)',
+      isSimulated: true,
+      lines: [
+        { account: '1100', debit: 1000, credit: 0, desc: '[ทดสอบ] เงินสดเกิน' },
+        { account: '4100', debit: 0, credit: 500, desc: '[ทดสอบ] ขายสินค้าขาด 500' }
+      ]
+    });
+  }
+  return all.sort((a, b) => a.date.localeCompare(b.date) || a.docNo.localeCompare(b.docNo) || String(a.id).localeCompare(String(b.id)));
+}
+
+function computeLedgers(includeSimulated = true) {
+  const entries = getAllEntriesSorted(includeSimulated);
+  const gl = {};
+  const sub = { debtor: {}, creditor: {} };
+
+  for (const acc of getAllAccounts()) {
+    gl[acc.code] = {
+      account: acc,
+      entries: [],
+      totalDebit: 0,
+      totalCredit: 0,
+      balance: 0,
+      balanceSide: acc.normal
+    };
+  }
+
+  for (const name of getPartyList('debtor')) {
+    sub.debtor[name] = { name, entries: [], totalDebit: 0, totalCredit: 0, balance: 0 };
+  }
+  for (const name of getPartyList('creditor')) {
+    sub.creditor[name] = { name, entries: [], totalDebit: 0, totalCredit: 0, balance: 0 };
+  }
+
+  for (const entry of entries) {
+    for (const line of (entry.lines || [])) {
+      const dr = Number(line.debit || 0);
+      const cr = Number(line.credit || 0);
+      if (!gl[line.account]) {
+        const fallbackAcc = getAccount(line.account) || { code: line.account, name: 'บัญชีไม่ระบุ', type: 'expense', normal: 'debit' };
+        gl[line.account] = { account: fallbackAcc, entries: [], totalDebit: 0, totalCredit: 0, balance: 0, balanceSide: fallbackAcc.normal };
+      }
+      const ledger = gl[line.account];
+      ledger.totalDebit += dr;
+      ledger.totalCredit += cr;
+
+      const netSigned = ledger.account.normal === 'debit'
+        ? (ledger.totalDebit - ledger.totalCredit)
+        : (ledger.totalCredit - ledger.totalDebit);
+      const side = netSigned >= 0 ? ledger.account.normal : (ledger.account.normal === 'debit' ? 'credit' : 'debit');
+      ledger.balance = Math.abs(netSigned);
+      ledger.balanceSide = side;
+
+      ledger.entries.push({
+        date: entry.date,
+        docNo: entry.docNo,
+        journalType: entry.journalType,
+        journalLabel: entry.journalLabel,
+        desc: line.desc || entry.desc || '',
+        subName: line.subName || '',
+        debit: dr,
+        credit: cr,
+        runningBalance: ledger.balance,
+        runningSide: side
+      });
+
+      if ((line.account === '1200' || line.account === '2100') && line.subName) {
+        const kind = line.account === '1200' ? 'debtor' : 'creditor';
+        if (!sub[kind][line.subName]) {
+          sub[kind][line.subName] = { name: line.subName, entries: [], totalDebit: 0, totalCredit: 0, balance: 0 };
+        }
+        const sAcc = sub[kind][line.subName];
+        sAcc.totalDebit += dr;
+        sAcc.totalCredit += cr;
+        sAcc.balance = kind === 'debtor' ? (sAcc.totalDebit - sAcc.totalCredit) : (sAcc.totalCredit - sAcc.totalDebit);
+        sAcc.entries.push({
+          date: entry.date,
+          docNo: entry.docNo,
+          journalLabel: entry.journalLabel,
+          desc: line.desc || entry.desc || '',
+          debit: dr,
+          credit: cr,
+          balance: sAcc.balance
+        });
+      }
+    }
+  }
+
+  return { gl, sub };
+}
+
+function renderChart() {
+  const tbody = document.querySelector('#chartTable tbody');
+  tbody.innerHTML = getAllAccounts().map(a => `
+    <tr class="${a.type}">
+      <td class="code">${escapeHtml(a.code)}</td>
+      <td>${escapeHtml(a.name)}</td>
+      <td>${typeLabels[a.type] || a.type}</td>
+      <td><span class="badge badge-${a.normal}">${a.normal === 'debit' ? 'เดบิต' : 'เครดิต'}</span></td>
+    </tr>
+  `).join('');
+}
+
+function addCustomAccount() {
+  clearFeedback('chart-feedback');
+  const code = (document.getElementById('new-acc-code').value || '').trim();
+  const name = (document.getElementById('new-acc-name').value || '').trim();
+  const type = document.getElementById('new-acc-type').value;
+  const normal = document.getElementById('new-acc-normal').value;
+  if (!code || !name) { showFeedback('chart-feedback', 'error', '❌ กรุณาระบุรหัสและชื่อบัญชี'); return; }
+  if (getAccount(code)) { showFeedback('chart-feedback', 'error', `❌ รหัสบัญชี ${escapeHtml(code)} มีอยู่แล้ว`); return; }
+  state.customAccounts.push({ code, name, type, normal });
+  saveState();
+  document.getElementById('new-acc-code').value = '';
+  document.getElementById('new-acc-name').value = '';
+  renderChart();
+  refreshAllDropdownsAndViews();
+  showFeedback('chart-feedback', 'success', `✅ เพิ่มบัญชี ${escapeHtml(code)} - ${escapeHtml(name)} เรียบร้อย`);
+}
+
+function refreshLedger() {
+  const { gl } = computeLedgers(true);
+  const filterSel = document.getElementById('ledger-filter-account');
+  const selectedVal = filterSel.value || 'all';
+
+  const activeLedgers = Object.values(gl)
+    .filter(l => l.entries.length > 0)
+    .sort((a, b) => a.account.code.localeCompare(b.account.code));
+
+  filterSel.innerHTML = '<option value="all">แสดงทุกบัญชีที่มีรายการ (' + activeLedgers.length + ' บัญชี)</option>' +
+    activeLedgers.map(l => `<option value="${l.account.code}" ${l.account.code === selectedVal ? 'selected' : ''}>${l.account.code} - ${escapeHtml(l.account.name)}</option>`).join('');
+
+  const shown = selectedVal === 'all' ? activeLedgers : activeLedgers.filter(l => l.account.code === selectedVal);
+  const container = document.getElementById('ledger-container');
+
+  if (!shown.length) {
+    container.innerHTML = '<div class="alert alert-info">ยังไม่มีรายการบัญชีแยกประเภท กรุณาบันทึกรายการในสมุดรายวัน หรือกดปุ่มโหลดตัวอย่างเพื่อดูรายการค้า</div>';
+    return;
+  }
+
+  container.innerHTML = shown.map(l => {
+    const acc = l.account;
+    const isAbnormal = l.balance > 0.005 && l.balanceSide !== acc.normal;
+    const sideLabel = l.balanceSide === 'debit' ? 'เดบิต (Dr.)' : 'เครดิต (Cr.)';
+    return `
+      <div class="ledger-account">
+        <div class="ledger-account-header">
+          <h3>${escapeHtml(acc.code)} - ${escapeHtml(acc.name)} <span class="badge badge-${acc.normal}">${typeLabels[acc.type]} | ปกติ ${acc.normal === 'debit' ? 'เดบิต' : 'เครดิต'}</span></h3>
+          <span>รวมเดบิต ${fmt(l.totalDebit)} | รวมเครดิต ${fmt(l.totalCredit)}</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:105px;">วันที่</th>
+                <th style="width:140px;">สมุดรายวัน</th>
+                <th style="width:95px;">เลขที่</th>
+                <th>รายการ</th>
+                <th style="width:125px; text-align:right;">เดบิต</th>
+                <th style="width:125px; text-align:right;">เครดิต</th>
+                <th style="width:150px; text-align:right;">ยอดคงเหลือ</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${l.entries.map(e => `
+                <tr>
+                  <td class="center">${escapeHtml(e.date)}</td>
+                  <td><span class="badge badge-journal">${escapeHtml(e.journalLabel)}</span></td>
+                  <td>${escapeHtml(e.docNo)}</td>
+                  <td>${escapeHtml(e.desc)}${e.subName ? ` <span style="color:#4a90b8;">(${escapeHtml(e.subName)})</span>` : ''}</td>
+                  <td class="num">${e.debit > 0 ? fmt(e.debit) : '-'}</td>
+                  <td class="num">${e.credit > 0 ? fmt(e.credit) : '-'}</td>
+                  <td class="num">${fmt(e.runningBalance)} <small>(${e.runningSide === 'debit' ? 'Dr' : 'Cr'})</small></td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+        <div class="ledger-balance ${l.balanceSide}">
+          ยอดคงเหลือสุทธิ: <strong>${fmt(l.balance)} บาท (${sideLabel})</strong>
+          ${isAbnormal ? '<span class="badge badge-warn" style="margin-left:8px;">ยอดคงเหลืออยู่ด้านตรงข้ามปกติ</span>' : ''}
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function switchSubLedger(kind, btnEl) {
+  currentSubLedger = kind;
+  document.querySelectorAll('.sub-ledger-tabs button').forEach(b => b.classList.remove('active'));
+  if (btnEl) btnEl.classList.add('active');
+  refreshSubLedger();
+}
+
+function addPartyManual() {
+  const input = document.getElementById('new-party-name');
+  const name = (input.value || '').trim();
+  if (!name) return;
+  registerParty(currentSubLedger, name);
+  saveState();
+  input.value = '';
+  refreshAllDropdownsAndViews();
+}
+
+function refreshSubLedger() {
+  const { gl, sub } = computeLedgers(true);
+  const kind = currentSubLedger;
+  const controlCode = kind === 'debtor' ? '1200' : '2100';
+  const controlName = kind === 'debtor' ? 'ลูกหนี้การค้า' : 'เจ้าหนี้การค้า';
+  const parties = Object.values(sub[kind]).sort((a, b) => a.name.localeCompare(b.name, 'th'));
+
+  const controlLedger = gl[controlCode];
+  const controlBalance = controlLedger
+    ? (kind === 'debtor' ? (controlLedger.totalDebit - controlLedger.totalCredit) : (controlLedger.totalCredit - controlLedger.totalDebit))
+    : 0;
+  const sumSubBalances = parties.reduce((s, p) => s + p.balance, 0);
+  const diff = Math.abs(controlBalance - sumSubBalances);
+
+  const reconcileEl = document.getElementById('subLedger-reconcile');
+  reconcileEl.innerHTML = `
+    <div class="check-result ${diff < 0.01 ? 'check-pass' : 'check-fail'}" style="margin-bottom:20px;">
+      <span>
+        <strong>ตรวจสอบความตรงกันกับบัญชีคุม (${controlCode} ${controlName}):</strong>
+        ยอดรวมบัญชีย่อยรายตัว = <strong>${fmt(sumSubBalances)}</strong> บาท |
+        ยอดบัญชีคุมในแยกประเภททั่วไป = <strong>${fmt(controlBalance)}</strong> บาท
+        ${diff < 0.01 ? ' ✅ <strong>ตรงกัน (ผลต่าง 0.00 บาท)</strong>' : ` ❌ <strong>ไม่ตรงกัน (ผลต่าง ${fmt(diff)} บาท)</strong>`}
+      </span>
+    </div>
+  `;
+
+  const container = document.getElementById('subLedger-content');
+  if (!parties.length) {
+    container.innerHTML = `<div class="alert alert-info">ยังไม่มีรายการ${controlName}</div>`;
+    return;
+  }
+
+  let summaryRows = parties.map(p => `
+    <tr>
+      <td>${escapeHtml(p.name)}</td>
+      <td class="num">${fmt(p.totalDebit)}</td>
+      <td class="num">${fmt(p.totalCredit)}</td>
+      <td class="num"><strong>${fmt(p.balance)}</strong></td>
+    </tr>
+  `).join('');
+
+  const detailHtml = parties.map(p => `
+    <div class="ledger-account">
+      <div class="ledger-account-header">
+        <h3>${escapeHtml(p.name)}</h3>
+        <span>รวมเดบิต ${fmt(p.totalDebit)} | รวมเครดิต ${fmt(p.totalCredit)}</span>
+      </div>
+      ${p.entries.length ? `
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:105px;">วันที่</th>
+                <th style="width:140px;">สมุดรายวัน</th>
+                <th style="width:95px;">เลขที่</th>
+                <th>รายการ</th>
+                <th style="width:125px; text-align:right;">เดบิต</th>
+                <th style="width:125px; text-align:right;">เครดิต</th>
+                <th style="width:140px; text-align:right;">ยอดคงเหลือ</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${p.entries.map(e => `
+                <tr>
+                  <td class="center">${escapeHtml(e.date)}</td>
+                  <td><span class="badge badge-journal">${escapeHtml(e.journalLabel)}</span></td>
+                  <td>${escapeHtml(e.docNo)}</td>
+                  <td>${escapeHtml(e.desc)}</td>
+                  <td class="num">${e.debit > 0 ? fmt(e.debit) : '-'}</td>
+                  <td class="num">${e.credit > 0 ? fmt(e.credit) : '-'}</td>
+                  <td class="num">${fmt(e.balance)}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      ` : '<div style="padding:14px 20px; color:#8ba5b8; font-size:13px;">ยังไม่มีรายการเคลื่อนไหว</div>'}
+      <div class="ledger-balance ${kind === 'debtor' ? 'debit' : 'credit'}">
+        ยอดคงเหลือ${kind === 'debtor' ? 'ลูกหนี้' : 'เจ้าหนี้'}: <strong>${fmt(p.balance)} บาท</strong>
+      </div>
+    </div>
+  `).join('');
+
+  container.innerHTML = `
+    <div class="panel" style="padding:18px; margin-bottom:20px; background:#fafdff;">
+      <h3 style="font-size:15px; color:#1e3a5f; margin-bottom:8px; font-weight:500;">สรุปยอด${controlName}รายตัว</h3>
+      <div class="table-wrap">
+        <table style="margin-top:8px;">
+          <thead>
+            <tr>
+              <th>ชื่อ${kind === 'debtor' ? 'ลูกหนี้' : 'เจ้าหนี้'}</th>
+              <th style="width:140px; text-align:right;">เดบิต</th>
+              <th style="width:140px; text-align:right;">เครดิต</th>
+              <th style="width:160px; text-align:right;">ยอดคงเหลือ</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${summaryRows}
+            <tr class="total-row">
+              <td>รวมยอดบัญชีย่อยทั้งหมด</td>
+              <td class="num">${fmt(parties.reduce((s, p) => s + p.totalDebit, 0))}</td>
+              <td class="num">${fmt(parties.reduce((s, p) => s + p.totalCredit, 0))}</td>
+              <td class="num">${fmt(sumSubBalances)}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    ${detailHtml}
+  `;
+}
+
+function refreshTrialBalance() {
+  const { gl, sub } = computeLedgers(true);
+  const showZero = document.getElementById('trialShowZero')?.checked;
+  const rowsData = [];
+  let totalDr = 0, totalCr = 0;
+
+  for (const acc of getAllAccounts()) {
+    const l = gl[acc.code];
+    const net = (l?.totalDebit || 0) - (l?.totalCredit || 0);
+    const dr = net > 0.005 ? net : 0;
+    const cr = net < -0.005 ? Math.abs(net) : 0;
+    if (!showZero && dr === 0 && cr === 0) continue;
+    totalDr += dr;
+    totalCr += cr;
+    rowsData.push({ acc, dr, cr });
+  }
+
+  const diff = Math.abs(totalDr - totalCr);
+  const balanced = diff < 0.01;
+  const hasEntries = getAllEntriesSorted(true).length > 0;
+
+  const simBtn = document.getElementById('toggleUnbalancedTestBtn');
+  if (simBtn) {
+    simBtn.textContent = state.simulateUnbalanced ? 'ยกเลิกการจำลองยอดไม่สมดุล' : 'ทดสอบจำลองงบทดลองไม่สมดุล';
+    simBtn.className = state.simulateUnbalanced ? 'btn btn-danger' : 'btn btn-warning';
+  }
+
+  document.getElementById('trialStats').innerHTML = `
+    <div class="stat-card">
+      <h3>จำนวนบัญชีในงบทดลอง</h3>
+      <div class="value">${rowsData.length} บัญชี</div>
+    </div>
+    <div class="stat-card green">
+      <h3>รวมยอดเดบิต</h3>
+      <div class="value">${fmt(totalDr)}</div>
+    </div>
+    <div class="stat-card orange">
+      <h3>รวมยอดเครดิต</h3>
+      <div class="value">${fmt(totalCr)}</div>
+    </div>
+    <div class="stat-card ${!hasEntries ? '' : (balanced ? 'green' : 'red')}">
+      <h3>สถานะงบทดลอง</h3>
+      <div class="value">${!hasEntries ? 'ยังไม่มีข้อมูล' : (balanced ? 'สมดุล' : 'ไม่สมดุล')}</div>
+    </div>
+  `;
+
+  const tbody = document.querySelector('#trialBalanceTable tbody');
+  if (!rowsData.length) {
+    tbody.innerHTML = '<tr><td colspan="5" class="center" style="padding:20px; color:#8ba5b8;">ยังไม่มีข้อมูลบัญชี — กดปุ่มโหลดตัวอย่างเพื่อดูรายการค้า</td></tr>';
+  } else {
+    tbody.innerHTML = rowsData.map(r => `
+      <tr>
+        <td class="code">${escapeHtml(r.acc.code)}</td>
+        <td>${escapeHtml(r.acc.name)}</td>
+        <td>${typeLabels[r.acc.type] || r.acc.type}</td>
+        <td class="num">${r.dr > 0 ? fmt(r.dr) : '-'}</td>
+        <td class="num">${r.cr > 0 ? fmt(r.cr) : '-'}</td>
+      </tr>
+    `).join('') + `
+      <tr class="total-row">
+        <td colspan="3" style="text-align:right;">รวมทั้งสิ้น</td>
+        <td class="num">${fmt(totalDr)}</td>
+        <td class="num">${fmt(totalCr)}</td>
+      </tr>
+    `;
+  }
+
+  const checkEl = document.getElementById('trialCheck');
+  if (!hasEntries) {
+    checkEl.innerHTML = '<div class="alert alert-info">ยังไม่มีรายการค้าสำหรับตรวจสอบงบทดลอง</div>';
+  } else if (balanced) {
+    checkEl.innerHTML = `<div class="check-result check-pass">✅ <strong>งบทดลองสมดุล:</strong> ยอดรวมเดบิต (${fmt(totalDr)} บาท) เท่ากับยอดรวมเครดิต (${fmt(totalCr)} บาท)</div>`;
+  } else {
+    checkEl.innerHTML = `<div class="check-result check-fail">❌ <strong>แจ้งเตือน: งบทดลองไม่สมดุล!</strong> ยอดรวมเดบิต (${fmt(totalDr)} บาท) ไม่เท่ากับยอดรวมเครดิต (${fmt(totalCr)} บาท) — ผลต่าง <strong>${fmt(diff)} บาท</strong> ${state.simulateUnbalanced ? '(กำลังเปิดโหมดจำลองเพื่อทดสอบระบบ)' : ''}</div>`;
+  }
+
+  const arControl = (gl['1200']?.totalDebit || 0) - (gl['1200']?.totalCredit || 0);
+  const arSubSum = Object.values(sub.debtor).reduce((s, p) => s + p.balance, 0);
+  const apControl = (gl['2100']?.totalCredit || 0) - (gl['2100']?.totalDebit || 0);
+  const apSubSum = Object.values(sub.creditor).reduce((s, p) => s + p.balance, 0);
+  const subOk = Math.abs(arControl - arSubSum) < 0.01 && Math.abs(apControl - apSubSum) < 0.01;
+
+  document.getElementById('trialSubCheck').innerHTML = hasEntries ? `
+    <div class="check-result ${subOk ? 'check-pass' : 'check-fail'}">
+      <span>
+        <strong>ตรวจสอบบัญชีคุมกับบัญชีย่อย:</strong>
+        ลูกหนี้การค้า (1200) = ${fmt(arControl)} vs รวมบัญชีย่อยลูกหนี้ = ${fmt(arSubSum)} |
+        เจ้าหนี้การค้า (2100) = ${fmt(apControl)} vs รวมบัญชีย่อยเจ้าหนี้ = ${fmt(apSubSum)}
+        ${subOk ? ' ✅ <strong>ตรงกันทั้งหมด</strong>' : ' ❌ <strong>พบยอดไม่ตรงกัน</strong>'}
+      </span>
+    </div>
+  ` : '';
+}
+
+function toggleUnbalancedSimulation() {
+  state.simulateUnbalanced = !state.simulateUnbalanced;
+  saveState();
+  refreshAllDropdownsAndViews();
+}
+
+function renderTransactionsSummary() {
+  const filter = document.getElementById('transactions-filter-journal')?.value || 'all';
+  const all = getAllEntriesSorted(false);
+  const filtered = filter === 'all' ? all : all.filter(e => e.journalType === filter);
+
+  const counts = { purchases: 0, sales: 0, cashReceipts: 0, cashPayments: 0, general: 0 };
+  all.forEach(e => { if (counts[e.journalType] !== undefined) counts[e.journalType]++; });
+
+  document.getElementById('transactions-stats').innerHTML = `
+    <div class="stat-card"><h3>รายการค้าทั้งหมด</h3><div class="value">${all.length} รายการ</div></div>
+    <div class="stat-card green"><h3>ซื้อ / ขาย</h3><div class="value">${counts.purchases} / ${counts.sales}</div></div>
+    <div class="stat-card orange"><h3>รับเงิน / จ่ายเงิน</h3><div class="value">${counts.cashReceipts} / ${counts.cashPayments}</div></div>
+    <div class="stat-card"><h3>สมุดรายวันทั่วไป</h3><div class="value">${counts.general} รายการ</div></div>
+  `;
+
+  const container = document.getElementById('transactions-table-container');
+  if (!filtered.length) {
+    container.innerHTML = '<div class="alert alert-info">ยังไม่มีรายการค้า — กดปุ่มโหลดตัวอย่างเพื่อดูรายการค้า 21 รายการ</div>';
+    return;
+  }
+
+  const rows = filtered.map((e, idx) => {
+    const debitLines = e.lines.filter(l => l.debit > 0);
+    const creditLines = e.lines.filter(l => l.credit > 0);
+    const total = debitLines.reduce((s, l) => s + l.debit, 0);
+    const entryText = `
+      <ul class="entry-lines-list">
+        ${debitLines.map(l => {
+          const acc = getAccount(l.account);
+          return `<li>Dr. ${escapeHtml(l.account)} ${escapeHtml(acc ? acc.name : '')}${l.subName ? ` (${escapeHtml(l.subName)})` : ''} <strong>${fmt(l.debit)}</strong></li>`;
+        }).join('')}
+        ${creditLines.map(l => {
+          const acc = getAccount(l.account);
+          return `<li class="cr-line">Cr. ${escapeHtml(l.account)} ${escapeHtml(acc ? acc.name : '')}${l.subName ? ` (${escapeHtml(l.subName)})` : ''} <strong>${fmt(l.credit)}</strong></li>`;
+        }).join('')}
+      </ul>
+    `;
+    return `
+      <tr>
+        <td class="center">${idx + 1}</td>
+        <td class="center">${escapeHtml(e.date)}</td>
+        <td>${escapeHtml(e.docNo)}</td>
+        <td><span class="badge badge-journal">${escapeHtml(e.journalLabel)}</span></td>
+        <td>${escapeHtml(e.desc)}</td>
+        <td>${entryText}</td>
+        <td class="num">${fmt(total)}</td>
+        <td style="font-size:12.5px; color:#4a6d85;">${escapeHtml(e.reason || '-')}</td>
+      </tr>
+    `;
+  }).join('');
+
+  const totalAll = filtered.reduce((s, e) => s + e.lines.reduce((ls, l) => ls + (l.debit || 0), 0), 0);
+
+  container.innerHTML = `
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:50px;">ลำดับ</th>
+            <th style="width:100px;">วันที่</th>
+            <th style="width:85px;">เลขที่</th>
+            <th style="width:130px;">สมุดที่ใช้</th>
+            <th>รายการค้า</th>
+            <th style="min-width:260px;">เดบิต / เครดิต</th>
+            <th style="width:110px; text-align:right;">จำนวนเงิน</th>
+            <th style="min-width:220px;">เหตุผลที่เลือกสมุด</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${rows}
+          <tr class="total-row">
+            <td colspan="6" style="text-align:right;">รวมทั้งสิ้น (${filtered.length} รายการ)</td>
+            <td class="num">${fmt(totalAll)}</td>
+            <td></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+/* ====== ตัวช่วยดึงข้อมูลรายงานให้ตรงกันทุกช่องทาง (หน้าจอ / CSV / Excel / PDF) ====== */
+function getTransactionsReportModel() {
+  const filter = document.getElementById('transactions-filter-journal')?.value || 'all';
+  const all = getAllEntriesSorted(false);
+  const filtered = filter === 'all' ? all : all.filter(e => e.journalType === filter);
+  const filterLabel = filter === 'all' ? 'ทุกสมุดรายวัน (5 เล่ม)' : (journalMeta[filter]?.label || filter);
+  const totalAmount = filtered.reduce((s, e) => s + e.lines.reduce((ls, l) => ls + (l.debit || 0), 0), 0);
+  return { filter, filterLabel, entries: filtered, totalAmount };
+}
+
+function getLedgerReportModel() {
+  const { gl } = computeLedgers(true);
+  const filterVal = document.getElementById('ledger-filter-account')?.value || 'all';
+  const activeLedgers = Object.values(gl)
+    .filter(l => l.entries.length > 0)
+    .sort((a, b) => a.account.code.localeCompare(b.account.code));
+  const ledgers = filterVal === 'all' ? activeLedgers : activeLedgers.filter(l => l.account.code === filterVal);
+  return { filterVal, ledgers };
+}
+
+function getSubLedgerReportModel(kindOverride = null) {
+  const { gl, sub } = computeLedgers(true);
+  const kind = kindOverride || currentSubLedger;
+  const controlCode = kind === 'debtor' ? '1200' : '2100';
+  const controlName = kind === 'debtor' ? 'ลูกหนี้การค้า' : 'เจ้าหนี้การค้า';
+  const parties = Object.values(sub[kind]).sort((a, b) => a.name.localeCompare(b.name, 'th'));
+  const controlLedger = gl[controlCode];
+  const controlBalance = controlLedger
+    ? (kind === 'debtor' ? (controlLedger.totalDebit - controlLedger.totalCredit) : (controlLedger.totalCredit - controlLedger.totalDebit))
+    : 0;
+  const sumSubBalances = parties.reduce((s, p) => s + p.balance, 0);
+  const diff = Math.abs(controlBalance - sumSubBalances);
+  return { kind, controlCode, controlName, parties, controlBalance, sumSubBalances, diff, matched: diff < 0.01 };
+}
+
+function getTrialBalanceReportModel() {
+  const { gl, sub } = computeLedgers(true);
+  const showZero = Boolean(document.getElementById('trialShowZero')?.checked);
+  const rows = [];
+  let totalDr = 0, totalCr = 0;
+  for (const acc of getAllAccounts()) {
+    const l = gl[acc.code];
+    const net = (l?.totalDebit || 0) - (l?.totalCredit || 0);
+    const dr = net > 0.005 ? net : 0;
+    const cr = net < -0.005 ? Math.abs(net) : 0;
+    if (!showZero && dr === 0 && cr === 0) continue;
+    totalDr += dr;
+    totalCr += cr;
+    rows.push({ acc, dr, cr });
+  }
+  const diff = Math.abs(totalDr - totalCr);
+  const balanced = diff < 0.01;
+  const hasEntries = getAllEntriesSorted(true).length > 0;
+  const arControl = (gl['1200']?.totalDebit || 0) - (gl['1200']?.totalCredit || 0);
+  const arSubSum = Object.values(sub.debtor).reduce((s, p) => s + p.balance, 0);
+  const apControl = (gl['2100']?.totalCredit || 0) - (gl['2100']?.totalDebit || 0);
+  const apSubSum = Object.values(sub.creditor).reduce((s, p) => s + p.balance, 0);
+  const subOk = Math.abs(arControl - arSubSum) < 0.01 && Math.abs(apControl - apSubSum) < 0.01;
+  return { showZero, rows, totalDr, totalCr, diff, balanced, hasEntries, arControl, arSubSum, apControl, apSubSum, subOk };
+}
+
+function downloadBlob(filename, blob) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+}
+
+function downloadCSV(filename, rows) {
+  const csv = '\uFEFF' + rows.map(r =>
+    r.map(v => '"' + String(v ?? '').replace(/"/g, '""') + '"').join(',')
+  ).join('\r\n');
+  downloadBlob(filename, new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
+}
+
+/* ====== ส่งออก CSV (ตรงกับหน้าจอ 100%) ====== */
+function exportLedger() {
+  const { ledgers } = getLedgerReportModel();
+  const rows = [['รหัสบัญชี', 'ชื่อบัญชี', 'วันที่', 'สมุดรายวัน', 'เลขที่เอกสาร', 'รายการ', 'บัญชีย่อย', 'เดบิต', 'เครดิต', 'ยอดคงเหลือ', 'ด้าน']];
+  ledgers.forEach(l => {
+    l.entries.forEach(e => {
+      rows.push([
+        l.account.code, l.account.name, e.date, e.journalLabel, e.docNo, e.desc, e.subName,
+        e.debit.toFixed(2), e.credit.toFixed(2), e.runningBalance.toFixed(2), e.runningSide === 'debit' ? 'Dr' : 'Cr'
+      ]);
+    });
+    rows.push([
+      l.account.code, l.account.name, '', 'รวมและยอดคงเหลือสุทธิ', '', '', '',
+      l.totalDebit.toFixed(2), l.totalCredit.toFixed(2), l.balance.toFixed(2), l.balanceSide === 'debit' ? 'Dr' : 'Cr'
+    ]);
+  });
+  downloadCSV('general_ledger_sentrual.csv', rows);
+}
+
+function exportSubLedgerCSV() {
+  const model = getSubLedgerReportModel();
+  const label = model.kind === 'debtor' ? 'ลูกหนี้' : 'เจ้าหนี้';
+  const rows = [
+    [`สรุป${model.controlName} (บัญชีคุม ${model.controlCode})`],
+    ['ยอดบัญชีคุมในแยกประเภท', model.controlBalance.toFixed(2), 'ยอดรวมบัญชีย่อยรายตัว', model.sumSubBalances.toFixed(2), 'ผลต่าง', model.diff.toFixed(2), model.matched ? 'ตรงกัน' : 'ไม่ตรงกัน'],
+    [],
+    [`ชื่อ${label}`, 'วันที่', 'สมุดรายวัน', 'เลขที่เอกสาร', 'รายการ', 'เดบิต', 'เครดิต', 'ยอดคงเหลือ']
+  ];
+  model.parties.forEach(p => {
+    p.entries.forEach(e => {
+      rows.push([p.name, e.date, e.journalLabel, e.docNo, e.desc, e.debit.toFixed(2), e.credit.toFixed(2), e.balance.toFixed(2)]);
+    });
+    rows.push([p.name, '', 'ยอดคงเหลือสุทธิ', '', '', p.totalDebit.toFixed(2), p.totalCredit.toFixed(2), p.balance.toFixed(2)]);
+  });
+  downloadCSV(`subledger_${model.kind}_sentrual.csv`, rows);
+}
+
+function exportTrialBalance() {
+  const m = getTrialBalanceReportModel();
+  const rows = [['รหัสบัญชี', 'ชื่อบัญชี', 'หมวด', 'เดบิต', 'เครดิต']];
+  m.rows.forEach(r => {
+    rows.push([r.acc.code, r.acc.name, typeLabels[r.acc.type] || r.acc.type, r.dr > 0 ? r.dr.toFixed(2) : '', r.cr > 0 ? r.cr.toFixed(2) : '']);
+  });
+  rows.push(['', 'รวมทั้งสิ้น', '', m.totalDr.toFixed(2), m.totalCr.toFixed(2)]);
+  rows.push(['', 'สถานะงบทดลอง', m.balanced ? 'สมดุล' : `ไม่สมดุล (ผลต่าง ${m.diff.toFixed(2)})`, '', '']);
+  rows.push(['', 'บัญชีคุมลูกหนี้ (1200) vs บัญชีย่อย', m.subOk ? 'ตรงกัน' : 'ไม่ตรงกัน', m.arControl.toFixed(2), m.arSubSum.toFixed(2)]);
+  rows.push(['', 'บัญชีคุมเจ้าหนี้ (2100) vs บัญชีย่อย', m.subOk ? 'ตรงกัน' : 'ไม่ตรงกัน', m.apControl.toFixed(2), m.apSubSum.toFixed(2)]);
+  downloadCSV('trial_balance_sentrual.csv', rows);
+}
+
+function exportTransactionsCSV() {
+  const m = getTransactionsReportModel();
+  const rows = [['ลำดับ', 'วันที่', 'เลขที่', 'สมุดที่ใช้', 'รายการค้า', 'เดบิต / เครดิต', 'จำนวนเงิน', 'เหตุผลที่เลือกสมุด']];
+  m.entries.forEach((e, idx) => {
+    const total = e.lines.reduce((s, l) => s + (l.debit || 0), 0);
+    const pair = e.lines.map(l => `${l.debit > 0 ? 'Dr.' : 'Cr.'} ${l.account} ${getAccount(l.account)?.name || ''}${l.subName ? ' (' + l.subName + ')' : ''} ${fmt(l.debit || l.credit)}`).join(' | ');
+    rows.push([idx + 1, e.date, e.docNo, e.journalLabel, e.desc, pair, total.toFixed(2), e.reason || '']);
+  });
+  rows.push(['', '', '', '', `รวมทั้งสิ้น (${m.entries.length} รายการ)`, '', m.totalAmount.toFixed(2), '']);
+  downloadCSV('transactions_sentrual.csv', rows);
+}
+
+/* ====== Pure-JS Excel (.xlsx OpenXML) Generator ====== */
+const CRC32_TABLE = (() => {
+  const t = new Uint32Array(256);
+  for (let i = 0; i < 256; i++) {
+    let c = i;
+    for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+    t[i] = c >>> 0;
+  }
+  return t;
+})();
+
+function crc32(bytes) {
+  let c = 0xFFFFFFFF;
+  for (let i = 0; i < bytes.length; i++) c = CRC32_TABLE[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8);
+  return (c ^ 0xFFFFFFFF) >>> 0;
+}
+
+function buildZip(files) {
+  const enc = new TextEncoder();
+  const localChunks = [];
+  const centralChunks = [];
+  let offset = 0;
+
+  files.forEach(file => {
+    const nameBytes = enc.encode(file.name);
+    const data = file.data instanceof Uint8Array ? file.data : enc.encode(String(file.data));
+    const crc = crc32(data);
+
+    const local = new Uint8Array(30 + nameBytes.length);
+    const lv = new DataView(local.buffer);
+    lv.setUint32(0, 0x04034b50, true);
+    lv.setUint16(4, 20, true);
+    lv.setUint16(6, 0x0800, true);
+    lv.setUint16(8, 0, true);
+    lv.setUint16(10, 0, true);
+    lv.setUint16(12, 0x5421, true);
+    lv.setUint32(14, crc, true);
+    lv.setUint32(18, data.length, true);
+    lv.setUint32(22, data.length, true);
+    lv.setUint16(26, nameBytes.length, true);
+    lv.setUint16(28, 0, true);
+    local.set(nameBytes, 30);
+    localChunks.push(local, data);
+
+    const central = new Uint8Array(46 + nameBytes.length);
+    const cv = new DataView(central.buffer);
+    cv.setUint32(0, 0x02014b50, true);
+    cv.setUint16(4, 20, true);
+    cv.setUint16(6, 20, true);
+    cv.setUint16(8, 0x0800, true);
+    cv.setUint16(10, 0, true);
+    cv.setUint16(12, 0, true);
+    cv.setUint16(14, 0x5421, true);
+    cv.setUint32(16, crc, true);
+    cv.setUint32(20, data.length, true);
+    cv.setUint32(24, data.length, true);
+    cv.setUint16(28, nameBytes.length, true);
+    cv.setUint16(30, 0, true);
+    cv.setUint16(32, 0, true);
+    cv.setUint16(34, 0, true);
+    cv.setUint16(36, 0, true);
+    cv.setUint32(38, 0, true);
+    cv.setUint32(42, offset, true);
+    central.set(nameBytes, 46);
+    centralChunks.push(central);
+
+    offset += local.length + data.length;
+  });
+
+  const centralSize = centralChunks.reduce((s, c) => s + c.length, 0);
+  const eocd = new Uint8Array(22);
+  const ev = new DataView(eocd.buffer);
+  ev.setUint32(0, 0x06054b50, true);
+  ev.setUint16(4, 0, true);
+  ev.setUint16(6, 0, true);
+  ev.setUint16(8, files.length, true);
+  ev.setUint16(10, files.length, true);
+  ev.setUint32(12, centralSize, true);
+  ev.setUint32(16, offset, true);
+  ev.setUint16(20, 0, true);
+
+  const totalLen = offset + centralSize + eocd.length;
+  const out = new Uint8Array(totalLen);
+  let pos = 0;
+  [...localChunks, ...centralChunks, eocd].forEach(c => { out.set(c, pos); pos += c.length; });
+  return out;
+}
+
+function xmlEsc(s) {
+  return String(s ?? '')
+    .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g, '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
+}
+
+function colRef(idx) {
+  let s = '', n = idx + 1;
+  while (n > 0) {
+    const r = (n - 1) % 26;
+    s = String.fromCharCode(65 + r) + s;
+    n = Math.floor((n - 1) / 26);
+  }
+  return s;
+}
+
+function buildWorksheetXml(sheet) {
+  const widths = sheet.colWidths || [];
+  const colsXml = widths.length
+    ? `<cols>${widths.map((w, i) => `<col min="${i + 1}" max="${i + 1}" width="${w}" customWidth="1"/>`).join('')}</cols>`
+    : '';
+  const rowXmls = [];
+  sheet.rows.forEach((row, rIdx) => {
+    const rNum = rIdx + 1;
+    const cells = row.cells || row;
+    const rowKind = row.kind || 'data';
+    const cellsXml = cells.map((cell, cIdx) => {
+      if (cell === null || cell === undefined || cell === '') {
+        const emptyStyle = rowKind === 'total' ? 6 : (rowKind === 'header' ? 3 : (rowKind === 'section' ? 10 : 0));
+        return emptyStyle ? `<c r="${colRef(cIdx)}${rNum}" s="${emptyStyle}"/>` : '';
+      }
+      const isObj = typeof cell === 'object' && cell !== null;
+      const val = isObj ? cell.v : cell;
+      const isNum = typeof val === 'number' && Number.isFinite(val);
+      const ref = `${colRef(cIdx)}${rNum}`;
+      let style = 4;
+      if (isObj && cell.s !== undefined) style = cell.s;
+      else if (rowKind === 'title') style = 1;
+      else if (rowKind === 'subtitle') style = 2;
+      else if (rowKind === 'header') style = 3;
+      else if (rowKind === 'section') style = 10;
+      else if (rowKind === 'total') style = isNum ? 7 : 6;
+      else if (rowKind === 'pass') style = 8;
+      else if (rowKind === 'fail') style = 9;
+      else style = isNum ? 5 : 4;
+
+      if (isNum) {
+        return `<c r="${ref}" s="${style}"><v>${val}</v></c>`;
+      }
+      return `<c r="${ref}" t="inlineStr" s="${style}"><is><t xml:space="preserve">${xmlEsc(val)}</t></is></c>`;
+    }).filter(Boolean).join('');
+    const ht = rowKind === 'title' ? ' ht="26" customHeight="1"' : (rowKind === 'header' ? ' ht="22" customHeight="1"' : '');
+    rowXmls.push(`<row r="${rNum}"${ht}>${cellsXml}</row>`);
+  });
+  return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>` +
+    `<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">` +
+    colsXml +
+    `<sheetData>${rowXmls.join('')}</sheetData>` +
+    `</worksheet>`;
+}
+
+function exportWorkbookXLSX(filename, sheets) {
+  const safeSheets = sheets.map((s, idx) => ({
+    ...s,
+    safeName: String(s.name || `Sheet${idx + 1}`).replace(/[:\\/?*\[\]]/g, '').slice(0, 31) || `Sheet${idx + 1}`
+  }));
+
+  const stylesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+  <fonts count="6">
+    <font><sz val="11"/><color rgb="FF3A4A5C"/><name val="Tahoma"/></font>
+    <font><b/><sz val="14"/><color rgb="FF1E3A5F"/><name val="Tahoma"/></font>
+    <font><sz val="10"/><color rgb="FF4A6D85"/><name val="Tahoma"/></font>
+    <font><b/><sz val="11"/><color rgb="FF1E3A5F"/><name val="Tahoma"/></font>
+    <font><b/><sz val="11"/><color rgb="FF6B4E1F"/><name val="Tahoma"/></font>
+    <font><b/><sz val="11"/><color rgb="FF2F5E3E"/><name val="Tahoma"/></font>
+  </fonts>
+  <fills count="7">
+    <fill><patternFill patternType="none"/></fill>
+    <fill><patternFill patternType="gray125"/></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FFE3F2FC"/></patternFill></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FFFEF6D4"/></patternFill></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FFDFF2E6"/></patternFill></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FFFDE4E4"/></patternFill></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FFD4E9F7"/></patternFill></fill>
+  </fills>
+  <borders count="2">
+    <border><left/><right/><top/><bottom/><diagonal/></border>
+    <border>
+      <left style="thin"><color rgb="FFCBD9E6"/></left>
+      <right style="thin"><color rgb="FFCBD9E6"/></right>
+      <top style="thin"><color rgb="FFCBD9E6"/></top>
+      <bottom style="thin"><color rgb="FFCBD9E6"/></bottom>
+      <diagonal/>
+    </border>
+  </borders>
+  <cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>
+  <cellXfs count="12">
+    <xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>
+    <xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/>
+    <xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1"/>
+    <xf numFmtId="0" fontId="3" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf>
+    <xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf>
+    <xf numFmtId="4" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="top"/></xf>
+    <xf numFmtId="0" fontId="4" fillId="3" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="center"/></xf>
+    <xf numFmtId="4" fontId="4" fillId="3" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>
+    <xf numFmtId="0" fontId="5" fillId="4" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf>
+    <xf numFmtId="0" fontId="3" fillId="5" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf>
+    <xf numFmtId="0" fontId="3" fillId="6" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="center"/></xf>
+    <xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="top"/></xf>
+  </cellXfs>
+</styleSheet>`;
+
+  const contentTypesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+  <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+  <Default Extension="xml" ContentType="application/xml"/>
+  <Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>
+  <Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>
+  ${safeSheets.map((_, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('\n  ')}
+</Types>`;
+
+  const rootRelsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>
+</Relationships>`;
+
+  const workbookXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+  <sheets>
+    ${safeSheets.map((s, i) => `<sheet name="${xmlEsc(s.safeName)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join('\n    ')}
+  </sheets>
+</workbook>`;
+
+  const wbRelsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  ${safeSheets.map((_, i) => `<Relationship Id="rId${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join('\n  ')}
+  <Relationship Id="rId${safeSheets.length + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>
+</Relationships>`;
+
+  const zipFiles = [
+    { name: '[Content_Types].xml', data: contentTypesXml },
+    { name: '_rels/.rels', data: rootRelsXml },
+    { name: 'xl/workbook.xml', data: workbookXml },
+    { name: 'xl/_rels/workbook.xml.rels', data: wbRelsXml },
+    { name: 'xl/styles.xml', data: stylesXml },
+    ...safeSheets.map((s, i) => ({ name: `xl/worksheets/sheet${i + 1}.xml`, data: buildWorksheetXml(s) }))
+  ];
+
+  const bytes = buildZip(zipFiles);
+  downloadBlob(filename, new Blob([bytes], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }));
+}
+
+function buildTrialBalanceSheet() {
+  const m = getTrialBalanceReportModel();
+  const rows = [
+    { kind: 'title', cells: ['ร้านเซนไม่ทรัล - งบทดลอง (Trial Balance)'] },
+    { kind: 'subtitle', cells: [`วันที่ออกรายงาน: ${todayStr()} | ${m.showZero ? 'แสดงบัญชีที่มียอด 0.00 ด้วย' : 'แสดงเฉพาะบัญชีที่มียอดคงเหลือ'}`] },
+    { kind: 'data', cells: [] },
+    { kind: 'header', cells: ['รหัส', 'ชื่อบัญชี', 'หมวด', 'เดบิต (บาท)', 'เครดิต (บาท)'] }
+  ];
+  m.rows.forEach(r => {
+    rows.push({
+      kind: 'data',
+      cells: [{ v: r.acc.code, s: 11 }, r.acc.name, typeLabels[r.acc.type] || r.acc.type, r.dr > 0 ? Number(r.dr.toFixed(2)) : null, r.cr > 0 ? Number(r.cr.toFixed(2)) : null]
+    });
+  });
+  rows.push({ kind: 'total', cells: ['', 'รวมทั้งสิ้น', `${m.rows.length} บัญชี`, Number(m.totalDr.toFixed(2)), Number(m.totalCr.toFixed(2))] });
+  rows.push({ kind: 'data', cells: [] });
+  if (m.hasEntries) {
+    rows.push({
+      kind: m.balanced ? 'pass' : 'fail',
+      cells: ['ตรวจสอบงบทดลอง', m.balanced ? 'สมดุล (เดบิต = เครดิต)' : `ไม่สมดุล (ผลต่าง ${fmt(m.diff)} บาท)`, '', Number(m.totalDr.toFixed(2)), Number(m.totalCr.toFixed(2))]
+    });
+    rows.push({
+      kind: m.subOk ? 'pass' : 'fail',
+      cells: ['ตรวจสอบลูกหนี้ (1200)', m.subOk ? 'บัญชีคุมตรงกับบัญชีย่อย' : 'ยอดไม่ตรงกัน', 'คุม vs ย่อย', Number(m.arControl.toFixed(2)), Number(m.arSubSum.toFixed(2))]
+    });
+    rows.push({
+      kind: m.subOk ? 'pass' : 'fail',
+      cells: ['ตรวจสอบเจ้าหนี้ (2100)', m.subOk ? 'บัญชีคุมตรงกับบัญชีย่อย' : 'ยอดไม่ตรงกัน', 'คุม vs ย่อย', Number(m.apControl.toFixed(2)), Number(m.apSubSum.toFixed(2))]
+    });
+  }
+  return { name: 'งบทดลอง', colWidths: [14, 34, 16, 18, 18], rows };
+}
+
+function buildTransactionsSheet() {
+  const m = getTransactionsReportModel();
+  const rows = [
+    { kind: 'title', cells: ['ร้านเซนไม่ทรัล - สรุปรายการค้าทั้งหมด'] },
+    { kind: 'subtitle', cells: [`ตัวกรอง: ${m.filterLabel} | จำนวน ${m.entries.length} รายการ | วันที่ออกรายงาน: ${todayStr()}`] },
+    { kind: 'data', cells: [] },
+    { kind: 'header', cells: ['ลำดับ', 'วันที่', 'เลขที่', 'สมุดที่ใช้', 'รายการค้า', 'เดบิต / เครดิต', 'จำนวนเงิน (บาท)', 'เหตุผลที่เลือกสมุด'] }
+  ];
+  m.entries.forEach((e, idx) => {
+    const total = e.lines.reduce((s, l) => s + (l.debit || 0), 0);
+    const pair = e.lines.map(l => `${l.debit > 0 ? 'Dr.' : 'Cr.'} ${l.account} ${getAccount(l.account)?.name || ''}${l.subName ? ' (' + l.subName + ')' : ''} ${fmt(l.debit || l.credit)}`).join('\n');
+    rows.push({
+      kind: 'data',
+      cells: [{ v: idx + 1, s: 11 }, { v: e.date, s: 11 }, e.docNo, e.journalLabel, e.desc, pair, Number(total.toFixed(2)), e.reason || '-']
+    });
+  });
+  rows.push({ kind: 'total', cells: ['', '', '', '', `รวมทั้งสิ้น (${m.entries.length} รายการ)`, '', Number(m.totalAmount.toFixed(2)), ''] });
+  return { name: 'รายการค้าทั้งหมด', colWidths: [8, 13, 12, 20, 34, 42, 16, 38], rows };
+}
+
+function buildLedgerSheet() {
+  const { ledgers } = getLedgerReportModel();
+  const rows = [
+    { kind: 'title', cells: ['ร้านเซนไม่ทรัล - บัญชีแยกประเภททั่วไป (General Ledger)'] },
+    { kind: 'subtitle', cells: [`จำนวนบัญชีที่มีรายการ: ${ledgers.length} บัญชี | วันที่ออกรายงาน: ${todayStr()}`] },
+    { kind: 'data', cells: [] }
+  ];
+  ledgers.forEach(l => {
+    const sideTh = l.balanceSide === 'debit' ? 'Dr' : 'Cr';
+    rows.push({ kind: 'section', cells: [`${l.account.code} - ${l.account.name}`, `หมวด: ${typeLabels[l.account.type] || l.account.type}`, `ปกติ: ${l.account.normal === 'debit' ? 'เดบิต' : 'เครดิต'}`, '', '', '', ''] });
+    rows.push({ kind: 'header', cells: ['วันที่', 'สมุดรายวัน', 'เลขที่', 'รายการ', 'เดบิต (บาท)', 'เครดิต (บาท)', 'ยอดคงเหลือ (บาท)'] });
+    l.entries.forEach(e => {
+      rows.push({
+        kind: 'data',
+        cells: [
+          { v: e.date, s: 11 }, e.journalLabel, e.docNo, e.desc + (e.subName ? ` (${e.subName})` : ''),
+          e.debit > 0 ? Number(e.debit.toFixed(2)) : null,
+          e.credit > 0 ? Number(e.credit.toFixed(2)) : null,
+          `${fmt(e.runningBalance)} (${e.runningSide === 'debit' ? 'Dr' : 'Cr'})`
+        ]
+      });
+    });
+    rows.push({
+      kind: 'total',
+      cells: ['', '', '', `รวมและยอดคงเหลือสุทธิ (${sideTh})`, Number(l.totalDebit.toFixed(2)), Number(l.totalCredit.toFixed(2)), Number(l.balance.toFixed(2))]
+    });
+    rows.push({ kind: 'data', cells: [] });
+  });
+  return { name: 'แยกประเภททั่วไป', colWidths: [13, 20, 12, 38, 16, 16, 20], rows };
+}
+
+function buildSubLedgerSheets(includeBoth = false) {
+  const kinds = includeBoth ? ['debtor', 'creditor'] : [currentSubLedger];
+  return kinds.map(kind => {
+    const m = getSubLedgerReportModel(kind);
+    const label = kind === 'debtor' ? 'ลูกหนี้' : 'เจ้าหนี้';
+    const rows = [
+      { kind: 'title', cells: [`ร้านเซนไม่ทรัล - บัญชีย่อย${m.controlName} (คุม ${m.controlCode})`] },
+      { kind: 'subtitle', cells: [`วันที่ออกรายงาน: ${todayStr()}`] },
+      {
+        kind: m.matched ? 'pass' : 'fail',
+        cells: ['ตรวจสอบยอดกับบัญชีคุม', `บัญชีคุม (${m.controlCode})`, Number(m.controlBalance.toFixed(2)), 'รวมบัญชีย่อยรายตัว', Number(m.sumSubBalances.toFixed(2)), m.matched ? 'ตรงกัน (ผลต่าง 0.00)' : `ผลต่าง ${fmt(m.diff)}`]
+      },
+      { kind: 'data', cells: [] },
+      { kind: 'section', cells: [`ตารางสรุปยอด${m.controlName}รายตัว`, '', '', '', '', ''] },
+      { kind: 'header', cells: [`ชื่อ${label}`, 'เดบิต (บาท)', 'เครดิต (บาท)', 'ยอดคงเหลือ (บาท)', '', ''] }
+    ];
+    m.parties.forEach(p => {
+      rows.push({ kind: 'data', cells: [p.name, Number(p.totalDebit.toFixed(2)), Number(p.totalCredit.toFixed(2)), Number(p.balance.toFixed(2)), '', ''] });
+    });
+    rows.push({
+      kind: 'total',
+      cells: [
+        'รวมยอดบัญชีย่อยทั้งหมด',
+        Number(m.parties.reduce((s, p) => s + p.totalDebit, 0).toFixed(2)),
+        Number(m.parties.reduce((s, p) => s + p.totalCredit, 0).toFixed(2)),
+        Number(m.sumSubBalances.toFixed(2)), '', ''
+      ]
+    });
+    rows.push({ kind: 'data', cells: [] });
+    rows.push({ kind: 'section', cells: [`รายละเอียดเคลื่อนไหวแยกตาม${label}`, '', '', '', '', ''] });
+    m.parties.forEach(p => {
+      rows.push({ kind: 'header', cells: [`${p.name}`, 'สมุดรายวัน', 'เลขที่', 'รายการ', 'เดบิต (บาท)', 'เครดิต (บาท)', 'ยอดคงเหลือ (บาท)'] });
+      p.entries.forEach(e => {
+        rows.push({
+          kind: 'data',
+          cells: [{ v: e.date, s: 11 }, e.journalLabel, e.docNo, e.desc, e.debit > 0 ? Number(e.debit.toFixed(2)) : null, e.credit > 0 ? Number(e.credit.toFixed(2)) : null, Number(e.balance.toFixed(2))]
+        });
+      });
+      rows.push({ kind: 'total', cells: ['', '', '', `ยอดคงเหลือ ${p.name}`, Number(p.totalDebit.toFixed(2)), Number(p.totalCredit.toFixed(2)), Number(p.balance.toFixed(2))] });
+      rows.push({ kind: 'data', cells: [] });
+    });
+    return { name: `บัญชีย่อย_${label}`, colWidths: [26, 20, 12, 34, 16, 16, 18], rows };
+  });
+}
+
+function buildChartSheet() {
+  const rows = [
+    { kind: 'title', cells: ['ร้านเซนไม่ทรัล - ผังบัญชี (Chart of Accounts)'] },
+    { kind: 'subtitle', cells: [`วันที่ออกรายงาน: ${todayStr()}`] },
+    { kind: 'data', cells: [] },
+    { kind: 'header', cells: ['รหัส', 'ชื่อบัญชี', 'หมวด', 'ด้านปกติ'] }
+  ];
+  getAllAccounts().forEach(a => {
+    rows.push({ kind: 'data', cells: [{ v: a.code, s: 11 }, a.name, typeLabels[a.type] || a.type, a.normal === 'debit' ? 'เดบิต' : 'เครดิต'] });
+  });
+  return { name: 'ผังบัญชี', colWidths: [14, 36, 16, 16], rows };
+}
+
+function exportTransactionsXLSX() {
+  exportWorkbookXLSX('transactions_sentrual.xlsx', [buildTransactionsSheet()]);
+}
+function exportLedgerXLSX() {
+  exportWorkbookXLSX('general_ledger_sentrual.xlsx', [buildLedgerSheet()]);
+}
+function exportSubLedgerXLSX() {
+  exportWorkbookXLSX(`subledger_${currentSubLedger}_sentrual.xlsx`, buildSubLedgerSheets(false));
+}
+function exportTrialBalanceXLSX() {
+  exportWorkbookXLSX('trial_balance_sentrual.xlsx', [buildTrialBalanceSheet()]);
+}
+function exportFullReportXLSX() {
+  exportWorkbookXLSX('sentrual_full_accounting_report.xlsx', [
+    buildTrialBalanceSheet(),
+    ...buildSubLedgerSheets(true),
+    buildLedgerSheet(),
+    buildTransactionsSheet(),
+    buildChartSheet()
+  ]);
+}
+
+/* ====== รายงานสำหรับพิมพ์ / ส่งออก PDF (ตรงกับหน้าจอ 100%) ====== */
+function renderPrintTrialBalanceHtml() {
+  const m = getTrialBalanceReportModel();
+  return `
+    <div class="avoid-break">
+      <div class="print-section-title">งบทดลอง (Trial Balance)</div>
+      <p style="font-size:12px; color:#5b819b; margin-bottom:8px;">
+        จำนวนบัญชี: ${m.rows.length} บัญชี (${m.showZero ? 'รวมบัญชีที่มียอด 0.00' : 'เฉพาะบัญชีที่มียอดคงเหลือ'})
+      </p>
+      <table class="print-report-table">
+        <thead>
+          <tr>
+            <th style="width:80px;">รหัส</th>
+            <th>ชื่อบัญชี</th>
+            <th style="width:110px;">หมวด</th>
+            <th style="width:130px; text-align:right;">เดบิต</th>
+            <th style="width:130px; text-align:right;">เครดิต</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${m.rows.map(r => `
+            <tr>
+              <td class="center">${escapeHtml(r.acc.code)}</td>
+              <td>${escapeHtml(r.acc.name)}</td>
+              <td>${escapeHtml(typeLabels[r.acc.type] || r.acc.type)}</td>
+              <td class="num">${r.dr > 0 ? fmt(r.dr) : '-'}</td>
+              <td class="num">${r.cr > 0 ? fmt(r.cr) : '-'}</td>
+            </tr>
+          `).join('')}
+          <tr class="total-row">
+            <td colspan="3" style="text-align:right;">รวมทั้งสิ้น</td>
+            <td class="num">${fmt(m.totalDr)}</td>
+            <td class="num">${fmt(m.totalCr)}</td>
+          </tr>
+        </tbody>
+      </table>
+      ${m.hasEntries ? `
+        <div class="check-result ${m.balanced ? 'check-pass' : 'check-fail'}" style="font-size:12px; padding:10px 14px;">
+          ${m.balanced
+            ? `✅ <strong>งบทดลองสมดุล:</strong> เดบิต ${fmt(m.totalDr)} บาท = เครดิต ${fmt(m.totalCr)} บาท`
+            : `❌ <strong>แจ้งเตือนงบทดลองไม่สมดุล:</strong> เดบิต ${fmt(m.totalDr)} บาท ≠ เครดิต ${fmt(m.totalCr)} บาท (ผลต่าง ${fmt(m.diff)} บาท)`}
+        </div>
+        <div class="check-result ${m.subOk ? 'check-pass' : 'check-fail'}" style="font-size:12px; padding:10px 14px; margin-top:8px;">
+          <strong>บัญชีคุม vs บัญชีย่อย:</strong> ลูกหนี้ (1200) ${fmt(m.arControl)} vs ${fmt(m.arSubSum)} | เจ้าหนี้ (2100) ${fmt(m.apControl)} vs ${fmt(m.apSubSum)} ${m.subOk ? '✅ ตรงกันทั้งหมด' : '❌ ไม่ตรงกัน'}
+        </div>
+      ` : ''}
+    </div>
+  `;
+}
+
+function renderPrintSubLedgerHtml(kindOverride = null) {
+  const m = getSubLedgerReportModel(kindOverride);
+  const label = m.kind === 'debtor' ? 'ลูกหนี้' : 'เจ้าหนี้';
+  return `
+    <div>
+      <div class="print-section-title">บัญชีย่อย${escapeHtml(m.controlName)} (บัญชีคุม ${m.controlCode})</div>
+      <div class="check-result ${m.matched ? 'check-pass' : 'check-fail'}" style="font-size:12px; padding:10px 14px; margin-bottom:10px;">
+        <strong>ตรวจสอบยอดกับบัญชีคุม (${m.controlCode}):</strong> บัญชีย่อยรวม = ${fmt(m.sumSubBalances)} บาท | บัญชีคุม = ${fmt(m.controlBalance)} บาท
+        ${m.matched ? ' ✅ ตรงกัน (ผลต่าง 0.00 บาท)' : ` ❌ ไม่ตรงกัน (ผลต่าง ${fmt(m.diff)} บาท)`}
+      </div>
+      <div class="avoid-break">
+        <table class="print-report-table">
+          <thead>
+            <tr>
+              <th>ชื่อ${label}</th>
+              <th style="width:120px; text-align:right;">เดบิต</th>
+              <th style="width:120px; text-align:right;">เครดิต</th>
+              <th style="width:130px; text-align:right;">ยอดคงเหลือ</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${m.parties.map(p => `
+              <tr>
+                <td>${escapeHtml(p.name)}</td>
+                <td class="num">${fmt(p.totalDebit)}</td>
+                <td class="num">${fmt(p.totalCredit)}</td>
+                <td class="num"><strong>${fmt(p.balance)}</strong></td>
+              </tr>
+            `).join('')}
+            <tr class="total-row">
+              <td>รวมยอดบัญชีย่อยทั้งหมด</td>
+              <td class="num">${fmt(m.parties.reduce((s, p) => s + p.totalDebit, 0))}</td>
+              <td class="num">${fmt(m.parties.reduce((s, p) => s + p.totalCredit, 0))}</td>
+              <td class="num">${fmt(m.sumSubBalances)}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      ${m.parties.map(p => `
+        <div class="avoid-break" style="margin-top:10px;">
+          <div style="font-size:12.5px; font-weight:500; color:#1e3a5f; margin-bottom:4px;">รายละเอียด: ${escapeHtml(p.name)}</div>
+          <table class="print-report-table">
+            <thead>
+              <tr>
+                <th style="width:85px;">วันที่</th>
+                <th style="width:120px;">สมุดรายวัน</th>
+                <th style="width:75px;">เลขที่</th>
+                <th>รายการ</th>
+                <th style="width:100px; text-align:right;">เดบิต</th>
+                <th style="width:100px; text-align:right;">เครดิต</th>
+                <th style="width:110px; text-align:right;">คงเหลือ</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${p.entries.map(e => `
+                <tr>
+                  <td class="center">${escapeHtml(e.date)}</td>
+                  <td>${escapeHtml(e.journalLabel)}</td>
+                  <td>${escapeHtml(e.docNo)}</td>
+                  <td>${escapeHtml(e.desc)}</td>
+                  <td class="num">${e.debit > 0 ? fmt(e.debit) : '-'}</td>
+                  <td class="num">${e.credit > 0 ? fmt(e.credit) : '-'}</td>
+                  <td class="num">${fmt(e.balance)}</td>
+                </tr>
+              `).join('')}
+              <tr class="total-row">
+                <td colspan="4" style="text-align:right;">ยอดคงเหลือสุทธิ (${escapeHtml(p.name)})</td>
+                <td class="num">${fmt(p.totalDebit)}</td>
+                <td class="num">${fmt(p.totalCredit)}</td>
+                <td class="num">${fmt(p.balance)}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+function renderPrintLedgerHtml() {
+  const { ledgers } = getLedgerReportModel();
+  return `
+    <div>
+      <div class="print-section-title">บัญชีแยกประเภททั่วไป (General Ledger)</div>
+      ${ledgers.map(l => `
+        <div class="avoid-break" style="margin-bottom:12px;">
+          <div style="font-size:12.5px; font-weight:600; color:#1e3a5f; margin-bottom:4px;">
+            ${escapeHtml(l.account.code)} - ${escapeHtml(l.account.name)} (${escapeHtml(typeLabels[l.account.type] || l.account.type)})
+          </div>
+          <table class="print-report-table">
+            <thead>
+              <tr>
+                <th style="width:85px;">วันที่</th>
+                <th style="width:120px;">สมุดรายวัน</th>
+                <th style="width:75px;">เลขที่</th>
+                <th>รายการ</th>
+                <th style="width:100px; text-align:right;">เดบิต</th>
+                <th style="width:100px; text-align:right;">เครดิต</th>
+                <th style="width:120px; text-align:right;">ยอดคงเหลือ</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${l.entries.map(e => `
+                <tr>
+                  <td class="center">${escapeHtml(e.date)}</td>
+                  <td>${escapeHtml(e.journalLabel)}</td>
+                  <td>${escapeHtml(e.docNo)}</td>
+                  <td>${escapeHtml(e.desc)}${e.subName ? ` (${escapeHtml(e.subName)})` : ''}</td>
+                  <td class="num">${e.debit > 0 ? fmt(e.debit) : '-'}</td>
+                  <td class="num">${e.credit > 0 ? fmt(e.credit) : '-'}</td>
+                  <td class="num">${fmt(e.runningBalance)} (${e.runningSide === 'debit' ? 'Dr' : 'Cr'})</td>
+                </tr>
+              `).join('')}
+              <tr class="total-row">
+                <td colspan="4" style="text-align:right;">รวมและยอดคงเหลือสุทธิ (${l.balanceSide === 'debit' ? 'Dr' : 'Cr'})</td>
+                <td class="num">${fmt(l.totalDebit)}</td>
+                <td class="num">${fmt(l.totalCredit)}</td>
+                <td class="num">${fmt(l.balance)}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+function renderPrintTransactionsHtml() {
+  const m = getTransactionsReportModel();
+  return `
+    <div>
+      <div class="print-section-title">สรุปรายการค้าทั้งหมด (${escapeHtml(m.filterLabel)})</div>
+      <table class="print-report-table">
+        <thead>
+          <tr>
+            <th style="width:40px;">ที่</th>
+            <th style="width:82px;">วันที่</th>
+            <th style="width:68px;">เลขที่</th>
+            <th style="width:105px;">สมุดที่ใช้</th>
+            <th>รายการค้า</th>
+            <th>เดบิต / เครดิต</th>
+            <th style="width:95px; text-align:right;">จำนวนเงิน</th>
+            <th>เหตุผลที่เลือกสมุด</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${m.entries.map((e, idx) => {
+            const total = e.lines.reduce((s, l) => s + (l.debit || 0), 0);
+            const pair = e.lines.map(l => `${l.debit > 0 ? 'Dr.' : 'Cr.'} ${escapeHtml(l.account)} ${escapeHtml(getAccount(l.account)?.name || '')}${l.subName ? ' (' + escapeHtml(l.subName) + ')' : ''} ${fmt(l.debit || l.credit)}`).join('<br>');
+            return `
+              <tr>
+                <td class="center">${idx + 1}</td>
+                <td class="center">${escapeHtml(e.date)}</td>
+                <td>${escapeHtml(e.docNo)}</td>
+                <td>${escapeHtml(e.journalLabel)}</td>
+                <td>${escapeHtml(e.desc)}</td>
+                <td>${pair}</td>
+                <td class="num">${fmt(total)}</td>
+                <td>${escapeHtml(e.reason || '-')}</td>
+              </tr>
+            `;
+          }).join('')}
+          <tr class="total-row">
+            <td colspan="6" style="text-align:right;">รวมทั้งสิ้น (${m.entries.length} รายการ)</td>
+            <td class="num">${fmt(m.totalAmount)}</td>
+            <td></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+function buildReportHtml(scope) {
+  const scopeTitles = {
+    trialBalance: 'รายงานงบทดลอง (Trial Balance)',
+    ledger: 'รายงานบัญชีแยกประเภททั่วไป (General Ledger)',
+    subLedger: `รายงานบัญชีย่อย${currentSubLedger === 'debtor' ? 'ลูกหนี้การค้า' : 'เจ้าหนี้การค้า'}`,
+    transactions: 'รายงานสรุปรายการค้าทั้งหมด (5 สมุดรายวัน)',
+    full: 'รายงานบัญชีฉบับสมบูรณ์ (งบทดลอง แยกประเภท บัญชีย่อย และรายการค้า)'
+  };
+  let body = '';
+  if (scope === 'trialBalance') body = renderPrintTrialBalanceHtml();
+  else if (scope === 'ledger') body = renderPrintLedgerHtml();
+  else if (scope === 'subLedger') body = renderPrintSubLedgerHtml();
+  else if (scope === 'transactions') body = renderPrintTransactionsHtml();
+  else body = renderPrintTrialBalanceHtml() + renderPrintSubLedgerHtml('debtor') + renderPrintSubLedgerHtml('creditor') + renderPrintLedgerHtml() + renderPrintTransactionsHtml();
+
+  return `
+    <div class="print-doc-header">
+      <h2>ร้านเซนไม่ทรัล — ${escapeHtml(scopeTitles[scope] || 'รายงานบัญชี')}</h2>
+      <p>ระบบบัญชีสมุดรายวันเฉพาะ (AC101) | กิจการซื้อมาขายไป (ไม่มี VAT) | วันที่ออกรายงาน: ${todayStr()}</p>
+    </div>
+    ${body}
+  `;
+}
+
+function openReportPreview(scope) {
+  const html = buildReportHtml(scope);
+  document.getElementById('print-area').innerHTML = html;
+  document.getElementById('reportModalBody').innerHTML = html;
+  const labels = {
+    trialBalance: 'ตัวอย่าง PDF: งบทดลอง',
+    ledger: 'ตัวอย่าง PDF: บัญชีแยกประเภททั่วไป',
+    subLedger: 'ตัวอย่าง PDF: บัญชีย่อย',
+    transactions: 'ตัวอย่าง PDF: รายการค้าทั้งหมด',
+    full: 'ตัวอย่าง PDF: รายงานฉบับสมบูรณ์'
+  };
+  document.getElementById('reportModalTitle').textContent = labels[scope] || 'ตัวอย่างรายงาน PDF';
+  document.getElementById('reportModalBackdrop').classList.remove('hidden');
+}
+
+function closeReportPreview() {
+  document.getElementById('reportModalBackdrop').classList.add('hidden');
+}
+
+function triggerPrintPDF() {
+  window.print();
+}
+
+function loadSampleData() {
+  state = createEmptyState();
+  state.parties = {
+    debtor: ['ร้านมินิมาร์ทสุขใจ', 'ร้านโชห่วยบ้านนา', 'ร้านคุ้มค่ามาร์ท'],
+    creditor: ['บจก.สยามค้าส่ง', 'หจก.เจริญพาณิชย์', 'บจก.ไทยรุ่งเรืองฟู้ด']
+  };
+
+  state.journals.cashReceipts = [
+    {
+      id: 'smp_1', date: '2026-11-01', docNo: 'RC-001',
+      desc: 'เจ้าของกิจการนำเงินสดมาลงทุนเปิดร้านเซนไม่ทรัล',
+      reason: 'เป็นรายการรับเงินสดเข้ากิจการ (ลงทุน) จึงบันทึกในสมุดรายวันรับเงิน',
+      lines: [
+        { account: '1100', debit: 150000, credit: 0, desc: 'เจ้าของนำเงินสดมาลงทุน' },
+        { account: '3100', debit: 0, credit: 150000, desc: 'เจ้าของนำเงินสดมาลงทุน' }
+      ]
+    },
+    {
+      id: 'smp_11', date: '2026-11-15', docNo: 'RC-002',
+      desc: 'ขายสินค้าอุปโภคบริโภคหน้าร้านเป็นเงินสด',
+      reason: 'เป็นการขายสินค้าและรับเงินสดทันที (ไม่ใช่ขายเชื่อ) จึงบันทึกในสมุดรายวันรับเงิน',
+      lines: [
+        { account: '1100', debit: 22400, credit: 0, desc: 'ขายสินค้าเงินสดหน้าร้าน' },
+        { account: '4100', debit: 0, credit: 22400, desc: 'ขายสินค้าเงินสดหน้าร้าน' }
+      ]
+    },
+    {
+      id: 'smp_14', date: '2026-11-21', docNo: 'RC-003',
+      desc: 'รับชำระหนี้ค่าสินค้าจาก ร้านมินิมาร์ทสุขใจ',
+      reason: 'เป็นการรับเงินสดชำระหนี้จากลูกหนี้การค้า จึงบันทึกในสมุดรายวันรับเงิน และลดบัญชีย่อยลูกหนี้',
+      lines: [
+        { account: '1100', debit: 18000, credit: 0, desc: 'รับชำระหนี้จากร้านมินิมาร์ทสุขใจ' },
+        { account: '1200', debit: 0, credit: 18000, desc: 'รับชำระหนี้จากร้านมินิมาร์ทสุขใจ', subName: 'ร้านมินิมาร์ทสุขใจ' }
+      ]
+    },
+    {
+      id: 'smp_19', date: '2026-11-28', docNo: 'RC-004',
+      desc: 'รับรายได้อื่นจากการขายกล่องลังกระดาษเป็นเงินสด',
+      reason: 'เป็นรายการรับเงินสดจากรายได้เบ็ดเตล็ด จึงบันทึกในสมุดรายวันรับเงิน',
+      lines: [
+        { account: '1100', debit: 1100, credit: 0, desc: 'รับเงินสดขายกล่องลังกระดาษ' },
+        { account: '4300', debit: 0, credit: 1100, desc: 'รับเงินสดขายกล่องลังกระดาษ' }
+      ]
+    }
+  ];
+
+  state.journals.general = [
+    {
+      id: 'smp_2', date: '2026-11-02', docNo: 'GJ-001',
+      desc: 'เจ้าของนำสินค้าคงเหลือ (ต้นงวด) 30,000 บาท และอุปกรณ์ร้าน 40,000 บาท มาลงทุน',
+      reason: 'เป็นการลงทุนด้วยสินทรัพย์ที่ไม่ใช่เงินสด ไม่เกี่ยวข้องกับการซื้อขายหรือรับจ่ายเงิน จึงบันทึกในสมุดรายวันทั่วไป',
+      lines: [
+        { account: '1300', debit: 30000, credit: 0, desc: 'ลงทุนด้วยสินค้าคงเหลือต้นงวด' },
+        { account: '1500', debit: 40000, credit: 0, desc: 'ลงทุนด้วยอุปกรณ์ร้าน' },
+        { account: '3100', debit: 0, credit: 70000, desc: 'ลงทุนด้วยสินทรัพย์ที่ไม่ใช่เงินสด' }
+      ]
+    },
+    {
+      id: 'smp_6', date: '2026-11-08', docNo: 'GJ-002',
+      desc: 'ส่งคืนสินค้าชำรุดให้ บจก.สยามค้าส่ง',
+      reason: 'เป็นการส่งคืนสินค้าที่ซื้อเชื่อ (ไม่มีรับจ่ายเงินสด) จึงบันทึกในสมุดรายวันทั่วไป และลดยอดบัญชีย่อยเจ้าหนี้',
+      lines: [
+        { account: '2100', debit: 3000, credit: 0, desc: 'ส่งคืนสินค้าให้ บจก.สยามค้าส่ง', subName: 'บจก.สยามค้าส่ง' },
+        { account: '5110', debit: 0, credit: 3000, desc: 'ส่งคืนสินค้าให้ บจก.สยามค้าส่ง' }
+      ]
+    },
+    {
+      id: 'smp_12', date: '2026-11-17', docNo: 'GJ-003',
+      desc: 'รับคืนสินค้าจาก ร้านโชห่วยบ้านนา เนื่องจากสินค้าไม่ตรงรายการ',
+      reason: 'เป็นการรับคืนสินค้าจากการขายเชื่อ (ไม่มีรับจ่ายเงินสด) จึงบันทึกในสมุดรายวันทั่วไป และลดยอดบัญชีย่อยลูกหนี้',
+      lines: [
+        { account: '4110', debit: 1500, credit: 0, desc: 'รับคืนสินค้าจากร้านโชห่วยบ้านนา' },
+        { account: '1200', debit: 0, credit: 1500, desc: 'รับคืนสินค้าจากร้านโชห่วยบ้านนา', subName: 'ร้านโชห่วยบ้านนา' }
+      ]
+    },
+    {
+      id: 'smp_21', date: '2026-11-30', docNo: 'GJ-004',
+      desc: 'ปรับปรุงค่าเสื่อมราคาอุปกรณ์ร้านประจำเดือนพฤศจิกายน',
+      reason: 'เป็นรายการปรับปรุงสิ้นงวดที่ไม่มีการรับจ่ายเงินสด จึงบันทึกในสมุดรายวันทั่วไป',
+      lines: [
+        { account: '5900', debit: 500, credit: 0, desc: 'ค่าเสื่อมราคาอุปกรณ์ร้านประจำเดือน' },
+        { account: '1510', debit: 0, credit: 500, desc: 'ค่าเสื่อมราคาสะสม - อุปกรณ์ร้าน' }
+      ]
+    }
+  ];
+
+  state.journals.purchases = [
+    {
+      id: 'smp_4', date: '2026-11-05', docNo: 'PV-001',
+      desc: 'ซื้อสินค้าอุปโภคบริโภคเงินเชื่อจาก บจก.สยามค้าส่ง',
+      reason: 'เป็นการซื้อสินค้าเพื่อขายเป็นเงินเชื่อ จึงบันทึกในสมุดรายวันซื้อ และเพิ่มบัญชีย่อยเจ้าหนี้ บจก.สยามค้าส่ง',
+      lines: [
+        { account: '5100', debit: 35000, credit: 0, desc: 'ซื้อสินค้าเงินเชื่อจาก บจก.สยามค้าส่ง' },
+        { account: '2100', debit: 0, credit: 35000, desc: 'ซื้อสินค้าเงินเชื่อจาก บจก.สยามค้าส่ง', subName: 'บจก.สยามค้าส่ง' }
+      ]
+    },
+    {
+      id: 'smp_5', date: '2026-11-07', docNo: 'PV-002',
+      desc: 'ซื้อสินค้าอุปโภคบริโภคเงินเชื่อจาก หจก.เจริญพาณิชย์',
+      reason: 'เป็นการซื้อสินค้าเพื่อขายเป็นเงินเชื่อ จึงบันทึกในสมุดรายวันซื้อ และเพิ่มบัญชีย่อยเจ้าหนี้ หจก.เจริญพาณิชย์',
+      lines: [
+        { account: '5100', debit: 24000, credit: 0, desc: 'ซื้อสินค้าเงินเชื่อจาก หจก.เจริญพาณิชย์' },
+        { account: '2100', debit: 0, credit: 24000, desc: 'ซื้อสินค้าเงินเชื่อจาก หจก.เจริญพาณิชย์', subName: 'หจก.เจริญพาณิชย์' }
+      ]
+    },
+    {
+      id: 'smp_15', date: '2026-11-23', docNo: 'PV-003',
+      desc: 'ซื้อสินค้าเงินเชื่อจาก บจก.ไทยรุ่งเรืองฟู้ด',
+      reason: 'เป็นการซื้อสินค้าเพื่อขายเป็นเงินเชื่อ จึงบันทึกในสมุดรายวันซื้อ และเพิ่มบัญชีย่อยเจ้าหนี้ บจก.ไทยรุ่งเรืองฟู้ด',
+      lines: [
+        { account: '5100', debit: 16000, credit: 0, desc: 'ซื้อสินค้าเงินเชื่อจาก บจก.ไทยรุ่งเรืองฟู้ด' },
+        { account: '2100', debit: 0, credit: 16000, desc: 'ซื้อสินค้าเงินเชื่อจาก บจก.ไทยรุ่งเรืองฟู้ด', subName: 'บจก.ไทยรุ่งเรืองฟู้ด' }
+      ]
+    }
+  ];
+
+  state.journals.sales = [
+    {
+      id: 'smp_9', date: '2026-11-12', docNo: 'SJ-001',
+      desc: 'ขายสินค้าเงินเชื่อให้ ร้านมินิมาร์ทสุขใจ',
+      reason: 'เป็นการขายสินค้าเป็นเงินเชื่อ จึงบันทึกในสมุดรายวันขาย และเพิ่มบัญชีย่อยลูกหนี้ ร้านมินิมาร์ทสุขใจ',
+      lines: [
+        { account: '1200', debit: 28000, credit: 0, desc: 'ขายสินค้าเงินเชื่อให้ร้านมินิมาร์ทสุขใจ', subName: 'ร้านมินิมาร์ทสุขใจ' },
+        { account: '4100', debit: 0, credit: 28000, desc: 'ขายสินค้าเงินเชื่อให้ร้านมินิมาร์ทสุขใจ' }
+      ]
+    },
+    {
+      id: 'smp_10', date: '2026-11-14', docNo: 'SJ-002',
+      desc: 'ขายสินค้าเงินเชื่อให้ ร้านโชห่วยบ้านนา',
+      reason: 'เป็นการขายสินค้าเป็นเงินเชื่อ จึงบันทึกในสมุดรายวันขาย และเพิ่มบัญชีย่อยลูกหนี้ ร้านโชห่วยบ้านนา',
+      lines: [
+        { account: '1200', debit: 19500, credit: 0, desc: 'ขายสินค้าเงินเชื่อให้ร้านโชห่วยบ้านนา', subName: 'ร้านโชห่วยบ้านนา' },
+        { account: '4100', debit: 0, credit: 19500, desc: 'ขายสินค้าเงินเชื่อให้ร้านโชห่วยบ้านนา' }
+      ]
+    },
+    {
+      id: 'smp_16', date: '2026-11-25', docNo: 'SJ-003',
+      desc: 'ขายสินค้าเงินเชื่อให้ ร้านคุ้มค่ามาร์ท',
+      reason: 'เป็นการขายสินค้าเป็นเงินเชื่อ จึงบันทึกในสมุดรายวันขาย และเพิ่มบัญชีย่อยลูกหนี้ ร้านคุ้มค่ามาร์ท',
+      lines: [
+        { account: '1200', debit: 14000, credit: 0, desc: 'ขายสินค้าเงินเชื่อให้ร้านคุ้มค่ามาร์ท', subName: 'ร้านคุ้มค่ามาร์ท' },
+        { account: '4100', debit: 0, credit: 14000, desc: 'ขายสินค้าเงินเชื่อให้ร้านคุ้มค่ามาร์ท' }
+      ]
+    }
+  ];
+
+  state.journals.cashPayments = [
+    {
+      id: 'smp_3', date: '2026-11-04', docNo: 'CP-001',
+      desc: 'จ่ายค่าเช่าร้านประจำเดือนพฤศจิกายนเป็นเงินสด',
+      reason: 'เป็นการจ่ายเงินสดชำระค่าใช้จ่าย จึงบันทึกในสมุดรายวันจ่ายเงิน',
+      lines: [
+        { account: '5200', debit: 12000, credit: 0, desc: 'จ่ายค่าเช่าร้านประจำเดือน' },
+        { account: '1100', debit: 0, credit: 12000, desc: 'จ่ายค่าเช่าร้านประจำเดือน' }
+      ]
+    },
+    {
+      id: 'smp_7', date: '2026-11-10', docNo: 'CP-002',
+      desc: 'ซื้อสินค้าเพิ่มเติมเป็นเงินสด',
+      reason: 'เป็นการซื้อสินค้าโดยจ่ายเงินสดทันที (ไม่ใช่ซื้อเชื่อ) จึงบันทึกในสมุดรายวันจ่ายเงิน',
+      lines: [
+        { account: '5100', debit: 8500, credit: 0, desc: 'ซื้อสินค้าเป็นเงินสด' },
+        { account: '1100', debit: 0, credit: 8500, desc: 'ซื้อสินค้าเป็นเงินสด' }
+      ]
+    },
+    {
+      id: 'smp_8', date: '2026-11-11', docNo: 'CP-003',
+      desc: 'จ่ายค่าขนส่งสินค้าเข้า (ค่าขนส่งซื้อสินค้า) เป็นเงินสด',
+      reason: 'เป็นการจ่ายเงินสดค่าขนส่งในการซื้อสินค้า จึงบันทึกในสมุดรายวันจ่ายเงิน',
+      lines: [
+        { account: '5130', debit: 1200, credit: 0, desc: 'จ่ายค่าขนส่งเข้าเป็นเงินสด' },
+        { account: '1100', debit: 0, credit: 1200, desc: 'จ่ายค่าขนส่งเข้าเป็นเงินสด' }
+      ]
+    },
+    {
+      id: 'smp_13', date: '2026-11-19', docNo: 'CP-004',
+      desc: 'จ่ายชำระหนี้ค่าสินค้าบางส่วนให้ บจก.สยามค้าส่ง',
+      reason: 'เป็นการจ่ายเงินสดชำระหนี้เจ้าหนี้การค้า จึงบันทึกในสมุดรายวันจ่ายเงิน และลดบัญชีย่อยเจ้าหนี้',
+      lines: [
+        { account: '2100', debit: 20000, credit: 0, desc: 'จ่ายชำระหนี้ บจก.สยามค้าส่ง', subName: 'บจก.สยามค้าส่ง' },
+        { account: '1100', debit: 0, credit: 20000, desc: 'จ่ายชำระหนี้ บจก.สยามค้าส่ง' }
+      ]
+    },
+    {
+      id: 'smp_17', date: '2026-11-26', docNo: 'CP-005',
+      desc: 'จ่ายค่าไฟฟ้าร้านประจำเดือนเป็นเงินสด',
+      reason: 'เป็นการจ่ายเงินสดชำระค่าสาธารณูปโภค จึงบันทึกในสมุดรายวันจ่ายเงิน',
+      lines: [
+        { account: '5300', debit: 2800, credit: 0, desc: 'จ่ายค่าไฟฟ้าร้านประจำเดือน' },
+        { account: '1100', debit: 0, credit: 2800, desc: 'จ่ายค่าไฟฟ้าร้านประจำเดือน' }
+      ]
+    },
+    {
+      id: 'smp_18', date: '2026-11-27', docNo: 'CP-006',
+      desc: 'จ่ายค่าโฆษณาโปรโมทร้านเป็นเงินสด',
+      reason: 'เป็นการจ่ายเงินสดค่าโฆษณา จึงบันทึกในสมุดรายวันจ่ายเงิน',
+      lines: [
+        { account: '5700', debit: 2500, credit: 0, desc: 'จ่ายค่าโฆษณาโปรโมทร้าน' },
+        { account: '1100', debit: 0, credit: 2500, desc: 'จ่ายค่าโฆษณาโปรโมทร้าน' }
+      ]
+    },
+    {
+      id: 'smp_20', date: '2026-11-29', docNo: 'CP-007',
+      desc: 'จ่ายเงินเดือนพนักงานร้านประจำเดือนเป็นเงินสด',
+      reason: 'เป็นการจ่ายเงินสดค่าเงินเดือนพนักงาน จึงบันทึกในสมุดรายวันจ่ายเงิน',
+      lines: [
+        { account: '5500', debit: 15000, credit: 0, desc: 'จ่ายเงินเดือนพนักงานประจำเดือน' },
+        { account: '1100', debit: 0, credit: 15000, desc: 'จ่ายเงินเดือนพนักงานประจำเดือน' }
+      ]
+    }
+  ];
+
+  saveState();
+  ['purchases', 'sales', 'cashReceipts', 'cashPayments', 'general'].forEach(clearForm);
+  refreshAllDropdownsAndViews();
+  showFeedback('settings-log', 'success', '✅ โหลดข้อมูลตัวอย่าง 21 รายการ (ครบทั้ง 5 สมุดรายวัน) สำเร็จแล้ว!');
+}
+
+function clearAllData() {
+  state = createEmptyState();
+  saveState();
+  ['purchases', 'sales', 'cashReceipts', 'cashPayments', 'general'].forEach(clearForm);
+  refreshAllDropdownsAndViews();
+  showFeedback('settings-log', 'warning', '🗑️ ล้างข้อมูลทั้งหมดเรียบร้อยแล้ว');
+}
+
+function exportAllData() {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `sentrual_backup_${todayStr()}.json`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+  showFeedback('settings-log', 'success', '✅ ส่งออกไฟล์สำรองข้อมูล JSON เรียบร้อย');
+}
+
+function importAllData(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    try {
+      const parsed = JSON.parse(e.target.result);
+      state = normalizeState(parsed);
+      saveState();
+      ['purchases', 'sales', 'cashReceipts', 'cashPayments', 'general'].forEach(clearForm);
+      refreshAllDropdownsAndViews();
+      showFeedback('settings-log', 'success', '✅ นำเข้าข้อมูลจากไฟล์ JSON เรียบร้อย');
+    } catch (err) {
+      showFeedback('settings-log', 'error', '❌ ไฟล์ JSON ไม่ถูกต้อง: ' + escapeHtml(err.message));
+    }
+  };
+  reader.readAsText(file);
+  event.target.value = '';
+}
+
+function updateBannerStatus() {
+  const entries = getAllEntriesSorted(false);
+  const statusEl = document.getElementById('bannerStatus');
+  if (!entries.length) {
+    statusEl.textContent = 'ยังไม่มีรายการค้าในระบบ — กดโหลดตัวอย่างเพื่อดูรายการค้า 21 รายการ (ครบทั้ง 5 เล่ม) หรือบันทึกเพิ่มเอง';
+    return;
+  }
+  const { gl } = computeLedgers(true);
+  let totalDr = 0, totalCr = 0;
+  Object.values(gl).forEach(l => {
+    const net = l.totalDebit - l.totalCredit;
+    if (net > 0.005) totalDr += net;
+    else if (net < -0.005) totalCr += Math.abs(net);
+  });
+  const balanced = Math.abs(totalDr - totalCr) < 0.01;
+  statusEl.innerHTML = `มีรายการค้าแล้ว <strong>${entries.length} รายการ</strong> | งบทดลอง: เดบิต ${fmt(totalDr)} / เครดิต ${fmt(totalCr)} ${balanced ? '<span class="badge badge-pass">สมดุล</span>' : '<span class="badge badge-fail">ไม่สมดุล</span>'}`;
+}
+
+function refreshAllDropdownsAndViews() {
+  refreshPartyDatalists();
+  populateCreditorDropdown();
+  populateDebtorDropdown();
+  updateCashReceiptsAccount();
+  updateCashPaymentsAccount();
+  ['purchases', 'sales', 'cashReceipts', 'cashPayments', 'general'].forEach(renderJournalList);
+  renderChart();
+  renderTransactionsSummary();
+  refreshLedger();
+  refreshSubLedger();
+  refreshTrialBalance();
+  updateBannerStatus();
+}
+
+function init() {
+  const params = new URLSearchParams(window.location.search);
+  loadState();
+  if (params.get('sample') === '1') {
+    loadSampleData();
+  } else {
+    ['purchases', 'sales', 'cashReceipts', 'cashPayments', 'general'].forEach(clearForm);
+    refreshAllDropdownsAndViews();
+  }
+  const tabParam = params.get('tab');
+  if (tabParam) switchTab(tabParam);
+  const printParam = params.get('print');
+  if (printParam) openReportPreview(printParam);
+}
+
+init();
+</script>
+</body>
+</html>
