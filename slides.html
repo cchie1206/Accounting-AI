@@ -3,113 +3,123 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>สไลด์นำเสนอ (ฉบับทางการ) - ระบบบัญชีสมุดรายวันเฉพาะ ร้านเซนไม่ทรัล (AC101)</title>
+<title>สไลด์นำเสนอ - ระบบบัญชีสมุดรายวันเฉพาะ ร้านเซนไม่ทรัล (AC101)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Sans+Thai:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   :root {
-    --navy: #1c3554;
-    --navy-mid: #3b6384;
-    --sky: #84c7eb;
-    --sky-soft: #f2f8fd;
-    --slate: #445668;
-    --muted: #7b93a8;
-    --line: #e6f0f7;
-    --surface: #f9fcff;
-    --pass-bg: #eef8f2;
-    --pass-fg: #2b6240;
-    --warn-bg: #fdf9eb;
-    --warn-fg: #725828;
+    --bg: #eef5fb;
+    --navy: #1e3a5f;
+    --blue: #4a90b8;
+    --sky: #89cff0;
+    --sky-soft: #e6f3fc;
+    --border: #d4e9f7;
+    --text: #34475a;
+    --muted: #647e94;
+    --green-bg: #e5f5ec;
+    --green-fg: #265c3b;
+    --yellow-bg: #fef6d4;
+    --yellow-fg: #6b4e1f;
+    --red-bg: #fde6e6;
+    --red-fg: #8b2e2e;
   }
   body {
     font-family: 'Inter', 'Noto Sans Thai', sans-serif;
-    background: #eef4f9;
-    color: var(--slate);
-    font-weight: 300;
-    line-height: 1.55;
+    background: #dce9f5;
+    color: var(--text);
+    line-height: 1.5;
     -webkit-font-smoothing: antialiased;
   }
 
-  /* Toolbar (screen only) */
+  /* Control bar (screen only) */
   .toolbar {
     position: sticky;
     top: 0;
     z-index: 200;
-    background: rgba(255,255,255,0.94);
-    backdrop-filter: blur(10px);
-    color: var(--navy);
-    border-bottom: 1px solid var(--line);
-    padding: 10px 24px;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 20px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
     flex-wrap: wrap;
+    box-shadow: 0 2px 8px rgba(30,58,95,0.06);
   }
-  .toolbar-title { font-size: 13.5px; font-weight: 500; color: var(--navy); }
+  .toolbar-left { display: flex; align-items: center; gap: 12px; }
+  .toolbar-title { font-size: 14px; font-weight: 600; color: var(--navy); }
   .toolbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
   .tbtn {
-    padding: 6px 14px;
-    border-radius: 999px;
-    border: 1px solid var(--line);
+    padding: 7px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
     background: white;
     color: var(--navy);
     font-family: inherit;
     font-size: 12.5px;
-    font-weight: 400;
+    font-weight: 500;
     cursor: pointer;
     text-decoration: none;
     transition: all 0.15s ease;
   }
   .tbtn:hover { background: var(--sky-soft); border-color: var(--sky); }
-  .tbtn-gold { background: var(--sky); border-color: var(--sky); color: white; font-weight: 500; }
-  .tbtn-gold:hover { background: #6cb8e2; }
-  .slide-counter { font-size: 12.5px; color: var(--muted); font-weight: 400; min-width: 56px; text-align: center; }
+  .tbtn-primary { background: var(--blue); color: white; border-color: var(--blue); }
+  .tbtn-primary:hover { background: #3b7da3; }
+  .tbtn-green { background: #5fb484; color: white; border-color: #5fb484; }
+  .tbtn-green:hover { background: #4d9e70; }
+  .slide-counter { font-size: 13px; color: var(--muted); font-weight: 500; min-width: 66px; text-align: center; }
 
   .deck {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 28px;
-    padding: 28px 16px 52px;
+    gap: 24px;
+    padding: 24px 16px 48px;
   }
 
-  /* Minimal Pastel 16:9 Slide Canvas */
+  /* 16:9 Slide Canvas */
   .slide {
     width: 1280px;
     height: 720px;
-    background: #ffffff;
-    border-radius: 16px;
-    box-shadow: 0 4px 24px rgba(28, 53, 84, 0.06);
-    border: 1px solid var(--line);
+    background: white;
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(30, 58, 95, 0.12);
+    border: 1px solid var(--border);
     position: relative;
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    padding: 40px 54px 28px;
+    padding: 36px 44px 30px;
   }
-  .slide::before, .slide::after { display: none; }
+  .slide::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 6px;
+    background: linear-gradient(90deg, #4a90b8 0%, #89cff0 60%, #a8d8b9 100%);
+  }
 
   .slide-header {
     display: flex;
     justify-content: space-between;
-    align-items: center;
-    border-bottom: 1px solid var(--line);
-    padding-bottom: 14px;
-    margin-bottom: 20px;
+    align-items: flex-end;
+    border-bottom: 1.5px solid #e4f0f8;
+    padding-bottom: 10px;
+    margin-bottom: 18px;
   }
   .slide-header h2 {
-    font-size: 22px;
-    font-weight: 500;
+    font-size: 24px;
+    font-weight: 600;
     color: var(--navy);
-    letter-spacing: -0.015em;
+    letter-spacing: -0.01em;
   }
-  .slide-header .sec-tag {
-    font-size: 11.5px;
-    font-weight: 400;
-    color: var(--navy-mid);
+  .slide-header .tag {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--blue);
     background: var(--sky-soft);
     padding: 4px 12px;
     border-radius: 999px;
@@ -117,256 +127,229 @@
 
   .slide-body { flex: 1; display: flex; flex-direction: column; min-height: 0; }
   .slide-footer {
-    margin-top: 12px;
-    padding-top: 10px;
-    border-top: 1px solid #f0f5fa;
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px solid #eef5fa;
     display: flex;
     justify-content: space-between;
     font-size: 11px;
-    color: #9ab0c2;
-    font-weight: 300;
+    color: #8aa3b8;
   }
 
-  /* Minimal Pastel Cover Slide */
+  /* Cover slide */
   .slide.cover {
-    background: linear-gradient(160deg, #ffffff 0%, #f3f9fe 65%, #eaf5fc 100%);
-    padding: 58px 68px 46px;
-    justify-content: space-between;
+    background: linear-gradient(135deg, #d7ecfa 0%, #f4fafe 55%, #e8f5ee 100%);
+    justify-content: center;
+    padding: 50px 64px;
   }
-  .cover-top {
-    background: transparent;
-    color: var(--navy);
-    padding: 0;
-    border-bottom: none;
-  }
-  .cover-course {
+  .cover-badge {
     display: inline-block;
-    background: #eaf5fc;
-    border: none;
-    padding: 5px 14px;
+    background: white;
+    color: var(--blue);
+    border: 1px solid var(--border);
+    padding: 6px 16px;
     border-radius: 999px;
-    font-size: 12.5px;
-    font-weight: 500;
-    color: var(--navy-mid);
-    margin-bottom: 22px;
-  }
-  .cover-top h1 {
-    font-size: 40px;
+    font-size: 13px;
     font-weight: 600;
-    line-height: 1.28;
-    margin-bottom: 12px;
+    margin-bottom: 18px;
+    width: fit-content;
+  }
+  .cover h1 {
+    font-size: 44px;
     color: var(--navy);
-    letter-spacing: -0.02em;
+    font-weight: 700;
+    line-height: 1.25;
+    margin-bottom: 12px;
   }
-  .cover-top .lead {
-    font-size: 17px;
-    color: var(--muted);
-    font-weight: 300;
+  .cover .lead {
+    font-size: 20px;
+    color: #3f6684;
+    margin-bottom: 28px;
+    font-weight: 400;
   }
-  .cover-bottom {
-    flex: 0 0 auto;
-    padding: 0;
+  .cover-grid {
     display: grid;
     grid-template-columns: 1.2fr 1fr;
     gap: 24px;
-    background: transparent;
-    align-items: stretch;
+    margin-top: 8px;
   }
-  .cover-box {
-    background: rgba(255,255,255,0.88);
-    border: 1px solid var(--line);
-    border-top: 1px solid var(--line);
-    border-radius: 14px;
-    padding: 24px 28px;
-    box-shadow: none;
+  .cover-card {
+    background: rgba(255,255,255,0.92);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 24px;
   }
-  .cover-box.gold-top { border-top-color: var(--line); }
-  .cover-box h3 {
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--navy-mid);
-    margin-bottom: 14px;
-    padding-bottom: 8px;
-    border-bottom: 1px solid #eef5fa;
-    letter-spacing: 0.02em;
-  }
-  .cover-box ul { list-style: none; padding: 0; }
-  .cover-box li { font-size: 14px; color: var(--slate); margin-bottom: 7px; font-weight: 300; }
-  .cover-box li strong { color: var(--navy); font-weight: 500; }
-  .cover-member-row {
-    display: flex;
-    justify-content: space-between;
-    border-bottom: 1px solid #f0f6fa;
-    padding: 7px 0;
-    font-size: 14px;
-    font-weight: 400;
-  }
-  .cover-member-row:last-child { border-bottom: none; }
-  .cover-member-id { font-family: 'Inter', monospace; font-size: 13px; color: var(--muted); font-weight: 400; }
+  .cover-card h3 { font-size: 14px; color: var(--blue); margin-bottom: 10px; font-weight: 600; }
+  .cover-card p, .cover-card li { font-size: 14px; color: var(--text); margin-bottom: 5px; }
+  .cover-card ul { padding-left: 18px; }
 
-  /* Layout Grids */
-  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; flex: 1; min-height: 0; }
-  .grid-2-wide { display: grid; grid-template-columns: 1.25fr 0.95fr; gap: 22px; flex: 1; min-height: 0; }
-  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  /* Grids & Cards */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; flex: 1; min-height: 0; }
+  .grid-2-wide { display: grid; grid-template-columns: 1.25fr 0.95fr; gap: 20px; flex: 1; min-height: 0; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
   .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
 
   .card {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 18px 20px;
+    background: #fafdff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 18px;
   }
-  .card.gold { background: var(--surface); border-color: var(--line); }
-  .card h3 { font-size: 14.5px; font-weight: 500; color: var(--navy); margin-bottom: 10px; }
-  .card p, .card li { font-size: 12.8px; color: var(--slate); font-weight: 300; }
-  .card strong { font-weight: 500; color: var(--navy); }
+  .card h3 { font-size: 15px; font-weight: 600; color: var(--navy); margin-bottom: 8px; }
+  .card p, .card li { font-size: 13px; color: var(--text); }
   .card ul, .card ol { padding-left: 18px; }
   .card li { margin-bottom: 5px; }
 
-  .scope-box {
-    background: var(--sky-soft);
-    border: 1px solid var(--line);
+  .pill-card {
     border-radius: 10px;
     padding: 12px 14px;
-  }
-  .scope-box strong { display: block; font-size: 13px; font-weight: 500; color: var(--navy); margin-bottom: 3px; }
-  .scope-box span { font-size: 11.5px; color: var(--muted); }
-
-  .kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 16px; }
-  .kpi {
+    border: 1px solid var(--border);
     background: var(--sky-soft);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 12px 16px;
   }
-  .kpi.gold { background: var(--warn-bg); border-color: #f3ead1; }
-  .kpi.pass { background: var(--pass-bg); border-color: #d6ecdf; }
-  .kpi small { font-size: 11px; color: var(--muted); display: block; font-weight: 400; margin-bottom: 2px; }
-  .kpi strong { font-size: 20px; font-weight: 600; color: var(--navy); font-family: 'Inter', 'Noto Sans Thai', sans-serif; }
+  .pill-card strong { display: block; font-size: 13.5px; color: var(--navy); margin-bottom: 4px; }
+  .pill-card span { font-size: 12px; color: #476882; }
 
-  /* Minimal Tables (horizontal hairlines only) */
-  table { width: 100%; border-collapse: collapse; font-size: 12px; background: transparent; }
-  th, td { border: none; border-bottom: 1px solid #ebf2f8; padding: 6px 8px; text-align: left; vertical-align: top; }
-  th { background: #f2f8fd; color: var(--navy); font-weight: 500; border-bottom: 1.5px solid #d7e8f5; }
-  tbody tr:nth-child(even) { background: transparent; }
-  td.num { text-align: right; font-family: 'Inter', monospace; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 14px; }
+  .kpi {
+    border-radius: 10px;
+    padding: 12px 14px;
+    background: linear-gradient(135deg, #c7e6f9 0%, #e4f3fc 100%);
+    color: var(--navy);
+  }
+  .kpi.green { background: linear-gradient(135deg, #c5e8d1 0%, #e4f5ea 100%); }
+  .kpi.yellow { background: linear-gradient(135deg, #fae6b8 0%, #fef6d4 100%); }
+  .kpi small { font-size: 11px; color: #476882; display: block; }
+  .kpi strong { font-size: 20px; font-weight: 700; }
+
+  /* Tables */
+  table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  th, td { border: 1px solid #d8e8f4; padding: 6px 8px; text-align: left; vertical-align: top; }
+  th { background: #e8f4fc; color: var(--navy); font-weight: 600; }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
   td.center { text-align: center; white-space: nowrap; }
-  tr.tot td { background: var(--warn-bg) !important; font-weight: 500; color: var(--warn-fg); border-top: 1px solid #ebdcb5; border-bottom: none; }
+  tr.tot td { background: var(--yellow-bg); font-weight: 600; color: var(--yellow-fg); }
 
   table.compact { font-size: 10.6px; }
-  table.compact th, table.compact td { padding: 3.8px 6px; line-height: 1.35; }
+  table.compact th, table.compact td { padding: 3.5px 6px; line-height: 1.35; }
 
-  .status-pill {
+  .badge {
     display: inline-block;
-    padding: 2px 9px;
+    padding: 2px 8px;
     border-radius: 999px;
     font-size: 10.5px;
-    font-weight: 500;
+    font-weight: 600;
     white-space: nowrap;
   }
-  .s-pass { background: var(--pass-bg); color: var(--pass-fg); }
-  .s-navy { background: var(--sky-soft); color: var(--navy); }
+  .b-pass { background: var(--green-bg); color: var(--green-fg); }
+  .b-fail { background: var(--red-bg); color: var(--red-fg); }
+  .b-blue { background: var(--sky-soft); color: var(--navy); }
+  .b-warn { background: var(--yellow-bg); color: var(--yellow-fg); }
 
-  /* Minimal Device Showcase (Slide 6) */
+  /* Device Mockup Showcase (Slide 6) */
   .devices-stage {
     display: grid;
     grid-template-columns: 1.55fr 0.92fr 0.58fr;
-    gap: 20px;
+    gap: 18px;
     align-items: end;
     flex: 1;
     min-height: 0;
   }
   .device-wrap { display: flex; flex-direction: column; align-items: center; gap: 8px; }
-  .device-label { font-size: 12.5px; font-weight: 500; color: var(--navy); }
-  .device-sub { font-size: 11px; color: var(--muted); text-align: center; font-weight: 300; }
+  .device-label { font-size: 12.5px; font-weight: 600; color: var(--navy); }
+  .device-sub { font-size: 11px; color: var(--muted); }
 
   .desktop-frame {
     width: 100%;
-    background: #233345;
+    background: #1e2d3d;
     border-radius: 12px;
-    padding: 9px 9px 10px;
-    box-shadow: 0 8px 22px rgba(28, 53, 84, 0.1);
+    padding: 10px 10px 12px;
+    box-shadow: 0 8px 20px rgba(30,58,95,0.16);
   }
-  .desktop-dots { display: flex; gap: 5px; margin-bottom: 6px; }
-  .desktop-dots span { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,0.35); }
-  .desktop-frame img { width: 100%; height: 358px; object-fit: cover; object-position: top; border-radius: 5px; display: block; background: white; }
+  .desktop-dots { display: flex; gap: 5px; margin-bottom: 7px; }
+  .desktop-dots span { width: 8px; height: 8px; border-radius: 50%; background: #5a728a; }
+  .desktop-dots span:nth-child(1) { background: #f28b82; }
+  .desktop-dots span:nth-child(2) { background: #fbbc04; }
+  .desktop-dots span:nth-child(3) { background: #81c995; }
+  .desktop-frame img { width: 100%; height: 365px; object-fit: cover; object-position: top; border-radius: 6px; display: block; background: white; }
 
   .ipad-frame {
     width: 100%;
-    background: #233345;
-    border-radius: 16px;
-    padding: 12px 10px;
-    box-shadow: 0 8px 22px rgba(28, 53, 84, 0.1);
+    background: #233242;
+    border-radius: 18px;
+    padding: 14px 11px;
+    box-shadow: 0 8px 20px rgba(30,58,95,0.16);
   }
-  .ipad-frame img { width: 100%; height: 374px; object-fit: cover; object-position: top; border-radius: 7px; display: block; background: white; }
+  .ipad-frame img { width: 100%; height: 382px; object-fit: cover; object-position: top; border-radius: 8px; display: block; background: white; }
 
   .iphone-frame {
     width: 100%;
-    max-width: 194px;
-    background: #1c2938;
+    max-width: 196px;
+    background: #151f2b;
     border-radius: 26px;
-    padding: 9px 7px;
-    box-shadow: 0 8px 22px rgba(28, 53, 84, 0.12);
+    padding: 10px 8px;
+    box-shadow: 0 8px 20px rgba(30,58,95,0.18);
     position: relative;
   }
   .iphone-notch {
-    width: 58px; height: 9px;
-    background: #1c2938;
+    width: 64px;
+    height: 11px;
+    background: #151f2b;
     border-radius: 0 0 8px 8px;
-    position: absolute; top: 7px; left: 50%; transform: translateX(-50%);
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    transform: translateX(-50%);
     z-index: 2;
   }
-  .iphone-frame img { width: 100%; height: 382px; object-fit: cover; object-position: top; border-radius: 18px; display: block; background: white; }
+  .iphone-frame img { width: 100%; height: 390px; object-fit: cover; object-position: top; border-radius: 18px; display: block; background: white; }
 
   /* Flow Diagram (Slide 8) */
   .flow-row {
     display: grid;
-    grid-template-columns: 1fr 28px 1.08fr 28px 1.02fr;
+    grid-template-columns: 1fr 34px 1.05fr 34px 1.05fr;
     align-items: stretch;
     gap: 8px;
-    margin-bottom: 16px;
+    margin-bottom: 14px;
   }
   .flow-arrow {
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 18px;
-    font-weight: 400;
-    color: var(--sky);
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--blue);
   }
   .flow-box {
-    border: 1px solid var(--line);
-    border-radius: 12px;
+    border: 1.5px solid #b9dbf2;
+    border-radius: 10px;
     padding: 14px;
-    background: var(--surface);
+    background: #fafdff;
   }
-  .flow-box.gold { background: var(--sky-soft); border-color: #dbeaf6; }
-  .flow-box.pass { background: var(--pass-bg); border-color: #d6ecdf; }
-  .flow-box h4 { font-size: 13px; color: var(--navy); font-weight: 500; margin-bottom: 8px; }
+  .flow-box.highlight { background: #eef7fd; border-color: #6ab5e0; }
+  .flow-box.success { background: #eef9f2; border-color: #84caa0; }
+  .flow-box h4 { font-size: 13.5px; color: var(--navy); margin-bottom: 8px; }
 
   .callout {
-    padding: 12px 16px;
-    font-size: 12.8px;
-    border: 1px solid var(--line);
     border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 13px;
+    border-left: 4px solid var(--blue);
     background: var(--sky-soft);
     color: var(--navy);
-    font-weight: 300;
   }
-  .callout strong { font-weight: 500; }
-  .callout.gold { background: var(--warn-bg); border-color: #f3ead1; color: var(--warn-fg); }
-  .callout.pass { background: var(--pass-bg); border-color: #d6ecdf; color: var(--pass-fg); }
+  .callout.green { background: var(--green-bg); border-left-color: #5fb484; color: var(--green-fg); }
+  .callout.yellow { background: var(--yellow-bg); border-left-color: #e6b85c; color: var(--yellow-fg); }
 
-  /* Presentation & Export modes */
-  body.present-mode { background: #0c1826; overflow: hidden; }
-  body.present-mode .deck { padding: 14px; height: calc(100vh - 50px); justify-content: center; }
+  /* Single-slide presentation mode */
+  body.present-mode { background: #102030; overflow: hidden; }
+  body.present-mode .deck { padding: 14px; height: calc(100vh - 52px); justify-content: center; }
   body.present-mode .slide { display: none; transform-origin: center center; }
   body.present-mode .slide.current { display: flex; }
 
   body.single-export { background: white; overflow: hidden; }
   body.single-export .toolbar { display: none !important; }
   body.single-export .deck { padding: 0; gap: 0; display: block; }
-  body.single-export .slide { display: none !important; box-shadow: none; border: none; }
+  body.single-export .slide { display: none !important; border-radius: 0; box-shadow: none; border: none; }
   body.single-export .slide.current { display: flex !important; }
 
   @media print {
@@ -378,6 +361,7 @@
       display: flex !important;
       width: 13.333in;
       height: 7.5in;
+      border-radius: 0;
       box-shadow: none;
       border: none;
       page-break-after: always;
@@ -389,14 +373,16 @@
 </head>
 <body>
 <div class="toolbar">
-  <div class="toolbar-title">สไลด์นำเสนอ (ฉบับทางการ) • รายวิชา AC101 การบัญชีเบื้องต้น — ร้านเซนไม่ทรัล</div>
+  <div class="toolbar-left">
+    <span class="toolbar-title">สไลด์นำเสนอ AC101 — ระบบบัญชีร้านเซนไม่ทรัล (10 สไลด์)</span>
+  </div>
   <div class="toolbar-actions">
     <button class="tbtn" onclick="prevSlide()">← ก่อนหน้า</button>
     <span class="slide-counter" id="slideCounter">1 / 10</span>
     <button class="tbtn" onclick="nextSlide()">ถัดไป →</button>
     <button class="tbtn" id="modeBtn" onclick="togglePresentMode()">โหมดนำเสนอทีละหน้า</button>
-    <button class="tbtn tbtn-gold" onclick="window.print()">พิมพ์ / ส่งออก PDF</button>
-    <a class="tbtn" href="index.html" target="_blank">เปิดระบบบัญชี ↗</a>
+    <button class="tbtn tbtn-primary" onclick="window.print()">พิมพ์ / ส่งออก PDF</button>
+    <a class="tbtn tbtn-green" href="index.html" target="_blank">เปิดระบบบัญชีร้านเซนไม่ทรัล ↗</a>
   </div>
 </div>
 
@@ -404,35 +390,26 @@
 
   <!-- SLIDE 1: ปกและข้อมูลผู้จัดทำ -->
   <section class="slide cover current">
-    <div class="cover-top">
-      <div class="cover-course">รายวิชา AC101 การบัญชีเบื้องต้น • ภาคเรียนที่ 1</div>
-      <h1>การจัดทำระบบบัญชีสมุดรายวันเฉพาะ<br>กรณีศึกษากิจการสมมติ: ร้านเซนไม่ทรัล</h1>
-      <p class="lead">การพัฒนาระบบบัญชีอัตโนมัติด้วยปัญญาประดิษฐ์ (AI) สำหรับกิจการซื้อมาขายไปที่ไม่มีภาษีมูลค่าเพิ่ม</p>
-    </div>
-    <div class="cover-bottom">
-      <div class="cover-box">
-        <h3>ข้อมูลกิจการสมมติและขอบเขตระบบ</h3>
+    <div class="cover-badge">รายวิชา AC101 การบัญชีเบื้องต้น • ภาคเรียนที่ 1</div>
+    <h1>ระบบบัญชีสมุดรายวันเฉพาะ<br>ร้านเซนไม่ทรัล</h1>
+    <p class="lead">การจัดทำระบบบัญชีอัตโนมัติด้วย AI สำหรับกิจการค้าปลีกซื้อมาขายไป (ไม่มี VAT)</p>
+    <div class="cover-grid">
+      <div class="cover-card">
+        <h3>ข้อมูลกิจการสมมติ</h3>
         <ul>
-          <li><strong>ชื่อกิจการ:</strong> ร้านเซนไม่ทรัล (จำหน่ายสินค้าอุปโภคบริโภค)</li>
-          <li><strong>ประเภทกิจการ:</strong> กิจการซื้อมาขายไป ไม่มีภาษีมูลค่าเพิ่ม (No VAT)</li>
-          <li><strong>ระบบบันทึกสินค้า:</strong> แบบสิ้นงวด (Periodic Inventory System)</li>
-          <li><strong>องค์ประกอบระบบ:</strong> สมุดรายวัน 5 เล่ม บัญชีแยกประเภททั่วไป บัญชีย่อย และงบทดลอง</li>
+          <li><strong>ชื่อกิจการ:</strong> ร้านเซนไม่ทรัล (สินค้าอุปโภคบริโภค)</li>
+          <li><strong>ลักษณะกิจการ:</strong> ซื้อมาขายไป ไม่มีภาษีมูลค่าเพิ่ม (No VAT)</li>
+          <li><strong>การบันทึกสินค้า:</strong> แบบสิ้นงวด (Periodic Inventory System)</li>
+          <li><strong>ขอบเขต:</strong> สมุดรายวัน 5 เล่ม • แยกประเภท • บัญชีย่อย • งบทดลอง</li>
         </ul>
       </div>
-      <div class="cover-box gold-top">
-        <h3>คณะผู้จัดทำ</h3>
-        <div class="cover-member-row">
-          <span>1. วชิรวิชญ์ ศรีธรรมมา</span>
-          <span class="cover-member-id">2610211100087</span>
-        </div>
-        <div class="cover-member-row">
-          <span>2. พัชรพล คงเกื้อ</span>
-          <span class="cover-member-id">2610211100090</span>
-        </div>
-        <div class="cover-member-row">
-          <span>3. ภูฤทธิ์ ตันธนโรจน์</span>
-          <span class="cover-member-id">2610211100105</span>
-        </div>
+      <div class="cover-card">
+        <h3>ข้อมูลผู้จัดทำ (กลุ่มไม่เกิน 3 คน)</h3>
+        <ul style="list-style: none; padding-left: 0;">
+          <li>1. วชิรวิชญ์ ศรีธรรมมา รหัส 2610211100087</li>
+          <li>2. พัชรพล คงเกื้อ รหัส 2610211100090</li>
+          <li>3. ภูฤทธิ์ ตันธนโรจน์ รหัส 2610211100105</li>
+        </ul>
       </div>
     </div>
   </section>
@@ -440,127 +417,127 @@
   <!-- SLIDE 2: ที่มาและวัตถุประสงค์ กิจการที่เลือก -->
   <section class="slide">
     <div class="slide-header">
-      <h2>ที่มา วัตถุประสงค์ และหลักจริยธรรมการใช้ปัญญาประดิษฐ์</h2>
-      <span class="sec-tag">ส่วนที่ 1 • สไลด์ 2 / 10</span>
+      <h2>ที่มา วัตถุประสงค์ และกิจการที่เลือก</h2>
+      <span class="tag">สไลด์ 2 / 10</span>
     </div>
     <div class="slide-body">
       <div class="grid-2">
         <div class="card">
-          <h3>วัตถุประสงค์ของการจัดทำโครงงาน</h3>
+          <h3>วัตถุประสงค์ของโครงงาน</h3>
           <ol>
-            <li>ประยุกต์ใช้ปัญญาประดิษฐ์ (AI) ในการพัฒนาระบบบัญชีสมุดรายวันเฉพาะอัตโนมัติสำหรับกิจการค้าปลีกประเภทซื้อมาขายไป (ไม่มีภาษีมูลค่าเพิ่ม)</li>
-            <li>ตรวจสอบและยืนยันความถูกต้องทางบัญชีของผลลัพธ์จากระบบด้วยตนเอง ทั้งการเลือกสมุด การบันทึกเดบิต-เครดิต บัญชีย่อย และงบทดลอง</li>
-            <li>ปฏิบัติตามหลักจริยธรรมการใช้ AI อย่างซื่อสัตย์ โปร่งใส และรับผิดชอบต่อความถูกต้องของผลงาน</li>
-            <li>นำเสนอระบบที่สามารถเปิดใช้งานได้จริงข้ามอุปกรณ์ พร้อมฟังก์ชันส่งออกเอกสาร PDF และ Excel ที่ถูกต้องตรงตามหน้าจอ</li>
+            <li><strong>สร้างระบบบัญชีอัตโนมัติด้วย AI</strong> เรื่องสมุดรายวันเฉพาะสำหรับกิจการร้านค้าปลีกประเภทซื้อมาขายไป (ไม่มีภาษีมูลค่าเพิ่ม)</li>
+            <li><strong>ตรวจสอบและยืนยันความถูกต้องทางบัญชี</strong> ของผลลัพธ์ที่ AI สร้างด้วยตนเอง ทั้งการเลือกสมุด เดบิต-เครดิต บัญชีย่อย และงบทดลอง</li>
+            <li><strong>ใช้ AI อย่างมีจริยธรรม</strong> ซื่อสัตย์ โปร่งใส เปิดเผยกระบวนการทำงาน และรับผิดชอบต่อความถูกต้องของผลงาน</li>
+            <li><strong>นำเสนอผลงานพร้อมระบบที่ใช้งานได้จริง</strong> รองรับทั้งคอมพิวเตอร์ iPad และ iPhone 12 พร้อมส่งออก Excel และ PDF</li>
           </ol>
-          <div class="callout gold" style="margin-top:12px;">
-            <strong>กิจการที่เลือก — ร้านเซนไม่ทรัล:</strong> กิจการค้าปลีกและค้าส่งสินค้าอุปโภคบริโภค มีรายการซื้อ-ขายทั้งเงินสดและเงินเชื่อ การส่งคืน/รับคืนสินค้า การรับ-จ่ายชำระหนี้ และรายการปรับปรุงสิ้นงวด
+          <div class="callout" style="margin-top:14px;">
+            <strong>กิจการที่เลือก — ร้านเซนไม่ทรัล:</strong> ร้านค้าปลีก-ค้าส่งสินค้าอุปโภคบริโภค มีทั้งการซื้อ-ขายเงินเชื่อและเงินสด การส่งคืน/รับคืนสินค้า การรับชำระหนี้ จ่ายชำระหนี้ และปรับปรุงค่าเสื่อมราคา
           </div>
         </div>
-        <div class="card gold">
-          <h3>หลักจริยธรรมการใช้ AI ที่ยึดถือในการดำเนินงาน</h3>
+        <div class="card">
+          <h3>หลักจริยธรรมการใช้ AI ที่ยึดถือตลอดการทำงาน</h3>
           <ul>
-            <li><strong>ความซื่อสัตย์ทางวิชาการ:</strong> เปิดเผยขอบเขตการทำงานของ AI และส่วนที่คณะผู้จัดทำตรวจสอบหรือปรับแก้ไขอย่างชัดเจน</li>
-            <li><strong>ความรับผิดชอบต่อความถูกต้อง:</strong> คำนวณเดบิต-เครดิตและกระทบยอดบัญชีย่อยด้วยตนเองเพื่อยืนยันความถูกต้องก่อนส่งมอบ</li>
-            <li><strong>ความโปร่งใส:</strong> บันทึกคำสั่ง (Prompt) ข้อผิดพลาดที่ตรวจพบ และวิธีแก้ไขครบถ้วนในแบบบันทึกการใช้ AI</li>
-            <li><strong>การไม่คัดลอกและไม่ละเมิดผู้อื่น:</strong> ออกแบบชุดรายการค้าและโครงสร้างระบบขึ้นใหม่โดยไม่คัดลอกผลงานผู้อื่น</li>
-            <li><strong>การปกป้องข้อมูล:</strong> ใช้ชื่อกิจการ คู่ค้า และตัวเลขทางการเงินที่เป็นข้อมูลสมมติทั้งหมด</li>
-            <li><strong>การใช้อย่างสร้างสรรค์:</strong> ใช้ AI เป็นเครื่องมือเสริมความเข้าใจในวงจรบัญชีสมุดรายวันเฉพาะ</li>
+            <li><strong>ซื่อสัตย์ทางวิชาการ:</strong> เปิดเผยชัดเจนว่าส่วนใดสร้างด้วย AI และส่วนใดนักศึกษาตรวจสอบ/สั่งแก้ไขเอง</li>
+            <li><strong>รับผิดชอบต่อความถูกต้อง:</strong> คำนวณเดบิต-เครดิตด้วยมือเทียบกับผลในระบบ และตรวจงบทดลองไม่ให้คลาดเคลื่อน</li>
+            <li><strong>โปร่งใส:</strong> เก็บพรอมต์ที่ใช้ ปัญหาที่พบ และบันทึกการแก้ไขทุกขั้นตอนในแบบบันทึกการใช้ AI</li>
+            <li><strong>ไม่คัดลอกผลงานผู้อื่น:</strong> ออกแบบชุดรายการค้าและโครงสร้างระบบของร้านเซนไม่ทรัลขึ้นใหม่</li>
+            <li><strong>ปกป้องข้อมูล:</strong> ใช้ชื่อกิจการ ลูกค้า เจ้าหนี้ และตัวเลขสมมติทั้งหมด ไม่มีข้อมูลส่วนบุคคลจริง</li>
+            <li><strong>ใช้อย่างสร้างสรรค์:</strong> ใช้ AI เป็นเครื่องมือเรียนรู้วงจรบัญชีสมุดรายวันเฉพาะอย่างเป็นระบบ</li>
           </ul>
         </div>
       </div>
     </div>
-    <div class="slide-footer"><span>รายวิชา AC101 การบัญชีเบื้องต้น • ระบบบัญชีสมุดรายวันเฉพาะ ร้านเซนไม่ทรัล</span><span>หน้า 2</span></div>
+    <div class="slide-footer"><span>ร้านเซนไม่ทรัล • ระบบบัญชีสมุดรายวันเฉพาะ (AC101)</span><span>หน้า 2</span></div>
   </section>
 
   <!-- SLIDE 3: ผังบัญชีและขอบเขตระบบ -->
   <section class="slide">
     <div class="slide-header">
       <h2>ผังบัญชีและขอบเขตระบบ (สมุดรายวัน 5 เล่ม)</h2>
-      <span class="sec-tag">ส่วนที่ 2 • สไลด์ 3 / 10</span>
+      <span class="tag">สไลด์ 3 / 10</span>
     </div>
     <div class="slide-body">
       <div class="grid-5" style="margin-bottom:16px;">
-        <div class="scope-box"><strong>1. สมุดรายวันซื้อ</strong><span>ซื้อสินค้าเป็นเงินเชื่อ<br>Dr. 5100 / Cr. 2100</span></div>
-        <div class="scope-box"><strong>2. สมุดรายวันขาย</strong><span>ขายสินค้าเป็นเงินเชื่อ<br>Dr. 1200 / Cr. 4100</span></div>
-        <div class="scope-box"><strong>3. สมุดรายวันรับเงิน</strong><span>รับเงินสดทุกประเภท<br>Dr. 1100 / Cr. บัญชีอื่น</span></div>
-        <div class="scope-box"><strong>4. สมุดรายวันจ่ายเงิน</strong><span>จ่ายเงินสดทุกประเภท<br>Dr. บัญชีอื่น / Cr. 1100</span></div>
-        <div class="scope-box"><strong>5. สมุดรายวันทั่วไป</strong><span>ลงทุนสินทรัพย์ ส่งคืน รับคืน ปรับปรุง</span></div>
+        <div class="pill-card"><strong>1. สมุดรายวันซื้อ</strong><span>ซื้อสินค้าเงินเชื่อ<br>Dr.5100 / Cr.2100</span></div>
+        <div class="pill-card"><strong>2. สมุดรายวันขาย</strong><span>ขายสินค้าเงินเชื่อ<br>Dr.1200 / Cr.4100</span></div>
+        <div class="pill-card"><strong>3. สมุดรายวันรับเงิน</strong><span>รับเงินสดทุกประเภท<br>Dr.1100 / Cr.บัญชีอื่น</span></div>
+        <div class="pill-card"><strong>4. สมุดรายวันจ่ายเงิน</strong><span>จ่ายเงินสดทุกประเภท<br>Dr.บัญชีอื่น / Cr.1100</span></div>
+        <div class="pill-card"><strong>5. สมุดรายวันทั่วไป</strong><span>ลงทุนสินทรัพย์ ส่งคืน รับคืน ปรับปรุง</span></div>
       </div>
       <div class="grid-2">
         <div class="card">
-          <h3>ผังบัญชี (Chart of Accounts) — แบ่งตาม 5 หมวดบัญชี</h3>
+          <h3>ผังบัญชี (Chart of Accounts) — 5 หมวด</h3>
           <table class="compact">
-            <thead><tr><th style="width:92px;">หมวดบัญชี</th><th>รหัสและชื่อบัญชีหลักที่ใช้ในกิจการ</th><th style="width:82px;">ด้านปกติ</th></tr></thead>
+            <thead><tr><th style="width:90px;">หมวด</th><th>รหัสและชื่อบัญชีสำคัญ</th><th style="width:80px;">ด้านปกติ</th></tr></thead>
             <tbody>
-              <tr><td><strong>1xxx สินทรัพย์</strong></td><td>1100 เงินสด, 1200 ลูกหนี้การค้า (คุม), 1300 สินค้าคงเหลือ, 1400 วัสดุสำนักงาน, 1500 อุปกรณ์ร้าน, 1510 ค่าเสื่อมราคาสะสม*</td><td class="center">เดบิต<br><small>(*เครดิต)</small></td></tr>
+              <tr><td><strong>1xxx สินทรัพย์</strong></td><td>1100 เงินสด, 1110 เงินฝากธนาคาร, 1200 ลูกหนี้การค้า (คุม), 1210 ลูกหนี้อื่น, 1400 วัสดุสิ้นเปลืองสำนักงาน, 1500 อุปกรณ์สำนักงาน, 1600 อาคาร</td><td class="center">เดบิต</td></tr>
               <tr><td><strong>2xxx หนี้สิน</strong></td><td>2100 เจ้าหนี้การค้า (คุม), 2200 ค่าใช้จ่ายค้างจ่าย</td><td class="center">เครดิต</td></tr>
-              <tr><td><strong>3xxx ส่วนของเจ้าของ</strong></td><td>3100 ทุน, 3200 ถอนใช้ส่วนตัว*</td><td class="center">เครดิต<br><small>(*เดบิต)</small></td></tr>
-              <tr><td><strong>4xxx รายได้</strong></td><td>4100 ขายสินค้า, 4110 รับคืนสินค้าและส่วนลด*, 4200 รายได้ดอกเบี้ย, 4300 รายได้อื่น</td><td class="center">เครดิต<br><small>(*เดบิต)</small></td></tr>
-              <tr><td><strong>5xxx ค่าใช้จ่าย</strong></td><td>5100 ซื้อสินค้า, 5110 ส่งคืนสินค้าและส่วนลด*, 5130 ค่าขนส่งเข้า, 5200 ค่าเช่า, 5300 ค่าไฟฟ้า, 5500 ค่าเงินเดือน, 5700 ค่าโฆษณา, 5900 ค่าเสื่อมราคา</td><td class="center">เดบิต<br><small>(*เครดิต)</small></td></tr>
+              <tr><td><strong>3xxx ทุน</strong></td><td>3100 ทุน, 3200 ถอนใช้ส่วนตัว*</td><td class="center">เครดิต<br><small>(*เดบิต)</small></td></tr>
+              <tr><td><strong>4xxx รายได้</strong></td><td>4100 ขายสินค้า, 4110 รับคืนสินค้า*, 4120 ส่วนลดจ่าย*, 4200 ดอกเบี้ยรับ</td><td class="center">เครดิต<br><small>(*เดบิต)</small></td></tr>
+              <tr><td><strong>5xxx ค่าใช้จ่าย</strong></td><td>5100 ซื้อสินค้า, 5120 ส่วนลดรับ*, 5300 ค่าสาธารณูปโภค, 5500 เงินเดือนพนักงานขาย, 5510 เงินเดือนพนักงานสำนักงาน, 5600 ค่าขนส่งออก</td><td class="center">เดบิต<br><small>(*เครดิต)</small></td></tr>
             </tbody>
           </table>
         </div>
-        <div class="card gold">
-          <h3>ข้อกำหนดและขอบเขตการทำงานของระบบ (ตามข้อ 3)</h3>
+        <div class="card">
+          <h3>ความสามารถอัตโนมัติของระบบ (ตามใบงานข้อ 3)</h3>
           <ul>
-            <li><strong>3.1 สมุดรายวัน 5 เล่ม:</strong> แยกเมนูบันทึกรายการแต่ละเล่ม รองรับการเพิ่มรายชื่อลูกหนี้และเจ้าหนี้รายใหม่ได้ทันที พร้อมตรวจสอบยอดเดบิตเท่ากับเครดิตก่อนบันทึก</li>
-            <li><strong>3.2 การผ่านรายการอัตโนมัติ:</strong> คำนวณยอดบัญชีแยกประเภททั่วไปและบัญชีย่อยลูกหนี้ (1200) / เจ้าหนี้ (2100) ใหม่โดยอัตโนมัติทุกครั้งที่เพิ่มหรือลบรายการ พร้อมตรวจสอบยอดกับบัญชีคุม</li>
-            <li><strong>3.3 งบทดลองและการแจ้งเตือน:</strong> ออกงบทดลองจากยอดคงเหลือของบัญชีแยกประเภท และแสดงการแจ้งเตือนทันทีเมื่อยอดรวมเดบิตไม่เท่ากับยอดรวมเครดิต</li>
-            <li><strong>การส่งออกและสำรองข้อมูล:</strong> ส่งออกไฟล์ Excel (.xlsx) รวม 6 ชีต, เอกสาร PDF พร้อมพิมพ์, CSV (UTF-8 BOM) และสำรอง/นำเข้า JSON</li>
+            <li><strong>3.1 บันทึกแยก 5 สมุดรายวัน:</strong> มีฟอร์มเฉพาะแต่ละเล่ม เพิ่มชื่อลูกหนี้/เจ้าหนี้รายใหม่ได้ทันที และตรวจยอดเดบิต = เครดิตในสมุดทั่วไป</li>
+            <li><strong>3.2 ผ่านรายการอัตโนมัติ 2 ระดับ:</strong> ทุกครั้งที่บันทึกหรือลบ ระบบคำนวณ <em>บัญชีแยกประเภททั่วไป</em> และ <em>บัญชีย่อยลูกหนี้ (1200) / เจ้าหนี้ (2100)</em> ใหม่ทันที พร้อมตรวจความตรงกันกับบัญชีคุม</li>
+            <li><strong>3.3 งบทดลอง &amp; แจ้งเตือน:</strong> สรุปจากยอดคงเหลือของแยกประเภท แจ้งเตือนทันทีเมื่อเดบิต ≠ เครดิต พร้อมโหมดจำลองเพื่อทดสอบการแจ้งเตือน</li>
+            <li><strong>การส่งออกข้อมูล:</strong> รองรับส่งออก <strong>Excel (.xlsx)</strong> ครบทุกชีต, <strong>PDF</strong> พร้อมพิมพ์ และ <strong>CSV (UTF-8)</strong> รวมถึงสำรอง/นำเข้า <strong>JSON</strong></li>
           </ul>
         </div>
       </div>
     </div>
-    <div class="slide-footer"><span>รายวิชา AC101 การบัญชีเบื้องต้น • ระบบบัญชีสมุดรายวันเฉพาะ ร้านเซนไม่ทรัล</span><span>หน้า 3</span></div>
+    <div class="slide-footer"><span>ร้านเซนไม่ทรัล • ระบบบัญชีสมุดรายวันเฉพาะ (AC101)</span><span>หน้า 3</span></div>
   </section>
 
-  <!-- SLIDE 4: ขั้นตอนการสร้างด้วย AI -->
+  <!-- SLIDE 4: ขั้นตอนการสร้างด้วย AI: พรอมต์ที่ใช้ ปัญหาที่พบ และวิธีแก้ -->
   <section class="slide">
     <div class="slide-header">
-      <h2>กระบวนการพัฒนาด้วย AI: คำสั่ง (Prompt) ปัญหาที่พบ และวิธีแก้ไข</h2>
-      <span class="sec-tag">ส่วนที่ 3 • สไลด์ 4 / 10</span>
+      <h2>ขั้นตอนการสร้างด้วย AI: พรอมต์ ปัญหาที่พบ และวิธีแก้</h2>
+      <span class="tag">สไลด์ 4 / 10</span>
     </div>
     <div class="slide-body">
       <div class="grid-2">
         <div class="card">
-          <h3>ลำดับคำสั่ง (Prompt) ที่ใช้ในการพัฒนาและปรับปรุง</h3>
+          <h3>ขั้นตอนการทำงานร่วมกับ AI 3 เครื่องมือ (Claude AI → Qwen → Antigravity)</h3>
           <ol>
-            <li><strong>ขั้นที่ 1 — สร้างต้นแบบระบบ (Claude AI):</strong> กำหนดกิจการสมมติ ร้านเซนไม่ทรัล ประเภทซื้อมาขายไป ไม่มี VAT และบันทึกสินค้าแบบสิ้นงวด เพื่อสร้างโครงสร้างเว็บสมุดรายวัน 5 เล่ม ผังบัญชี แยกประเภท บัญชีย่อย และงบทดลอง</li>
-            <li><strong>ขั้นที่ 2 — ปรับแก้ให้ครบตามข้อกำหนดใบงาน:</strong> สั่งต่อโค้ดส่วนที่ขาดหายให้ครบทุกฟังก์ชัน เพิ่มข้อมูลตัวอย่างอย่างน้อย 15 รายการพร้อมเหตุผล ใส่ข้อความ <em>"กดปุ่มโหลดตัวอย่างเพื่อดูรายการค้า"</em> และตรวจสอบความถูกต้องทางบัญชี</li>
-            <li><strong>ขั้นที่ 3 — เพิ่มการส่งออกและทดสอบข้ามอุปกรณ์:</strong> สั่งพัฒนาการส่งออกไฟล์ Excel (.xlsx) และ PDF ตรวจสอบความถูกต้องเทียบกับหน้าจอ และปรับการแสดงผลสำหรับ Desktop, iPad และ iPhone 12</li>
+            <li><strong>1. สร้างพรอมต์ใน Claude AI:</strong> ออกแบบและเขียนพรอมต์กำหนดโครงสร้างระบบบัญชีสมุดรายวันเฉพาะ 5 เล่ม ผังบัญชี และเงื่อนไขกิจการ "ร้านเซนไม่ทรัล" (ซื้อมาขายไป ไม่มี VAT, Periodic)</li>
+            <li><strong>2. นำพรอมต์มาสร้างโค้ด HTML ใน Qwen:</strong> นำพรอมต์ที่ได้จาก Claude AI ไปให้ Qwen สร้างโค้ดต้นแบบหน้าเว็บ HTML/CSS/JS ของระบบบัญชีโทนฟ้าพาสเทล</li>
+            <li><strong>3. นำโค้ดจาก Qwen มาสร้างต่อใน Antigravity:</strong> นำโค้ดต้นแบบมาต่อส่วนที่ขาดหาย แก้บั๊กการเพิ่มคู่ค้าและคำนวณบัญชีย่อยสด บันทึกรายการค้า 15 รายการ เพิ่มส่งออก Excel (.xlsx) / PDF ปรับรองรับ Desktop, iPad, iPhone 12 และเผยแพร่บน GitHub Pages</li>
           </ol>
         </div>
-        <div class="card gold">
-          <h3>ข้อผิดพลาดจากต้นแบบที่ตรวจพบและแนวทางแก้ไข</h3>
+        <div class="card">
+          <h3>ปัญหาจริงที่ตรวจพบและวิธีแก้ไข</h3>
           <table class="compact">
-            <thead><tr><th style="width:160px;">ข้อผิดพลาด / ข้อจำกัด</th><th>แนวทางแก้ไขที่ดำเนินการ</th></tr></thead>
+            <thead><tr><th style="width:155px;">ปัญหาที่พบ</th><th>วิธีแก้ไขที่ได้ดำเนินการ</th></tr></thead>
             <tbody>
-              <tr><td><strong>1. โค้ดต้นแบบไม่สมบูรณ์</strong></td><td>พัฒนาฟังก์ชันที่ขาดหายทั้งหมด ได้แก่ renderJournalList, deleteJournal, refreshLedger, refreshSubLedger, refreshTrialBalance และ loadSampleData</td></tr>
-              <tr><td><strong>2. เพิ่มคู่ค้ารายใหม่ไม่ได้</strong></td><td>เพิ่มตัวเลือก "+ เพิ่มรายใหม่..." ในแบบฟอร์มสมุดซื้อ ขาย รับเงิน จ่ายเงิน และทั่วไป เพื่อรองรับการบันทึกตั้งแต่ระบบยังไม่มีข้อมูล</td></tr>
-              <tr><td><strong>3. บัญชีย่อยไม่ตรงบัญชีคุมเมื่อลบรายการ</strong></td><td>เปลี่ยนสถาปัตยกรรมเป็นฟังก์ชัน computeLedgers() คำนวณสดเรียงตามวันที่จากรายการจริงทุกครั้ง ป้องกันยอดคลาดเคลื่อนถาวร</td></tr>
-              <tr><td><strong>4. ขาดการส่งออก Excel (.xlsx) และ PDF</strong></td><td>สร้างตัวส่งออก Excel OpenXML แท้ 6 ชีต และระบบตัวอย่าง/พิมพ์ PDF ที่ดึงชุดข้อมูลเดียวกับหน้าจอ 100%</td></tr>
-              <tr><td><strong>5. การแสดงผลบนหน้าจอมือถือ</strong></td><td>ปรับแถบเมนูเป็นแถบเลื่อนแนวนอนและจัดวางการ์ดสรุปแบบ 2×2 สำหรับหน้าจอ iPhone 12 (390×844)</td></tr>
+              <tr><td><strong>1. โค้ดต้นแบบขาดหาย</strong></td><td>ต่อฟังก์ชัน renderJournalList, deleteJournal, refreshLedger, refreshSubLedger, refreshTrialBalance และ loadSampleData ให้สมบูรณ์</td></tr>
+              <tr><td><strong>2. เพิ่มคู่ค้าใหม่ไม่ได้</strong></td><td>เดิม dropdown เจ้าหนี้/ลูกหนี้ว่างเมื่อเริ่มต้น -> เพิ่มตัวเลือก <em>"+ เพิ่มรายใหม่..."</em> ในสมุดซื้อ ขาย รับเงิน จ่ายเงิน และทั่วไป</td></tr>
+              <tr><td><strong>3. บัญชีย่อยเสี่ยงไม่ตรงบัญชีคุม</strong></td><td>เปลี่ยนจากเก็บยอดสะสมแยก มาคำนวณสด computeLedgers() จากรายการจริงเรียงตามวันที่ เพื่อให้เพิ่ม/ลบรายการแล้วตรงกับบัญชีคุมเสมอ</td></tr>
+              <tr><td><strong>4. ขาดส่งออก Excel &amp; PDF</strong></td><td>สร้างตัวส่งออก Excel .xlsx แท้ (OpenXML 6 ชีต) และหน้าต่างตัวอย่าง/พิมพ์ PDF ที่ใช้ชุดข้อมูลเดียวกับหน้าจอ 100%</td></tr>
+              <tr><td><strong>5. แสดงผลบนมือถือ</strong></td><td>ปรับเมนูเป็นแถบเลื่อนแนวนอนและการ์ด 2×2 บนหน้าจอ iPhone 12 (390×844) ไม่ให้ล้นหรือถูกตัด</td></tr>
             </tbody>
           </table>
         </div>
       </div>
     </div>
-    <div class="slide-footer"><span>รายวิชา AC101 การบัญชีเบื้องต้น • ระบบบัญชีสมุดรายวันเฉพาะ ร้านเซนไม่ทรัล</span><span>หน้า 4</span></div>
+    <div class="slide-footer"><span>ร้านเซนไม่ทรัล • ระบบบัญชีสมุดรายวันเฉพาะ (AC101)</span><span>หน้า 4</span></div>
   </section>
 
   <!-- SLIDE 5: แบบบันทึกการใช้ AI ตามข้อ 7 -->
   <section class="slide">
     <div class="slide-header">
-      <h2>แบบบันทึกการใช้ปัญญาประดิษฐ์ (ตามข้อ 7 ของใบงาน)</h2>
-      <span class="sec-tag">ส่วนที่ 4 • สไลด์ 5 / 10</span>
+      <h2>แบบบันทึกการใช้ AI (ตามใบงานข้อ 7)</h2>
+      <span class="tag">สไลด์ 5 / 10</span>
     </div>
     <div class="slide-body">
-      <table style="font-size:12.2px;">
+      <table style="font-size:12px;">
         <thead>
           <tr>
             <th style="width:170px;">ส่วนของงาน</th>
-            <th style="width:295px;">AI ทำอะไร</th>
+            <th style="width:300px;">AI ทำอะไร</th>
             <th style="width:270px;">นักศึกษาตรวจหรือแก้อะไรเอง</th>
             <th>ข้อผิดพลาดที่พบและวิธีแก้</th>
           </tr>
@@ -568,48 +545,48 @@
         <tbody>
           <tr>
             <td><strong>สร้างระบบ/เมนูสมุดรายวัน</strong></td>
-            <td>สร้างโครงสร้างเว็บแอปพลิเคชัน HTML/CSS/JS สำหรับสมุดรายวัน 5 เล่ม ผังบัญชี การจัดเก็บ localStorage และ Responsive Design</td>
-            <td>ตรวจสอบความครบถ้วนของเมนูทั้ง 5 เล่ม ทดลองบันทึกรายการจริง และทดสอบการบันทึกยอดผิดพลาด (เดบิต ≠ เครดิต)</td>
-            <td>โค้ดต้นแบบขาดฟังก์ชันส่วนท้ายและเพิ่มคู่ค้าใหม่ไม่ได้ จึงสั่งต่อโค้ด เพิ่มช่องกรอกคู่ค้าใหม่ และแก้ไขการล้างข้อความแจ้งเตือนเมื่อกดล้างฟอร์ม</td>
+            <td>Claude AI ช่วยเขียนพรอมต์, Qwen สร้างโค้ดต้นแบบ HTML/CSS/JS, และ Antigravity ต่อโค้ดสมุดรายวัน 5 เล่ม ผังบัญชี localStorage และ Responsive</td>
+            <td>ตรวจความครบถ้วนของเมนูทั้ง 5 เล่ม ทดลองบันทึกรายการจริงและทดสอบบันทึกยอดผิด (เดบิต ≠ เครดิต)</td>
+            <td>โค้ดเดิมขาดฟังก์ชันช่วงท้าย และเพิ่มลูกหนี้/เจ้าหนี้ใหม่ไม่ได้ -> สั่งต่อโค้ดและเพิ่มช่องกรอกคู่ค้ารายใหม่ + ล้างแจ้งเตือนเมื่อกดล้างฟอร์ม</td>
           </tr>
           <tr>
             <td><strong>บัญชีแยกประเภทและบัญชีย่อย</strong></td>
-            <td>พัฒนาฟังก์ชัน computeLedgers() เพื่อผ่านรายการอัตโนมัติไปยังบัญชีแยกประเภททั่วไปและบัญชีย่อยลูกหนี้/เจ้าหนี้</td>
-            <td>ตรวจสอบยอดคงเหลือรายตัวของลูกหนี้ 3 ราย (42,000.00) และเจ้าหนี้ 3 ราย (52,000.00) เทียบกับบัญชีคุม 1200 และ 2100</td>
-            <td>โครงสร้างเดิมเก็บยอดบัญชีย่อยแยกทำให้ไม่ลดยอดเมื่อลบรายการ จึงเปลี่ยนเป็นคำนวณสดตามลำดับวันที่และบังคับระบุคู่ค้าเมื่อเลือก 1200/2100</td>
+            <td>เขียนฟังก์ชัน computeLedgers() ผ่านรายการอัตโนมัติไปแยกประเภททั่วไปและบัญชีย่อยลูกหนี้/เจ้าหนี้ พร้อมส่งออก Excel/PDF</td>
+            <td>ตรวจยอดเคลื่อนไหวและยอดคงเหลือรายตัวของลูกหนี้ 2 ราย (สมน้ำหน้า, ขายดี99) และเจ้าหนี้ 1 ราย (โอ้ว้าว) เทียบกับบัญชีคุม 1200 และ 2100</td>
+            <td>โค้ดเดิมเก็บ subLedger แยกทำให้ไม่ลดยอดเมื่อลบรายการ -> เปลี่ยนเป็นคำนวณสดเรียงตามวันที่และบังคับระบุชื่อคู่ค้าเมื่อลง 1200/2100</td>
           </tr>
           <tr>
             <td><strong>งบทดลอง</strong></td>
-            <td>พัฒนาตารางงบทดลองจากยอดคงเหลือของแยกประเภท ระบบแจ้งเตือนเมื่อไม่สมดุล ปุ่มจำลองทดสอบ และการส่งออก Excel/PDF</td>
-            <td>คำนวณยอดรวมเดบิตและเครดิตด้วยตนเอง (360,500.00) ทดสอบกรณีไม่สมดุล และตรวจสอบไฟล์ PDF/Excel ที่ส่งออก</td>
-            <td>เดิมรองรับเฉพาะ CSV จึงเพิ่มตัวสร้าง Excel (.xlsx) แท้ 6 ชีต และระบบพิมพ์ PDF พร้อมตรวจสอบความถูกต้องของ XML และตัวเลขทุกหน้า</td>
+            <td>เขียนระบบสรุปงบทดลองจากยอดคงเหลือในแยกประเภท ระบบแจ้งเตือนเมื่อไม่สมดุล ปุ่มจำลองทดสอบ และส่งออก Excel/PDF</td>
+            <td>คำนวณยอดรวมเดบิตและเครดิตด้วยมือ (1,647,700.00) ทดสอบโหมดไม่สมดุล และเปิดตรวจไฟล์ PDF/Excel ที่ส่งออก</td>
+            <td>เดิมไม่มีปุ่มส่งออก Excel .xlsx แท้และ PDF -> เพิ่มตัวสร้าง .xlsx 6 ชีตและระบบพิมพ์ PDF พร้อมตรวจ XML และยอดให้ตรงกับหน้าจอ</td>
           </tr>
           <tr>
-            <td><strong>รายการค้า 15+ รายการ</strong></td>
-            <td>ช่วยเสนอและจัดโครงสร้างรายการค้าสมมติ 21 รายการ ครบทุกสมุดรายวัน พร้อมเหตุผลการเลือกสมุด</td>
-            <td>ตรวจสอบความถูกต้องตามหลักบัญชี (ไม่มี VAT, Periodic) ยืนยันว่าเป็นข้อมูลสมมติทั้งหมด และคำนวณเดบิต-เครดิตด้วยมืออย่างน้อย 5 รายการ</td>
-            <td>เพิ่มบัญชีปรับปรุงมูลค่า (1510, 4110, 5110, 5130, 5900) เพื่อให้รองรับการส่งคืน รับคืน ค่าขนส่งเข้า และค่าเสื่อมราคาอย่างครบถ้วน</td>
+            <td><strong>รายการค้า 15 รายการ</strong></td>
+            <td>จัดโครงสร้างรายการค้าทั้ง 15 รายการลงสมุดรายวัน 5 เล่ม พร้อมคำนวณส่วนลดรับ 2% และส่วนลดจ่าย 1% ตามเงื่อนไข</td>
+            <td>คิดรายการค้าสมมติทั้ง 15 รายการด้วยตนเอง ตรวจความถูกต้องตามหลักบัญชี (ไม่มี VAT, Periodic) และตรวจเดบิต-เครดิตด้วยมือ 5 รายการ</td>
+            <td>แยกขายวัสดุสำนักงานเป็นเงินเชื่อ (วันที่ 27) ไปสมุดทั่วไป (1210 ลูกหนี้อื่น) และเพิ่มบัญชี 1110, 1600, 4120, 5120, 5510 ให้ครบ</td>
           </tr>
           <tr>
             <td><strong>สไลด์นำเสนอ</strong></td>
-            <td>จัดทำโครงสร้างสไลด์ 10 หน้าตามข้อ 8 พร้อมจับภาพหน้าจอการใช้งานจริงบน Desktop, iPad และ iPhone 12</td>
-            <td>ตรวจสอบเนื้อหาและตัวเลขให้ตรงกับระบบจริง ใส่ข้อมูลคณะผู้จัดทำ ปรับรูปแบบเป็นฉบับทางการ และเตรียมคำอธิบายนำเสนอ</td>
-            <td>พบปัญหาความกว้างหน้าจอมือถือตอนจับภาพบน Windows จึงแก้ไขโดยทดสอบผ่าน viewport จริง 390×844 และตรวจความสมบูรณ์ของไฟล์ PDF/PPTX</td>
+            <td>จัดทำโครงสร้างสไลด์ 10 หน้าตามใบงานข้อ 8 พร้อมจับภาพหน้าจอจริงบน Desktop, iPad และ iPhone 12</td>
+            <td>ตรวจสอบเนื้อหาให้ตรงกับผลงานจริง กรอกข้อมูลผู้จัดทำ และเตรียมอธิบายหลักการบันทึกบัญชีในแต่ละหน้า</td>
+            <td>ตรวจพบปัญหาขนาดหน้าต่างมือถือถูกตัดตอนจับภาพบน Windows -> แก้ด้วยการทดสอบผ่าน viewport จริง 390×844 และตรวจภาพใหม่จนสมบูรณ์</td>
           </tr>
         </tbody>
       </table>
-      <div class="callout gold" style="margin-top:12px;">
-        <strong>คำรับรองด้านจริยธรรม:</strong> ข้อมูลกิจการ คู่ค้า และรายการค้าทั้งหมดเป็นข้อมูลสมมติเพื่อการศึกษาในรายวิชา AC101 และคณะผู้จัดทำได้ตรวจสอบความถูกต้องทางบัญชีด้วยตนเองครบถ้วนแล้ว
+      <div class="callout yellow" style="margin-top:12px;">
+        <strong>หมายเหตุความโปร่งใส:</strong> ข้อมูลรายการค้าและคู่ค้าทั้งหมดเป็นข้อมูลสมมติเพื่อการศึกษาในวิชา AC101 และนักศึกษาตรวจสอบความถูกต้องทางบัญชีก่อนส่งทุกขั้นตอน
       </div>
     </div>
-    <div class="slide-footer"><span>รายวิชา AC101 การบัญชีเบื้องต้น • ระบบบัญชีสมุดรายวันเฉพาะ ร้านเซนไม่ทรัล</span><span>หน้า 5</span></div>
+    <div class="slide-footer"><span>ร้านเซนไม่ทรัล • ระบบบัญชีสมุดรายวันเฉพาะ (AC101)</span><span>หน้า 5</span></div>
   </section>
 
   <!-- SLIDE 6: หน้าจอระบบ (Desktop, iPad, iPhone 12) -->
   <section class="slide">
     <div class="slide-header">
-      <h2>หน้าจอระบบและการใช้งานข้ามอุปกรณ์ (Desktop, iPad และ iPhone 12)</h2>
-      <span class="sec-tag">ส่วนที่ 5 • สไลด์ 6 / 10</span>
+      <h2>หน้าจอระบบ: การใช้งานจริงบน คอมพิวเตอร์, iPad และ iPhone 12</h2>
+      <span class="tag">สไลด์ 6 / 10</span>
     </div>
     <div class="slide-body">
       <div class="devices-stage">
@@ -618,15 +595,15 @@
             <div class="desktop-dots"><span></span><span></span><span></span></div>
             <img src="assets/desktop_trial.png" alt="Desktop View">
           </div>
-          <div class="device-label">คอมพิวเตอร์ (Desktop • 1440×900)</div>
-          <div class="device-sub">แสดงงบทดลอง การ์ดสรุป 4 รายการ และปุ่มส่งออก Excel (.xlsx) / PDF / CSV ครบในหน้าเดียว</div>
+          <div class="device-label">คอมพิวเตอร์ (Desktop 1440×900)</div>
+          <div class="device-sub">แสดงงบทดลอง 4 การ์ดสรุป ปุ่มส่งออก Excel (.xlsx) / PDF / CSV ครบในหน้าเดียว</div>
         </div>
         <div class="device-wrap">
           <div class="ipad-frame">
             <img src="assets/ipad_ledger.png" alt="iPad View">
           </div>
-          <div class="device-label">แท็บเล็ต (iPad • 768×1024)</div>
-          <div class="device-sub">แสดงบัญชีแยกประเภททั่วไปพร้อมยอดคงเหลือเรียงตามวันที่และปุ่มส่งออกชัดเจน</div>
+          <div class="device-label">แท็บเล็ต (iPad 768×1024)</div>
+          <div class="device-sub">บัญชีแยกประเภททั่วไป แสดงยอดคงเหลือเรียงตามวันที่และปุ่มส่งออกชัดเจน</div>
         </div>
         <div class="device-wrap">
           <div class="iphone-frame">
@@ -634,217 +611,204 @@
             <img src="assets/iphone12_purchases.png" alt="iPhone 12 View">
           </div>
           <div class="device-label">มือถือ (iPhone 12 • 390×844)</div>
-          <div class="device-sub">เมนูเลื่อนแนวนอน บันทึกสมุดซื้อ-ขายได้สะดวกไม่ล้นขอบจอ</div>
+          <div class="device-sub">เมนูเลื่อนแนวนอน กรอกสมุดซื้อ-ขายได้สะดวกไม่ล้นจอ</div>
         </div>
       </div>
     </div>
-    <div class="slide-footer"><span>รายวิชา AC101 การบัญชีเบื้องต้น • ระบบบัญชีสมุดรายวันเฉพาะ ร้านเซนไม่ทรัล</span><span>หน้า 6</span></div>
+    <div class="slide-footer"><span>ร้านเซนไม่ทรัล • ระบบบัญชีสมุดรายวันเฉพาะ (AC101)</span><span>หน้า 6</span></div>
   </section>
 
-  <!-- SLIDE 7: ตารางรายการค้า 21 รายการ พร้อมเหตุผล -->
+  <!-- SLIDE 7: ตารางรายการค้า 15 รายการ พร้อมเหตุผล -->
   <section class="slide">
     <div class="slide-header">
-      <h2>ตารางรายการค้าสมมติ (21 รายการ ครบ 5 สมุด) พร้อมเหตุผลการเลือกสมุด</h2>
-      <span class="sec-tag">ส่วนที่ 6 • สไลด์ 7 / 10</span>
+      <h2>ตารางรายการค้า (15 รายการ ครบ 5 สมุด) พร้อมเหตุผล</h2>
+      <span class="tag">สไลด์ 7 / 10</span>
     </div>
     <div class="slide-body">
       <div class="grid-2" style="gap:14px;">
         <div>
           <table class="compact">
-            <thead><tr><th style="width:28px;">ที่</th><th style="width:62px;">เลขที่</th><th style="width:68px;">สมุด</th><th>รายการค้า คู่บัญชี (Dr / Cr) และเหตุผลการเลือกสมุด</th><th style="width:68px; text-align:right;">จำนวนเงิน</th></tr></thead>
+            <thead><tr><th style="width:32px;">วันที่</th><th style="width:58px;">เลขที่</th><th style="width:62px;">สมุด</th><th>รายการค้า &amp; คู่บัญชี (Dr / Cr)</th><th style="width:74px;">จำนวน</th></tr></thead>
             <tbody>
-              <tr><td class="center">1</td><td class="center">RC-001</td><td>รับเงิน</td><td>ลงทุนเงินสด (Dr.1100 / Cr.3100) — รับเงินสดเข้ากิจการ</td><td class="num">150,000</td></tr>
-              <tr><td class="center">2</td><td class="center">GJ-001</td><td>ทั่วไป</td><td>ลงทุนสินค้า 30,000 + อุปกรณ์ 40,000 (Cr.3100) — ไม่ใช่เงินสด</td><td class="num">70,000</td></tr>
-              <tr><td class="center">3</td><td class="center">CP-001</td><td>จ่ายเงิน</td><td>จ่ายค่าเช่าร้านประจำเดือน (Dr.5200 / Cr.1100) — จ่ายเงินสด</td><td class="num">12,000</td></tr>
-              <tr><td class="center">4</td><td class="center">PV-001</td><td>ซื้อ</td><td>ซื้อเชื่อ บจก.สยามค้าส่ง (Dr.5100 / Cr.2100) — ซื้อสินค้าเงินเชื่อ</td><td class="num">35,000</td></tr>
-              <tr><td class="center">5</td><td class="center">PV-002</td><td>ซื้อ</td><td>ซื้อเชื่อ หจก.เจริญพาณิชย์ (Dr.5100 / Cr.2100) — ซื้อสินค้าเงินเชื่อ</td><td class="num">24,000</td></tr>
-              <tr><td class="center">6</td><td class="center">GJ-002</td><td>ทั่วไป</td><td>ส่งคืนสินค้า บจก.สยามค้าส่ง (Dr.2100 / Cr.5110) — ไม่มีรับจ่ายเงิน</td><td class="num">3,000</td></tr>
-              <tr><td class="center">7</td><td class="center">CP-002</td><td>จ่ายเงิน</td><td>ซื้อสินค้าเพิ่มเติมเป็นเงินสด (Dr.5100 / Cr.1100) — จ่ายเงินสด</td><td class="num">8,500</td></tr>
-              <tr><td class="center">8</td><td class="center">CP-003</td><td>จ่ายเงิน</td><td>จ่ายค่าขนส่งสินค้าเข้า (Dr.5130 / Cr.1100) — จ่ายเงินสด</td><td class="num">1,200</td></tr>
-              <tr><td class="center">9</td><td class="center">SJ-001</td><td>ขาย</td><td>ขายเชื่อ ร้านมินิมาร์ทสุขใจ (Dr.1200 / Cr.4100) — ขายสินค้าเงินเชื่อ</td><td class="num">28,000</td></tr>
-              <tr><td class="center">10</td><td class="center">SJ-002</td><td>ขาย</td><td>ขายเชื่อ ร้านโชห่วยบ้านนา (Dr.1200 / Cr.4100) — ขายสินค้าเงินเชื่อ</td><td class="num">19,500</td></tr>
-              <tr><td class="center">11</td><td class="center">RC-002</td><td>รับเงิน</td><td>ขายสินค้าหน้าร้านเป็นเงินสด (Dr.1100 / Cr.4100) — รับเงินสดทันที</td><td class="num">22,400</td></tr>
+              <tr><td class="center">1</td><td class="center">GJ-001</td><td>ทั่วไป</td><td>ลงทุนเงินสด 300,000 + อุปกรณ์ 300,000 + อาคาร 1,000,000 (Cr.3100 ทุน) — ลงทุนสินทรัพย์รวม</td><td class="num">1,600,000</td></tr>
+              <tr><td class="center">2</td><td class="center">PV-001</td><td>ซื้อ</td><td>ซื้อเชื่อ บจก.โอ้ว้าว (มหาชน) 2/10,n/30 (Dr.5100 / Cr.2100) — ซื้อสินค้าเชื่อ</td><td class="num">10,000</td></tr>
+              <tr><td class="center">5</td><td class="center">CP-001</td><td>จ่ายเงิน</td><td>ซื้อวัสดุสิ้นเปลืองสำนักงานจาก บจก.โอ้เย้ เงินสด (Dr.1400 / Cr.1100) — จ่ายสด</td><td class="num">5,000</td></tr>
+              <tr><td class="center">7</td><td class="center">SJ-001</td><td>ขาย</td><td>ขายเชื่อ บจก.สมน้ำหน้า 1/15,n/30 (Dr.1200 / Cr.4100) — ขายสินค้าเชื่อ</td><td class="num">12,500</td></tr>
+              <tr><td class="center">8</td><td class="center">CP-002</td><td>จ่ายเงิน</td><td>จ่ายค่าขนส่งออก F.O.B. Shipping Point ให้ บจก.มาแล้วเด้อฯ (Dr.5600 / Cr.1100)</td><td class="num">1,000</td></tr>
+              <tr><td class="center">9</td><td class="center">SJ-002</td><td>ขาย</td><td>ส่งบิลเรียกเก็บ บจก.ขายดี99 (Dr.1200 / Cr.4100) — ขายสินค้าเชื่อ</td><td class="num">15,000</td></tr>
+              <tr><td class="center">11</td><td class="center">CP-003</td><td>จ่ายเงิน</td><td>ชำระหนี้วันที่ 2 บจก.โอ้ว้าว (Dr.2100 10,000 / Cr.5120 200, Cr.1100 9,800) — ลด 2%</td><td class="num">10,000</td></tr>
+              <tr><td class="center">15</td><td class="center">RC-001</td><td>รับเงิน</td><td>รับชำระหนี้จาก บจก.ขายดี99 (Dr.1100 / Cr.1200) — รับเงินสด</td><td class="num">15,000</td></tr>
             </tbody>
           </table>
         </div>
         <div>
           <table class="compact">
-            <thead><tr><th style="width:28px;">ที่</th><th style="width:62px;">เลขที่</th><th style="width:68px;">สมุด</th><th>รายการค้า คู่บัญชี (Dr / Cr) และเหตุผลการเลือกสมุด</th><th style="width:68px; text-align:right;">จำนวนเงิน</th></tr></thead>
+            <thead><tr><th style="width:32px;">วันที่</th><th style="width:58px;">เลขที่</th><th style="width:62px;">สมุด</th><th>รายการค้า &amp; คู่บัญชี (Dr / Cr)</th><th style="width:74px;">จำนวน</th></tr></thead>
             <tbody>
-              <tr><td class="center">12</td><td class="center">GJ-003</td><td>ทั่วไป</td><td>รับคืนสินค้า ร้านโชห่วยบ้านนา (Dr.4110 / Cr.1200) — ไม่มีรับจ่ายเงิน</td><td class="num">1,500</td></tr>
-              <tr><td class="center">13</td><td class="center">CP-004</td><td>จ่ายเงิน</td><td>จ่ายชำระหนี้ บจก.สยามค้าส่ง (Dr.2100 / Cr.1100) — จ่ายเงินสด</td><td class="num">20,000</td></tr>
-              <tr><td class="center">14</td><td class="center">RC-003</td><td>รับเงิน</td><td>รับชำระหนี้ ร้านมินิมาร์ทสุขใจ (Dr.1100 / Cr.1200) — รับเงินสด</td><td class="num">18,000</td></tr>
-              <tr><td class="center">15</td><td class="center">PV-003</td><td>ซื้อ</td><td>ซื้อเชื่อ บจก.ไทยรุ่งเรืองฟู้ด (Dr.5100 / Cr.2100) — ซื้อสินค้าเงินเชื่อ</td><td class="num">16,000</td></tr>
-              <tr><td class="center">16</td><td class="center">SJ-003</td><td>ขาย</td><td>ขายเชื่อ ร้านคุ้มค่ามาร์ท (Dr.1200 / Cr.4100) — ขายสินค้าเงินเชื่อ</td><td class="num">14,000</td></tr>
-              <tr><td class="center">17</td><td class="center">CP-005</td><td>จ่ายเงิน</td><td>จ่ายค่าไฟฟ้าร้านประจำเดือน (Dr.5300 / Cr.1100) — จ่ายเงินสด</td><td class="num">2,800</td></tr>
-              <tr><td class="center">18</td><td class="center">CP-006</td><td>จ่ายเงิน</td><td>จ่ายค่าโฆษณาโปรโมทร้าน (Dr.5700 / Cr.1100) — จ่ายเงินสด</td><td class="num">2,500</td></tr>
-              <tr><td class="center">19</td><td class="center">RC-004</td><td>รับเงิน</td><td>รับรายได้อื่นจากการขายกล่องลัง (Dr.1100 / Cr.4300) — รับเงินสด</td><td class="num">1,100</td></tr>
-              <tr><td class="center">20</td><td class="center">CP-007</td><td>จ่ายเงิน</td><td>จ่ายเงินเดือนพนักงานประจำเดือน (Dr.5500 / Cr.1100) — จ่ายเงินสด</td><td class="num">15,000</td></tr>
-              <tr><td class="center">21</td><td class="center">GJ-004</td><td>ทั่วไป</td><td>ปรับปรุงค่าเสื่อมราคาอุปกรณ์ (Dr.5900 / Cr.1510) — ปรับปรุงสิ้นงวด</td><td class="num">500</td></tr>
-              <tr class="tot"><td colspan="4" style="text-align:right;">รวมทั้งสิ้น 21 รายการ (ซื้อ 3 • ขาย 3 • รับเงิน 4 • จ่ายเงิน 7 • ทั่วไป 4)</td><td class="num">465,000</td></tr>
+              <tr><td class="center">16</td><td class="center">CP-004</td><td>จ่ายเงิน</td><td>ชำระค่าสาธารณูปโภคเป็นเงินสด (Dr.5300 / Cr.1100) — จ่ายเงินสด</td><td class="num">2,000</td></tr>
+              <tr><td class="center">18</td><td class="center">GJ-002</td><td>ทั่วไป</td><td>รับคืนสินค้าจาก บจก.สมน้ำหน้า (Dr.4110 / Cr.1200) — ไม่มีรับจ่ายเงิน</td><td class="num">1,000</td></tr>
+              <tr><td class="center">20</td><td class="center">RC-002</td><td>รับเงิน</td><td>รับชำระหนี้ บจก.สมน้ำหน้า (Dr.1100 11,385, Dr.4120 115 / Cr.1200 11,500) — ลด 1%</td><td class="num">11,500</td></tr>
+              <tr><td class="center">22</td><td class="center">RC-003</td><td>รับเงิน</td><td>ขายสินค้าให้ บจก.อิหยังนิ รับเช็คนำฝากธนาคารทันที (Dr.1110 / Cr.4100) — รับเงิน</td><td class="num">20,000</td></tr>
+              <tr><td class="center">25</td><td class="center">CP-005</td><td>จ่ายเงิน</td><td>ชำระเงินเดือนพนักงานขายหน้าร้านเป็นเงินสด (Dr.5500 / Cr.1100) — จ่ายสด</td><td class="num">50,000</td></tr>
+              <tr><td class="center">27</td><td class="center">GJ-003</td><td>ทั่วไป</td><td>ขายวัสดุสำนักงานให้ บจก.นิดหน่อยจัง(ไร)นะ เงินเชื่อ (Dr.1210 / Cr.1400) — ไม่ใช่ขายสินค้า</td><td class="num">5,000</td></tr>
+              <tr><td class="center">30</td><td class="center">CP-006</td><td>จ่ายเงิน</td><td>ชำระเงินเดือนพนักงานสำนักงานเป็นเงินสด (Dr.5510 / Cr.1100) — จ่ายสด</td><td class="num">10,000</td></tr>
+              <tr class="tot"><td colspan="4" style="text-align:right;">รวมทั้งสิ้น 15 รายการ (ซื้อ 1 • ขาย 2 • รับ 3 • จ่าย 6 • ทั่วไป 3)</td><td class="num">1,768,000</td></tr>
             </tbody>
           </table>
         </div>
       </div>
     </div>
-    <div class="slide-footer"><span>รายวิชา AC101 การบัญชีเบื้องต้น • ระบบบัญชีสมุดรายวันเฉพาะ ร้านเซนไม่ทรัล</span><span>หน้า 7</span></div>
+    <div class="slide-footer"><span>ร้านเซนไม่ทรัล • ระบบบัญชีสมุดรายวันเฉพาะ (AC101)</span><span>หน้า 7</span></div>
   </section>
 
   <!-- SLIDE 8: การผ่านรายการอัตโนมัติ -->
   <section class="slide">
     <div class="slide-header">
-      <h2>กระบวนการผ่านรายการอัตโนมัติ: สมุดรายวัน → แยกประเภททั่วไป &amp; บัญชีย่อย</h2>
-      <span class="sec-tag">ส่วนที่ 7 • สไลด์ 8 / 10</span>
+      <h2>การผ่านรายการอัตโนมัติ: จากสมุดรายวัน → แยกประเภททั่วไป &amp; บัญชีย่อย</h2>
+      <span class="tag">สไลด์ 8 / 10</span>
     </div>
     <div class="slide-body">
-      <p style="font-size:13.5px; color:var(--muted); margin-bottom:12px;">
-        กรณีตัวอย่างการติดตามรายการของเจ้าหนี้การค้า <strong>บจก.สยามค้าส่ง</strong> ตั้งแต่การซื้อเงินเชื่อ (PV-001) การส่งคืนสินค้า (GJ-002) จนถึงการจ่ายชำระหนี้บางส่วน (CP-004)
+      <p style="font-size:13px; color:var(--muted); margin-bottom:12px;">
+        ตัวอย่างการติดตามวงจรบัญชีของลูกหนี้ <strong>บริษัท สมน้ำหน้า จำกัด</strong> ตั้งแต่ขายเชื่อ (SJ-001) รับคืน (GJ-002) จนถึงรับชำระหนี้พร้อมส่วนลดจ่าย 1% (RC-002)
       </p>
       <div class="flow-row">
         <div class="flow-box">
-          <h4>1. บันทึกรายการในสมุดรายวัน (3 เล่ม)</h4>
+          <h4>1. บันทึกในสมุดรายวัน (3 เล่ม)</h4>
           <table class="compact">
-            <thead><tr><th>เลขที่</th><th>สมุด</th><th>คู่บัญชี</th><th style="text-align:right;">บาท</th></tr></thead>
+            <thead><tr><th>เลขที่</th><th>สมุด</th><th>รายการ</th><th class="num">บาท</th></tr></thead>
             <tbody>
-              <tr><td class="center">PV-001</td><td>ซื้อ</td><td>Dr.5100 ซื้อ / Cr.2100</td><td class="num">35,000</td></tr>
-              <tr><td class="center">GJ-002</td><td>ทั่วไป</td><td>Dr.2100 / Cr.5110 ส่งคืน</td><td class="num">3,000</td></tr>
-              <tr><td class="center">CP-004</td><td>จ่ายเงิน</td><td>Dr.2100 / Cr.1100 เงินสด</td><td class="num">20,000</td></tr>
+              <tr><td>SJ-001</td><td>ขาย</td><td>Dr.1200 / Cr.4100 ขาย</td><td class="num">12,500</td></tr>
+              <tr><td>GJ-002</td><td>ทั่วไป</td><td>Dr.4110 รับคืน / Cr.1200</td><td class="num">1,000</td></tr>
+              <tr><td>RC-002</td><td>รับเงิน</td><td>Dr.1100 11,385 + 4120 115</td><td class="num">11,500</td></tr>
             </tbody>
           </table>
         </div>
         <div class="flow-arrow">→</div>
-        <div class="flow-box gold">
-          <h4>2. บัญชีแยกประเภททั่วไป (บัญชีคุม 2100)</h4>
+        <div class="flow-box highlight">
+          <h4>2. แยกประเภททั่วไป (บัญชีคุม 1200)</h4>
           <table class="compact">
-            <thead><tr><th>เลขที่เอกสาร</th><th style="text-align:right;">เดบิต</th><th style="text-align:right;">เครดิต</th><th style="text-align:right;">คงเหลือ (Cr)</th></tr></thead>
+            <thead><tr><th>เลขที่</th><th>เดบิต</th><th>เครดิต</th><th>คงเหลือ (Dr)</th></tr></thead>
             <tbody>
-              <tr><td>PV-001 (บจก.สยามฯ)</td><td class="num">-</td><td class="num">35,000</td><td class="num">35,000</td></tr>
-              <tr><td>PV-002 (หจก.เจริญฯ)</td><td class="num">-</td><td class="num">24,000</td><td class="num">59,000</td></tr>
-              <tr><td>GJ-002 (บจก.สยามฯ)</td><td class="num">3,000</td><td class="num">-</td><td class="num">56,000</td></tr>
-              <tr><td>CP-004 (บจก.สยามฯ)</td><td class="num">20,000</td><td class="num">-</td><td class="num">36,000</td></tr>
-              <tr><td>PV-003 (บจก.ไทยรุ่งฯ)</td><td class="num">-</td><td class="num">16,000</td><td class="num">52,000</td></tr>
-              <tr class="tot"><td>รวมบัญชีคุม 2100</td><td class="num">23,000</td><td class="num">75,000</td><td class="num">52,000</td></tr>
+              <tr><td>SJ-001 (สมน้ำหน้า)</td><td class="num">12,500</td><td class="num">-</td><td class="num">12,500</td></tr>
+              <tr><td>SJ-002 (ขายดี99)</td><td class="num">15,000</td><td class="num">-</td><td class="num">27,500</td></tr>
+              <tr><td>RC-001 (ขายดี99)</td><td class="num">-</td><td class="num">15,000</td><td class="num">12,500</td></tr>
+              <tr><td>GJ-002 (สมน้ำหน้า)</td><td class="num">-</td><td class="num">1,000</td><td class="num">11,500</td></tr>
+              <tr><td>RC-002 (สมน้ำหน้า)</td><td class="num">-</td><td class="num">11,500</td><td class="num">0</td></tr>
+              <tr class="tot"><td>รวม 1200</td><td class="num">27,500</td><td class="num">27,500</td><td class="num">0</td></tr>
             </tbody>
           </table>
         </div>
         <div class="flow-arrow">→</div>
-        <div class="flow-box pass">
-          <h4>3. บัญชีย่อยเจ้าหนี้การค้า (รายตัว)</h4>
+        <div class="flow-box success">
+          <h4>3. บัญชีย่อยลูกหนี้ (รายตัว)</h4>
           <table class="compact">
-            <thead><tr><th>ชื่อเจ้าหนี้</th><th style="text-align:right;">Dr</th><th style="text-align:right;">Cr</th><th style="text-align:right;">คงเหลือ</th></tr></thead>
+            <thead><tr><th>ชื่อลูกหนี้</th><th class="num">Dr</th><th class="num">Cr</th><th class="num">คงเหลือ</th></tr></thead>
             <tbody>
-              <tr><td><strong>บจก.สยามค้าส่ง</strong></td><td class="num">23,000</td><td class="num">35,000</td><td class="num"><strong>12,000</strong></td></tr>
-              <tr><td>หจก.เจริญพาณิชย์</td><td class="num">0</td><td class="num">24,000</td><td class="num">24,000</td></tr>
-              <tr><td>บจก.ไทยรุ่งเรืองฟู้ด</td><td class="num">0</td><td class="num">16,000</td><td class="num">16,000</td></tr>
-              <tr class="tot"><td>รวมบัญชีย่อยทั้งหมด</td><td class="num">23,000</td><td class="num">75,000</td><td class="num">52,000</td></tr>
+              <tr><td><strong>บริษัท สมน้ำหน้า จำกัด</strong></td><td class="num">12,500</td><td class="num">12,500</td><td class="num"><strong>0.00</strong></td></tr>
+              <tr><td>บริษัท ขายดี99 จำกัด</td><td class="num">15,000</td><td class="num">15,000</td><td class="num">0.00</td></tr>
+              <tr class="tot"><td>รวมบัญชีย่อย</td><td class="num">27,500</td><td class="num">27,500</td><td class="num">0.00</td></tr>
             </tbody>
           </table>
         </div>
       </div>
-      <div class="callout pass">
+      <div class="callout green">
         <strong>ผลการกระทบยอดอัตโนมัติ (Reconciliation):</strong>
-        ยอดรวมบัญชีย่อยเจ้าหนี้การค้า (12,000 + 24,000 + 16,000 = 52,000.00 บาท) <strong>ตรงกับ</strong> บัญชีคุม 2100 เจ้าหนี้การค้า (52,000.00 บาท) และฝั่งลูกหนี้การค้า (10,000 + 18,000 + 14,000 = 42,000.00 บาท) <strong>ตรงกับ</strong> บัญชีคุม 1200 ลูกหนี้การค้า (ผลต่าง 0.00 บาท)
+        ยอดรวมบัญชีย่อยลูกหนี้ (Dr 27,500 − Cr 27,500 = 0.00 บาท) <strong>ตรงกับ</strong> บัญชีคุม 1200 และฝั่งเจ้าหนี้การค้า บริษัท โอ้ว้าว (มหาชน) จำกัด (Cr 10,000 − Dr 10,000 = 0.00 บาท) <strong>ตรงกับ</strong> บัญชีคุม 2100 (ผลต่าง 0.00 บาท)
       </div>
     </div>
-    <div class="slide-footer"><span>รายวิชา AC101 การบัญชีเบื้องต้น • ระบบบัญชีสมุดรายวันเฉพาะ ร้านเซนไม่ทรัล</span><span>หน้า 8</span></div>
+    <div class="slide-footer"><span>ร้านเซนไม่ทรัล • ระบบบัญชีสมุดรายวันเฉพาะ (AC101)</span><span>หน้า 8</span></div>
   </section>
 
-  <!-- SLIDE 9: งบทดลอง การทดสอบระบบ และการส่งออก -->
+  <!-- SLIDE 9: งบทดลอง การทดสอบระบบ และการส่งออก PDF/Excel -->
   <section class="slide">
     <div class="slide-header">
-      <h2>งบทดลอง การตรวจสอบด้วยตนเอง และผลทดสอบการส่งออกไฟล์</h2>
-      <span class="sec-tag">ส่วนที่ 8 • สไลด์ 9 / 10</span>
+      <h2>งบทดลอง การตรวจสอบด้วยมือ และผลทดสอบส่งออก PDF / Excel</h2>
+      <span class="tag">สไลด์ 9 / 10</span>
     </div>
     <div class="slide-body">
       <div class="kpi-row">
-        <div class="kpi"><small>จำนวนบัญชีที่มีรายการ</small><strong>18 บัญชี</strong></div>
-        <div class="kpi gold"><small>ยอดรวมด้านเดบิต (บาท)</small><strong>360,500.00</strong></div>
-        <div class="kpi gold"><small>ยอดรวมด้านเครดิต (บาท)</small><strong>360,500.00</strong></div>
-        <div class="kpi pass"><small>สถานะงบทดลองและบัญชีย่อย</small><strong>สมดุล 100%</strong></div>
+        <div class="kpi"><small>บัญชีที่มียอดคงเหลือ</small><strong>15 บัญชี</strong></div>
+        <div class="kpi green"><small>รวมยอดเดบิต</small><strong>1,647,700.00</strong></div>
+        <div class="kpi yellow"><small>รวมยอดเครดิต</small><strong>1,647,700.00</strong></div>
+        <div class="kpi green"><small>สถานะ &amp; บัญชีย่อย</small><strong>สมดุล 100%</strong></div>
       </div>
       <div class="grid-2-wide">
         <div class="card">
-          <h3>ผลการตรวจสอบยอดคงเหลือด้วยมือ (5 บัญชีหลัก)</h3>
+          <h3>ผลตรวจสอบยอดด้วยมือ (5 บัญชีหลัก เทียบกับระบบ)</h3>
           <table class="compact">
-            <thead><tr><th>รหัสและชื่อบัญชี</th><th>สูตรคำนวณด้วยมือ</th><th style="text-align:right;">มือ</th><th style="text-align:right;">ระบบ</th><th class="center">ผลตรวจ</th></tr></thead>
+            <thead><tr><th>บัญชี</th><th>การคำนวณด้วยมือ</th><th class="num">มือ</th><th class="num">ระบบ</th><th class="center">ผล</th></tr></thead>
             <tbody>
-              <tr><td>1100 เงินสด</td><td>Dr 191,500 − Cr 62,000</td><td class="num">129,500.00</td><td class="num">129,500.00</td><td class="center"><span class="status-pill s-pass">ตรงกัน</span></td></tr>
-              <tr><td>1200 ลูกหนี้การค้า</td><td>Dr 61,500 − Cr 19,500</td><td class="num">42,000.00</td><td class="num">42,000.00</td><td class="center"><span class="status-pill s-pass">ตรงกัน</span></td></tr>
-              <tr><td>2100 เจ้าหนี้การค้า</td><td>Cr 75,000 − Dr 23,000</td><td class="num">52,000.00</td><td class="num">52,000.00</td><td class="center"><span class="status-pill s-pass">ตรงกัน</span></td></tr>
-              <tr><td>4100 ขายสินค้า</td><td>28,000 + 19,500 + 22,400 + 14,000</td><td class="num">83,900.00</td><td class="num">83,900.00</td><td class="center"><span class="status-pill s-pass">ตรงกัน</span></td></tr>
-              <tr><td>5100 ซื้อสินค้า</td><td>35,000 + 24,000 + 8,500 + 16,000</td><td class="num">83,500.00</td><td class="num">83,500.00</td><td class="center"><span class="status-pill s-pass">ตรงกัน</span></td></tr>
+              <tr><td>1100 เงินสด</td><td>Dr 326,385 − Cr 77,800</td><td class="num">248,585.00</td><td class="num">248,585.00</td><td class="center"><span class="badge b-pass">ตรงกัน</span></td></tr>
+              <tr><td>1110 เงินฝากธนาคาร</td><td>Dr 20,000 (RC-003)</td><td class="num">20,000.00</td><td class="num">20,000.00</td><td class="center"><span class="badge b-pass">ตรงกัน</span></td></tr>
+              <tr><td>3100 ทุน</td><td>300,000+300,000+1,000,000</td><td class="num">1,600,000.00</td><td class="num">1,600,000.00</td><td class="center"><span class="badge b-pass">ตรงกัน</span></td></tr>
+              <tr><td>4100 ขายสินค้า</td><td>12,500+15,000+20,000</td><td class="num">47,500.00</td><td class="num">47,500.00</td><td class="center"><span class="badge b-pass">ตรงกัน</span></td></tr>
+              <tr><td>5500 เงินเดือนขาย</td><td>Dr 50,000 (CP-005)</td><td class="num">50,000.00</td><td class="num">50,000.00</td><td class="center"><span class="badge b-pass">ตรงกัน</span></td></tr>
             </tbody>
           </table>
-          <h3 style="margin-top:11px;">ผลการทดสอบกรณีบันทึกข้อมูลผิดพลาด</h3>
+          <h3 style="margin-top:12px;">ผลทดสอบกรณีบันทึกผิดพลาด</h3>
           <ul>
-            <li><strong>สมุดรายวันทั่วไป (Dr 500 ≠ Cr 300):</strong> ระบบระงับการบันทึกและแสดงข้อความแจ้งผลต่าง 200.00 บาท</li>
-            <li><strong>โหมดจำลองงบทดลองไม่สมดุล:</strong> แสดงแถบแจ้งเตือนทันที (361,500.00 ≠ 361,000.00 ผลต่าง 500.00 บาท)</li>
+            <li><strong>สมุดรายวันทั่วไป (Dr 500 ≠ Cr 300):</strong> ระบบบล็อกการบันทึกพร้อมแจ้งผลต่าง 200.00 บาท</li>
+            <li><strong>จำลองงบทดลองไม่สมดุล:</strong> แจ้งเตือนสีแดงทันที (1,648,700.00 ≠ 1,648,200.00 ผลต่าง 500.00 บาท)</li>
           </ul>
         </div>
-        <div class="card gold" style="display:grid; grid-template-columns:1fr 142px; gap:12px; align-items:start;">
+        <div class="card" style="display:grid; grid-template-columns:1fr 145px; gap:12px; align-items:start;">
           <div>
-            <h3>ผลการตรวจสอบการส่งออกไฟล์</h3>
+            <h3>ผลตรวจสอบการส่งออกไฟล์</h3>
             <ul>
-              <li><strong>Excel (.xlsx):</strong> ตรวจสอบโครงสร้าง ZIP และ XML ผ่านครบทั้ง 11 ไฟล์ รวม 6 ชีต (งบทดลอง, ลูกหนี้, เจ้าหนี้, แยกประเภท, รายการค้า, ผังบัญชี) ยอดรวม 360,500.00 และ 465,000.00 ตรงตามหน้าจอ</li>
-              <li><strong>PDF:</strong> ตรวจสอบหน้ากระดาษ A4 ทุกหน้า ภาษาไทยคมชัดครบถ้วน ยอดงบทดลองและผลกระทบยอดบัญชีคุมตรงกับหน้าจอ 100%</li>
-              <li><strong>CSV (UTF-8 BOM):</strong> เปิดใน Microsoft Excel โดยภาษาไทยไม่เพี้ยนและสอดคล้องกับตัวกรองบนหน้าจอ</li>
+              <li><strong>Excel (.xlsx):</strong> ตรวจโครงสร้าง ZIP &amp; XML ผ่านทั้ง 11 ไฟล์ ครบ 6 ชีต (งบทดลอง, ลูกหนี้, เจ้าหนี้, แยกประเภท, รายการค้า, ผังบัญชี) ยอดรวม 1,647,700.00 และ 1,768,000.00 ตรงกับหน้าจอ 100%</li>
+              <li><strong>PDF:</strong> ตรวจหน้ากระดาษ A4 ทุกหน้า ภาษาไทยคมชัดไม่เพี้ยน ยอดงบทดลอง 1,647,700.00 และผลกระทบยอดบัญชีคุมตรงตามหน้าจอ</li>
+              <li><strong>CSV (UTF-8 BOM):</strong> เปิดใน Excel ภาษาไทยไม่เพี้ยน กรองตามตัวกรองบนหน้าจอ</li>
             </ul>
-            <div style="margin-top:8px; display:flex; gap:6px; flex-wrap:wrap;">
-              <span class="status-pill s-pass">PDF ตรงตามหน้าจอ</span>
-              <span class="status-pill s-pass">Excel .xlsx ตรงตามหน้าจอ</span>
-            </div>
+            <div style="margin-top:8px;"><span class="badge b-pass">✓ PDF ตรงกับหน้าจอ</span> <span class="badge b-pass">✓ Excel .xlsx ตรงกับหน้าจอ</span></div>
           </div>
           <div style="text-align:center;">
-            <img src="assets/iphone12_trial.png" alt="iPhone 12 Trial Balance" style="width:136px; height:290px; object-fit:cover; object-position:top; border-radius:14px; border:3px solid #1a2430;">
-            <div style="font-size:11px; color:var(--muted); margin-top:4px;">งบทดลองบน iPhone 12</div>
+            <img src="assets/iphone12_trial.png" alt="iPhone 12 Trial Balance" style="width:136px; height:290px; object-fit:cover; object-position:top; border-radius:14px; border:3px solid #1e2d3d;">
+            <div style="font-size:10.5px; color:var(--muted); margin-top:4px;">งบทดลองบน iPhone 12</div>
           </div>
         </div>
       </div>
     </div>
-    <div class="slide-footer"><span>รายวิชา AC101 การบัญชีเบื้องต้น • ระบบบัญชีสมุดรายวันเฉพาะ ร้านเซนไม่ทรัล</span><span>หน้า 9</span></div>
+    <div class="slide-footer"><span>ร้านเซนไม่ทรัล • ระบบบัญชีสมุดรายวันเฉพาะ (AC101)</span><span>หน้า 9</span></div>
   </section>
 
   <!-- SLIDE 10: สรุป ข้อจำกัด ข้อเสนอแนะ ลิงก์ระบบ และแหล่งอ้างอิง -->
   <section class="slide">
     <div class="slide-header">
-      <h2>สรุปผล ข้อจำกัด ข้อเสนอแนะ ลิงก์ระบบ และแหล่งอ้างอิง</h2>
-      <span class="sec-tag">ส่วนที่ 9 • สไลด์ 10 / 10</span>
+      <h2>สรุป ข้อจำกัด ข้อเสนอแนะ ลิงก์ระบบ และแหล่งอ้างอิง</h2>
+      <span class="tag">สไลด์ 10 / 10</span>
     </div>
     <div class="slide-body">
-      <div class="callout gold" style="margin-bottom:16px; font-size:15px;">
-        <strong>ลิงก์ระบบที่เปิดใช้งานได้จริง (GitHub Pages):</strong>
-        <a href="https://cchie1206.github.io/Accounting-AI/" target="_blank" style="color:#0f2744; font-weight:700;">https://cchie1206.github.io/Accounting-AI/</a>
-        &nbsp;|&nbsp; สไลด์ออนไลน์:
-        <a href="https://cchie1206.github.io/Accounting-AI/slides.html" target="_blank" style="color:#0f2744;">slides.html</a><br>
-        <span style="font-size:14px;">คำแนะนำการใช้งาน: <strong>"กดปุ่มโหลดตัวอย่างเพื่อดูรายการค้า"</strong> เพื่อเรียกดูรายการค้าสมมติ 21 รายการ บัญชีแยกประเภท บัญชีย่อย และงบทดลองได้ทันที</span>
+      <div class="callout yellow" style="margin-bottom:16px; font-size:15px;">
+        <strong>ลิงก์ระบบที่ใช้งานได้จริง (GitHub Pages):</strong> <a href="https://cchie1206.github.io/Accounting-AI/" target="_blank" style="color:#1e3a5f; font-weight:600;">https://cchie1206.github.io/Accounting-AI/</a> &nbsp;|&nbsp; สไลด์: <a href="https://cchie1206.github.io/Accounting-AI/slides.html" target="_blank" style="color:#1e3a5f;">slides.html</a><br>
+        <span style="font-size:14px;">📌 <strong>"กดปุ่มโหลดตัวอย่างเพื่อดูรายการค้า"</strong> — เพื่อดูรายการค้าครบ 15 รายการ บัญชีแยกประเภท บัญชีย่อย และงบทดลองทันที</span>
       </div>
       <div class="grid-3" style="flex:1;">
         <div class="card">
-          <h3>สรุปผลการดำเนินงาน</h3>
+          <h3>สรุปผลการทำงาน</h3>
           <ul>
-            <li>พัฒนาระบบสมุดรายวันเฉพาะครบทั้ง 5 เล่ม พร้อมการผ่านรายการอัตโนมัติไปยังบัญชีแยกประเภททั่วไปและบัญชีย่อย</li>
-            <li>งบทดลองสมดุล (360,500.00 บาท) และยอดบัญชีย่อยตรงกับบัญชีคุมทั้งลูกหนี้ (42,000.00) และเจ้าหนี้ (52,000.00)</li>
-            <li>รองรับการใช้งานบน Desktop, iPad และ iPhone 12 พร้อมส่งออก Excel (.xlsx), PDF และ CSV ได้ตรงตามหน้าจอ</li>
+            <li>สร้างระบบสมุดรายวันเฉพาะครบทั้ง 5 เล่ม พร้อมผ่านรายการอัตโนมัติไปแยกประเภททั่วไปและบัญชีย่อย</li>
+            <li>งบทดลองสมดุล (1,647,700.00) คำนวณส่วนลดรับ 2% และส่วนลดจ่าย 1% ถูกต้อง และบัญชีย่อยตรงกับบัญชีคุม</li>
+            <li>ใช้งานได้จริงบน Desktop, iPad และ iPhone 12 พร้อมส่งออก Excel (.xlsx), PDF และ CSV ได้ตรงตามหน้าจอ</li>
           </ul>
         </div>
-        <div class="card gold">
-          <h3>ข้อจำกัดและข้อเสนอแนะ</h3>
+        <div class="card">
+          <h3>ข้อจำกัด &amp; ข้อเสนอแนะ</h3>
           <ul>
-            <li><strong>ข้อจำกัด:</strong> จัดเก็บข้อมูลผ่าน localStorage บนเบราว์เซอร์ของแต่ละอุปกรณ์ ยังไม่รองรับภาษีมูลค่าเพิ่ม (VAT) และการบันทึกสินค้าแบบต่อเนื่อง (Perpetual)</li>
-            <li><strong>ข้อเสนอแนะ:</strong> พัฒนาต่อยอดเพื่อออกงบกำไรขาดทุนและงบแสดงฐานะการเงิน รองรับ VAT 7% และเชื่อมต่อฐานข้อมูลบนคลาวด์เพื่อใช้งานร่วมกันหลายอุปกรณ์</li>
+            <li><strong>ข้อจำกัด:</strong> เก็บข้อมูลใน localStorage ของเบราว์เซอร์แต่ละเครื่อง ยังไม่รองรับภาษีมูลค่าเพิ่ม (VAT) และการคำนวณต้นทุนขายแบบต่อเนื่อง (Perpetual)</li>
+            <li><strong>ข้อเสนอแนะ:</strong> ต่อยอดเพิ่มงบกำไรขาดทุน งบแสดงฐานะการเงิน ระบบ VAT 7% และเชื่อมต่อฐานข้อมูล Cloud เพื่อใช้งานร่วมกันหลายอุปกรณ์</li>
           </ul>
         </div>
         <div class="card">
           <h3>แหล่งอ้างอิง</h3>
           <ul>
             <li>เอกสารประกอบการสอน รายวิชา <strong>AC101 การบัญชีเบื้องต้น</strong> เรื่องสมุดรายวันเฉพาะและบัญชีแยกประเภทย่อย</li>
-            <li>ใบงานรายวิชา AC101 เรื่อง <em>การจัดทำระบบบัญชีสมุดรายวันเฉพาะด้วย Claude AI</em></li>
-            <li>เครื่องมือปัญญาประดิษฐ์ที่ใช้ในการพัฒนาและตรวจสอบระบบ: Claude AI และ Google Antigravity (รายละเอียดตามสไลด์ที่ 4–5)</li>
+            <li>ใบงาน <em>AC101 การจัดทำระบบบัญชีสมุดรายวันเฉพาะด้วย Claude AI</em></li>
+            <li>เครื่องมือ AI ที่ใช้ช่วยพัฒนาและตรวจสอบ: Claude AI (ออกแบบพรอมต์), Qwen (สร้างโค้ด HTML ต้นแบบ) และ Google Antigravity (พัฒนาต่อยอดและตรวจสอบระบบ)</li>
           </ul>
         </div>
       </div>
     </div>
-    <div class="slide-footer"><span>รายวิชา AC101 การบัญชีเบื้องต้น • ขอบคุณครับ</span><span>หน้า 10</span></div>
+    <div class="slide-footer"><span>ร้านเซนไม่ทรัล • ขอบคุณครับ/ค่ะ</span><span>หน้า 10</span></div>
   </section>
 
 </div>
