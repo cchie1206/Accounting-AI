@@ -137,7 +137,21 @@
     z-index: 100;
     box-shadow: 0 1px 3px rgba(124, 179, 213, 0.08);
   }
+  #navSlider {
+    position: absolute;
+    top: 0;
+    left: 0;
+    background: #89cff0;
+    border-radius: 8px;
+    z-index: 0;
+    pointer-events: none;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), width 0.28s cubic-bezier(0.22, 1, 0.36, 1), height 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+    box-shadow: 0 2px 8px rgba(137, 207, 240, 0.35);
+    opacity: 0;
+  }
   nav button {
+    position: relative;
+    z-index: 1;
     padding: 9px 14px;
     border: 1px solid transparent;
     background: transparent;
@@ -146,22 +160,79 @@
     cursor: pointer;
     font-size: 13px;
     font-weight: 400;
-    transition: all 0.2s ease;
+    transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
     font-family: inherit;
     display: flex;
     align-items: center;
     gap: 6px;
   }
   nav button:hover {
-    background: #f0f8ff;
+    background: rgba(240, 248, 255, 0.85);
     color: #2c5f7f;
     border-color: #d4e9f7;
   }
   nav button.active {
-    background: #89cff0;
+    background: transparent;
     color: white;
     font-weight: 500;
-    border-color: #89cff0;
+    border-color: transparent;
+  }
+
+  /* Floating Toast & Celebration Sparkles */
+  #toastContainer {
+    position: fixed;
+    top: 18px;
+    right: 18px;
+    z-index: 1200;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    pointer-events: none;
+    max-width: 340px;
+  }
+  .toast-item {
+    pointer-events: auto;
+    background: white;
+    color: #1e3a5f;
+    border: 1px solid #d4e9f7;
+    border-left: 4px solid #89cff0;
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 13px;
+    font-weight: 400;
+    box-shadow: 0 8px 24px rgba(30, 58, 95, 0.14);
+    animation: toastIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .toast-item.success { border-left-color: #7ec49b; background: #f4fbf7; color: #26593a; }
+  .toast-item.error { border-left-color: #f4a8a8; background: #fef5f5; color: #8b2e2e; }
+  .toast-item.warning { border-left-color: #f5d89a; background: #fffcf2; color: #6b4e1f; }
+  .toast-item.hide { animation: toastOut 0.25s ease forwards; }
+  @keyframes toastIn {
+    from { opacity: 0; transform: translateX(24px) scale(0.96); }
+    to { opacity: 1; transform: translateX(0) scale(1); }
+  }
+  @keyframes toastOut {
+    to { opacity: 0; transform: translateX(24px) scale(0.96); }
+  }
+  .sparkle-particle {
+    position: fixed;
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    pointer-events: none;
+    z-index: 1300;
+    animation: sparkleFall 0.95s cubic-bezier(0.2, 0.7, 0.3, 1) forwards;
+  }
+  @keyframes sparkleFall {
+    0% { opacity: 1; transform: translate(0, 0) rotate(0deg) scale(1); }
+    100% { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(var(--rot)) scale(0.4); }
+  }
+  .search-highlight {
+    background: #fef6d4;
+    color: #6b4e1f;
+    padding: 0 2px;
+    border-radius: 3px;
+    font-weight: 500;
   }
   nav button .icon { margin-right: 0; }
 
@@ -746,6 +817,7 @@
 </header>
 
 <nav id="mainNav">
+  <div id="navSlider"></div>
   <button data-tab="purchases" class="active">
     <svg class="icon" viewBox="0 0 24 24"><path d="M3 3h18v18H3z"/><path d="M7 7h10M7 12h10M7 17h6"/></svg>
     ซื้อ
@@ -1202,6 +1274,7 @@
           <option value="cashPayments">สมุดรายวันจ่ายเงิน</option>
           <option value="general">สมุดรายวันทั่วไป</option>
         </select>
+        <input type="search" id="transactions-search" placeholder="ค้นหาบริษัท, เลขที่, รหัสบัญชี..." oninput="renderTransactionsSummary()" style="flex:1 1 200px; min-width:180px; max-width:300px;">
         <button class="btn btn-success" onclick="exportTransactionsXLSX()">
           <svg class="icon" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg>
           ส่งออก Excel (.xlsx)
@@ -1420,6 +1493,8 @@
 
 <!-- พื้นที่สำหรับพิมพ์ / Save as PDF -->
 <div id="print-area"></div>
+<!-- Toast Notification Container -->
+<div id="toastContainer"></div>
 
 <script>
 const baseChartOfAccounts = [
@@ -1556,10 +1631,57 @@ function saveState() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
 }
 
+function showToast(type, text) {
+  const container = document.getElementById('toastContainer');
+  if (!container) return;
+  const item = document.createElement('div');
+  item.className = `toast-item ${type || 'info'}`;
+  item.textContent = text;
+  container.appendChild(item);
+  setTimeout(() => {
+    item.classList.add('hide');
+    setTimeout(() => item.remove(), 260);
+  }, 3000);
+}
+
+function launchSubtleSparkles() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const colors = ['#89cff0', '#7ec49b', '#f5d89a', '#a8d8ea', '#b9d2fb'];
+  const cx = window.innerWidth * 0.5;
+  const cy = Math.min(220, window.innerHeight * 0.3);
+  for (let i = 0; i < 24; i++) {
+    const p = document.createElement('div');
+    p.className = 'sparkle-particle';
+    p.style.left = (cx + (Math.random() - 0.5) * 260) + 'px';
+    p.style.top = (cy + (Math.random() - 0.5) * 40) + 'px';
+    p.style.background = colors[i % colors.length];
+    p.style.setProperty('--dx', ((Math.random() - 0.5) * 220).toFixed(0) + 'px');
+    p.style.setProperty('--dy', (60 + Math.random() * 140).toFixed(0) + 'px');
+    p.style.setProperty('--rot', ((Math.random() - 0.5) * 360).toFixed(0) + 'deg');
+    document.body.appendChild(p);
+    setTimeout(() => p.remove(), 1000);
+  }
+}
+
+function updateNavSlider() {
+  const nav = document.getElementById('mainNav');
+  const slider = document.getElementById('navSlider');
+  const activeBtn = nav?.querySelector('button.active');
+  if (!nav || !slider || !activeBtn) return;
+  slider.style.width = activeBtn.offsetWidth + 'px';
+  slider.style.height = activeBtn.offsetHeight + 'px';
+  slider.style.transform = `translate(${activeBtn.offsetLeft}px, ${activeBtn.offsetTop}px)`;
+  slider.style.opacity = '1';
+}
+
+window.addEventListener('resize', () => requestAnimationFrame(updateNavSlider));
+
 function showFeedback(id, type, html) {
   const el = document.getElementById(id);
   if (!el) return;
   el.innerHTML = `<div class="alert alert-${type}">${html}</div>`;
+  const plain = html.replace(/<[^>]+>/g, '').trim();
+  if (plain) showToast(type, plain);
 }
 
 function clearFeedback(id) {
@@ -1574,9 +1696,10 @@ function switchTab(tab) {
   document.querySelectorAll('.tab-content').forEach(t => {
     t.classList.toggle('active', t.id === 'tab-' + tab);
   });
+  requestAnimationFrame(updateNavSlider);
   if (tab === 'ledger') refreshLedger();
   if (tab === 'subLedger') refreshSubLedger();
-  if (tab === 'trialBalance') refreshTrialBalance();
+  if (tab === 'trialBalance') refreshTrialBalance(true);
   if (tab === 'chart') renderChart();
   if (tab === 'transactions') renderTransactionsSummary();
 }
@@ -2427,7 +2550,7 @@ function refreshSubLedger() {
   `;
 }
 
-function refreshTrialBalance() {
+function refreshTrialBalance(celebrate = false) {
   const { gl, sub } = computeLedgers(true);
   const showZero = document.getElementById('trialShowZero')?.checked;
   const rowsData = [];
@@ -2500,8 +2623,13 @@ function refreshTrialBalance() {
     checkEl.innerHTML = '<div class="alert alert-info">ยังไม่มีรายการค้าสำหรับตรวจสอบงบทดลอง</div>';
   } else if (balanced) {
     checkEl.innerHTML = `<div class="check-result check-pass">✅ <strong>งบทดลองสมดุล:</strong> ยอดรวมเดบิต (${fmt(totalDr)} บาท) เท่ากับยอดรวมเครดิต (${fmt(totalCr)} บาท)</div>`;
+    if (celebrate) {
+      launchSubtleSparkles();
+      showToast('success', `งบทดลองสมดุล 100% (${fmt(totalDr)} บาท)`);
+    }
   } else {
     checkEl.innerHTML = `<div class="check-result check-fail">❌ <strong>แจ้งเตือน: งบทดลองไม่สมดุล!</strong> ยอดรวมเดบิต (${fmt(totalDr)} บาท) ไม่เท่ากับยอดรวมเครดิต (${fmt(totalCr)} บาท) — ผลต่าง <strong>${fmt(diff)} บาท</strong> ${state.simulateUnbalanced ? '(กำลังเปิดโหมดจำลองเพื่อทดสอบระบบ)' : ''}</div>`;
+    if (celebrate) showToast('error', `งบทดลองไม่สมดุล! ผลต่าง ${fmt(diff)} บาท`);
   }
 
   const arControl = (gl['1200']?.totalDebit || 0) - (gl['1200']?.totalCredit || 0);
@@ -2549,10 +2677,31 @@ function toggleUnbalancedSimulation() {
   refreshAllDropdownsAndViews();
 }
 
-function renderTransactionsSummary() {
+function highlightSearch(text, query) {
+  const safe = escapeHtml(text || '');
+  if (!query) return safe;
+  const escapedQ = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return safe.replace(new RegExp(`(${escapedQ})`, 'gi'), '<span class="search-highlight">$1</span>');
+}
+
+function filterTransactionsList(entries) {
   const filter = document.getElementById('transactions-filter-journal')?.value || 'all';
+  const query = (document.getElementById('transactions-search')?.value || '').trim().toLowerCase();
+  return entries.filter(e => {
+    if (filter !== 'all' && e.journalType !== filter) return false;
+    if (!query) return true;
+    const hay = [
+      e.date, e.docNo, e.journalLabel, e.desc, e.reason,
+      ...(e.lines || []).map(l => `${l.account} ${getAccount(l.account)?.name || ''} ${l.subName || ''}`)
+    ].join(' ').toLowerCase();
+    return hay.includes(query);
+  });
+}
+
+function renderTransactionsSummary() {
   const all = getAllEntriesSorted(false);
-  const filtered = filter === 'all' ? all : all.filter(e => e.journalType === filter);
+  const query = (document.getElementById('transactions-search')?.value || '').trim();
+  const filtered = filterTransactionsList(all);
 
   const counts = { purchases: 0, sales: 0, cashReceipts: 0, cashPayments: 0, general: 0 };
   all.forEach(e => { if (counts[e.journalType] !== undefined) counts[e.journalType]++; });
@@ -2566,7 +2715,9 @@ function renderTransactionsSummary() {
 
   const container = document.getElementById('transactions-table-container');
   if (!filtered.length) {
-    container.innerHTML = '<div class="alert alert-info">ยังไม่มีรายการค้า — กดปุ่มโหลดตัวอย่างเพื่อดูรายการค้า 15 รายการ</div>';
+    container.innerHTML = query
+      ? `<div class="alert alert-warning">ไม่พบรายการค้าที่ตรงกับคำค้น "<strong>${escapeHtml(query)}</strong>"</div>`
+      : '<div class="alert alert-info">ยังไม่มีรายการค้า — กดปุ่มโหลดตัวอย่างเพื่อดูรายการค้า 15 รายการ</div>';
     return;
   }
 
@@ -2578,24 +2729,24 @@ function renderTransactionsSummary() {
       <ul class="entry-lines-list">
         ${debitLines.map(l => {
           const acc = getAccount(l.account);
-          return `<li>Dr. ${escapeHtml(l.account)} ${escapeHtml(acc ? acc.name : '')}${l.subName ? ` (${escapeHtml(l.subName)})` : ''} <strong>${fmt(l.debit)}</strong></li>`;
+          return `<li>Dr. ${highlightSearch(l.account, query)} ${highlightSearch(acc ? acc.name : '', query)}${l.subName ? ` (${highlightSearch(l.subName, query)})` : ''} <strong>${fmt(l.debit)}</strong></li>`;
         }).join('')}
         ${creditLines.map(l => {
           const acc = getAccount(l.account);
-          return `<li class="cr-line">Cr. ${escapeHtml(l.account)} ${escapeHtml(acc ? acc.name : '')}${l.subName ? ` (${escapeHtml(l.subName)})` : ''} <strong>${fmt(l.credit)}</strong></li>`;
+          return `<li class="cr-line">Cr. ${highlightSearch(l.account, query)} ${highlightSearch(acc ? acc.name : '', query)}${l.subName ? ` (${highlightSearch(l.subName, query)})` : ''} <strong>${fmt(l.credit)}</strong></li>`;
         }).join('')}
       </ul>
     `;
     return `
       <tr>
         <td class="center">${idx + 1}</td>
-        <td class="center">${escapeHtml(e.date)}</td>
-        <td>${escapeHtml(e.docNo)}</td>
-        <td><span class="badge badge-journal">${escapeHtml(e.journalLabel)}</span></td>
-        <td>${escapeHtml(e.desc)}</td>
+        <td class="center">${highlightSearch(e.date, query)}</td>
+        <td>${highlightSearch(e.docNo, query)}</td>
+        <td><span class="badge badge-journal">${highlightSearch(e.journalLabel, query)}</span></td>
+        <td>${highlightSearch(e.desc, query)}</td>
         <td>${entryText}</td>
         <td class="num">${fmt(total)}</td>
-        <td style="font-size:12.5px; color:#4a6d85;">${escapeHtml(e.reason || '-')}</td>
+        <td style="font-size:12.5px; color:#4a6d85;">${highlightSearch(e.reason || '-', query)}</td>
       </tr>
     `;
   }).join('');
@@ -2633,9 +2784,11 @@ function renderTransactionsSummary() {
 /* ====== ตัวช่วยดึงข้อมูลรายงานให้ตรงกันทุกช่องทาง (หน้าจอ / CSV / Excel / PDF) ====== */
 function getTransactionsReportModel() {
   const filter = document.getElementById('transactions-filter-journal')?.value || 'all';
+  const query = (document.getElementById('transactions-search')?.value || '').trim();
   const all = getAllEntriesSorted(false);
-  const filtered = filter === 'all' ? all : all.filter(e => e.journalType === filter);
-  const filterLabel = filter === 'all' ? 'ทุกสมุดรายวัน (5 เล่ม)' : (journalMeta[filter]?.label || filter);
+  const filtered = filterTransactionsList(all);
+  const baseLabel = filter === 'all' ? 'ทุกสมุดรายวัน (5 เล่ม)' : (journalMeta[filter]?.label || filter);
+  const filterLabel = query ? `${baseLabel} • ค้นหา "${query}"` : baseLabel;
   const totalAmount = filtered.reduce((s, e) => s + e.lines.reduce((ls, l) => ls + (l.debit || 0), 0), 0);
   return { filter, filterLabel, entries: filtered, totalAmount };
 }
@@ -3704,6 +3857,8 @@ function init() {
   if (tabParam) switchTab(tabParam);
   const printParam = params.get('print');
   if (printParam) openReportPreview(printParam);
+  requestAnimationFrame(updateNavSlider);
+  setTimeout(updateNavSlider, 150);
 }
 
 init();
