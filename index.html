@@ -36,8 +36,31 @@
   }
   .icon-lg { width: 20px; height: 20px; }
 
+  @keyframes ambientHeader {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+  @keyframes fadeSlideUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes gentleShake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-6px); }
+    40% { transform: translateX(6px); }
+    60% { transform: translateX(-4px); }
+    80% { transform: translateX(4px); }
+  }
+  @keyframes modalPop {
+    from { opacity: 0; transform: scale(0.96) translateY(8px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
   header {
-    background: linear-gradient(135deg, #c5e3f6 0%, #e3f2fc 100%);
+    background: linear-gradient(125deg, #c5e3f6 0%, #e6f4fd 45%, #d6eff8 75%, #e3f2fc 100%);
+    background-size: 220% 220%;
+    animation: ambientHeader 10s ease infinite;
     color: #2c5f7f;
     padding: 36px 20px;
     text-align: center;
@@ -315,7 +338,32 @@
   .alert-info { background: #e8f4fc; color: #1e3a5f; border-left: 3px solid #89cff0; }
 
   .tab-content { display: none; }
-  .tab-content.active { display: block; }
+  .tab-content.active {
+    display: block;
+    animation: fadeSlideUp 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .btn:active { transform: scale(0.97) !important; }
+  .stat-card {
+    animation: fadeSlideUp 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .stat-card:nth-child(2) { animation-delay: 60ms; }
+  .stat-card:nth-child(3) { animation-delay: 120ms; }
+  .stat-card:nth-child(4) { animation-delay: 180ms; }
+  .ledger-account {
+    animation: fadeSlideUp 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .alert-success, .alert-info, .check-pass {
+    animation: fadeSlideUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .alert-error, .check-fail {
+    animation: gentleShake 0.42s ease both;
+  }
+  .report-modal {
+    animation: modalPop 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
 
   .ledger-account {
     margin-bottom: 20px;
@@ -2372,21 +2420,22 @@ function refreshTrialBalance() {
   document.getElementById('trialStats').innerHTML = `
     <div class="stat-card">
       <h3>จำนวนบัญชีในงบทดลอง</h3>
-      <div class="value">${rowsData.length} บัญชี</div>
+      <div class="value" data-count-int="${rowsData.length}" data-suffix=" บัญชี">${rowsData.length} บัญชี</div>
     </div>
     <div class="stat-card green">
       <h3>รวมยอดเดบิต</h3>
-      <div class="value">${fmt(totalDr)}</div>
+      <div class="value" data-count-money="${totalDr}">${fmt(totalDr)}</div>
     </div>
     <div class="stat-card orange">
       <h3>รวมยอดเครดิต</h3>
-      <div class="value">${fmt(totalCr)}</div>
+      <div class="value" data-count-money="${totalCr}">${fmt(totalCr)}</div>
     </div>
     <div class="stat-card ${!hasEntries ? '' : (balanced ? 'green' : 'red')}">
       <h3>สถานะงบทดลอง</h3>
       <div class="value">${!hasEntries ? 'ยังไม่มีข้อมูล' : (balanced ? 'สมดุล' : 'ไม่สมดุล')}</div>
     </div>
   `;
+  animateStatsIn(document.getElementById('trialStats'));
 
   const tbody = document.querySelector('#trialBalanceTable tbody');
   if (!rowsData.length) {
@@ -2434,6 +2483,27 @@ function refreshTrialBalance() {
       </span>
     </div>
   ` : '';
+}
+
+function animateStatsIn(root) {
+  if (!root || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  root.querySelectorAll('[data-count-money], [data-count-int]').forEach(el => {
+    const isMoney = el.hasAttribute('data-count-money');
+    const target = parseFloat(el.getAttribute(isMoney ? 'data-count-money' : 'data-count-int')) || 0;
+    const suffix = el.getAttribute('data-suffix') || '';
+    if (target === 0) return;
+    const duration = 560;
+    const start = performance.now();
+    function tick(now) {
+      const p = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - p, 3);
+      const current = target * eased;
+      el.textContent = isMoney ? fmt(current) : (Math.round(current) + suffix);
+      if (p < 1) requestAnimationFrame(tick);
+      else el.textContent = isMoney ? fmt(target) : (Math.round(target) + suffix);
+    }
+    requestAnimationFrame(tick);
+  });
 }
 
 function toggleUnbalancedSimulation() {
